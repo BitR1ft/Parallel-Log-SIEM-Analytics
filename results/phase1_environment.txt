@@ -1,0 +1,17 @@
+captured_utc=2026-11-29T08:17:50Z
+platform=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+kernel=Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+distribution=Ubuntu 26.04.1 LTS
+cpu_model=AMD Ryzen 5 PRO 3500U w/ Radeon Vega Mobile Gfx
+logical_cpus=8
+cpu_max_mhz=unavailable
+memory_total=7050916 kB
+compiler=g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+python=3.13.18
+repo=/home/ctfad/PDC/repo
+git_head=4e92266bb55c727613f064d6488876dae60a41a0
+git_status=?? .gitignore; ?? Makefile; ?? datasets/; ?? include/; ?? scripts/; ?? src/; ?? tests/; ?? tools/
+analyzer=/home/ctfad/PDC/repo/build/log_analyzer
+generator=/home/ctfad/PDC/repo/build/gen_dataset
+cxxflags=-O2 -std=c++17 -Wall -Wextra -Wpedantic
+threads=1 (sequential baseline; no OpenMP/MPI)
