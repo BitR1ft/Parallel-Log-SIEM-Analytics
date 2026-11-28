@@ -1,0 +1,6 @@
+<34>1 2026-01-15T09:00:00Z 10.0.0.1 sshd 1234 - - Failed password for user alice from 10.0.0.1 port 22 ssh2
+<13>1 2026-01-15T09:01:00Z 10.0.0.2 app 5678 - - Accepted password for bob
+<11>1 2026-01-15T09:02:00Z host.example.com app - - - error code=42
+Jan 15 09:03:00 10.0.0.3 sshd[999]: Failed password for invalid user carol from 10.0.0.3 port 22 ssh2
+Jan 15 09:04:00 webserver01 httpd[111]: access denied to /admin from 10.0.0.4
+Jan 15 09:05:00 10.0.0.5 kernel: system warning temperature high

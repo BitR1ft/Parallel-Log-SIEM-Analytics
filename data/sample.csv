@@ -1,0 +1,31 @@
+timestamp,source_ip,event_type,severity,user,message,resource,status
+2026-01-15T09:00:00Z,10.0.0.1,login,INFO,alice,login success,,success
+2026-01-15T09:01:00Z,10.0.0.1,login,HIGH,bob,login failed,,failure
+2026-01-15T09:02:00Z,10.0.0.1,login,HIGH,bob,login failed,,failure
+2026-01-15T09:03:00Z,10.0.0.1,login,HIGH,bob,login failed,,failure
+2026-01-15T09:04:00Z,10.0.0.1,login,HIGH,bob,login failed,,failure
+2026-01-15T09:05:00Z,10.0.0.1,login,HIGH,bob,login failed,,failure
+2026-01-15T09:06:00Z,10.0.0.1,login,HIGH,bob,login failed,,failure
+2026-01-15T09:10:00Z,10.0.0.2,access,MEDIUM,carol,access denied to /admin,/admin,denied
+2026-01-15T09:11:00Z,10.0.0.2,access,MEDIUM,carol,access denied to /admin,/admin,denied
+2026-01-15T09:12:00Z,10.0.0.2,access,MEDIUM,carol,access denied to /admin,/admin,denied
+2026-01-15T09:13:00Z,10.0.0.2,access,MEDIUM,carol,access denied to /admin,/admin,denied
+2026-01-15T02:00:00Z,10.0.0.3,login,INFO,dave,login success,,success
+2026-01-15T02:01:00Z,10.0.0.3,login,INFO,dave,login success,,success
+2026-01-15T02:02:00Z,10.0.0.3,login,INFO,dave,login success,,success
+2026-01-15T02:03:00Z,10.0.0.3,login,INFO,dave,login success,,success
+2026-01-15T02:04:00Z,10.0.0.3,login,INFO,dave,login success,,success
+2026-01-15T02:05:00Z,10.0.0.3,login,INFO,dave,login success,,success
+2026-01-15T09:20:00Z,10.0.0.4,error,CRITICAL,system,database connection error,,failure
+2026-01-15T09:20:30Z,10.0.0.4,error,CRITICAL,system,database connection error,,failure
+2026-01-15T09:20:45Z,10.0.0.4,error,HIGH,system,database connection error,,failure
+2026-01-15T09:40:00Z,10.0.0.5,login,LOW,frank,"login failed, password ""expired""",,failure
+2026-01-15T09:41:00Z,10.0.0.6,access,INFO,grace,access granted to /dashboard,/dashboard,success
+2026-01-15T09:42:00Z,10.0.0.7,firewall,MEDIUM,heidi,firewall deny,,denied
+2026-01-15T09:43:00Z,10.0.0.8,file,INFO,ivan,file read /var/log/app.log,/var/log/app.log,success
+2026-01-15T09:44:00Z,10.0.0.9,warning,MEDIUM,judy,warning: queue depth high,,success
+2026-01-15T09:45:00Z,10.0.0.10,system,INFO,system,systemd service restarted,,success
+not-a-date,10.0.0.11,login,INFO,eve,bad timestamp,,success
+2026-01-15T09:50:00Z,999.1.1.1,login,INFO,eve,bad ip,,success
+2026-01-15T09:51:00Z,10.0.0.12,login
+
