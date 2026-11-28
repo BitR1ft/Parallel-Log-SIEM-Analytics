@@ -1,0 +1,5 @@
+timestamp,source_ip,event_type,severity,user,message,resource,status
+2026-01-15T09:00:00Z,10.0.0.9,access,INFO,service,access granted to /dashboard,/dashboard,success
+2026-01-15T09:00:10Z,10.0.0.9,access,INFO,service,access granted to /dashboard,/dashboard,success
+2026-01-15T09:00:20Z,10.0.0.9,access,INFO,service,access granted to /dashboard,/dashboard,success
+2026-01-15T09:00:30Z,10.0.0.9,access,INFO,service,access granted to /dashboard,/dashboard,success
