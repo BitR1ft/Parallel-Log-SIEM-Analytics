@@ -1,0 +1,8 @@
+timestamp,source_ip,event_type,severity,user,message,resource,status
+2026-01-15T09:00:00Z,10.0.0.1,login,INFO,alice,login success,,success
+not-a-date,10.0.0.1,login,INFO,alice,bad timestamp,,success
+2026-01-15T09:01:00Z,999.1.1.1,login,INFO,alice,bad ip,,success
+2026-01-15T09:02:00Z,10.0.0.1,login
+
+2026-01-15T09:03:00Z,10.0.0.2,mystery_event,SUPERHIGH,bob,unknown values,,
+2026-01-15T09:04:00Z,,login,INFO,bob,missing ip,,success

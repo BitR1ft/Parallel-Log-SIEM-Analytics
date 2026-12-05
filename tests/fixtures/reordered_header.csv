@@ -1,0 +1,3 @@
+severity,source_ip,message,timestamp,status,event_type,user,resource,extra
+INFO,10.0.0.1,login success,2026-01-15T09:00:00Z,success,login,alice,,ignored
+HIGH,10.0.0.2,login failed,2026-01-15T09:01:00Z,failure,login,bob,,ignored

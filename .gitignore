@@ -1,0 +1,14 @@
+# Build products
+build/
+*.o
+*.d
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Generated benchmark datasets (the generator is committed instead)
+data/generated/
+
+# Temporary report files
+results/tmp/
