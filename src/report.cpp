@@ -1,5 +1,3 @@
-// Text, CSV and JSON report writers.
-
 #include "log_analyzer/report.hpp"
 
 #include <algorithm>
@@ -10,35 +8,37 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 namespace loganalyzer {
 namespace {
 
-std::string fixed_double(double value, int precision) {
-    std::ostringstream stream;
-    stream << std::fixed << std::setprecision(precision) << value;
+string fixed_double(double value, int precision) {
+    ostringstream stream;
+    stream << fixed << setprecision(precision) << value;
     return stream.str();
 }
 
-std::string number(std::uint64_t value) {
-    return std::to_string(value);
+string number(uint64_t value) {
+    return to_string(value);
 }
 
-std::string iso(std::int64_t epoch_seconds) {
+string iso(int64_t epoch_seconds) {
     return format_timestamp_utc(epoch_seconds);
 }
 
-std::string clock_text(int minutes) {
+string clock_text(int minutes) {
     const int hour = minutes / 60;
     const int minute = minutes % 60;
-    std::ostringstream stream;
-    stream << std::setfill('0') << std::setw(2) << hour << ":"
-           << std::setw(2) << minute;
+    ostringstream stream;
+    stream << setfill('0') << setw(2) << hour << ":"
+           << setw(2) << minute;
     return stream.str();
 }
 
-std::string work_days_text(const std::vector<int>& days) {
-    std::ostringstream stream;
-    for (std::size_t i = 0; i < days.size(); ++i) {
+string work_days_text(const vector<int>& days) {
+    ostringstream stream;
+    for (size_t i = 0; i < days.size(); ++i) {
         if (i != 0) {
             stream << ",";
         }
@@ -47,9 +47,9 @@ std::string work_days_text(const std::vector<int>& days) {
     return stream.str();
 }
 
-std::string join_prefixes(const std::vector<std::string>& prefixes) {
-    std::ostringstream stream;
-    for (std::size_t i = 0; i < prefixes.size(); ++i) {
+string join_prefixes(const vector<string>& prefixes) {
+    ostringstream stream;
+    for (size_t i = 0; i < prefixes.size(); ++i) {
         if (i != 0) {
             stream << ",";
         }
@@ -58,11 +58,11 @@ std::string join_prefixes(const std::vector<std::string>& prefixes) {
     return stream.str();
 }
 
-std::string escape_csv(const std::string& text) {
-    if (text.find_first_of(",\"\n\r") == std::string::npos) {
+string escape_csv(const string& text) {
+    if (text.find_first_of(",\"\n\r") == string::npos) {
         return text;
     }
-    std::string result = "\"";
+    string result = "\"";
     for (char c : text) {
         if (c == '"') {
             result += "\"\"";
@@ -74,8 +74,8 @@ std::string escape_csv(const std::string& text) {
     return result;
 }
 
-void csv_row(std::ostream& out, const std::vector<std::string>& fields) {
-    for (std::size_t i = 0; i < fields.size(); ++i) {
+void csv_row(ostream& out, const vector<string>& fields) {
+    for (size_t i = 0; i < fields.size(); ++i) {
         if (i != 0) {
             out << ',';
         }
@@ -84,8 +84,8 @@ void csv_row(std::ostream& out, const std::vector<std::string>& fields) {
     out << '\n';
 }
 
-std::string escape_json(const std::string& text) {
-    std::string result;
+string escape_json(const string& text) {
+    string result;
     result.reserve(text.size() + 8);
     for (unsigned char c : text) {
         switch (c) {
@@ -99,7 +99,7 @@ std::string escape_json(const std::string& text) {
             default:
                 if (c < 0x20) {
                     char buffer[8];
-                    std::snprintf(buffer, sizeof(buffer), "\\u%04x", c);
+                    snprintf(buffer, sizeof(buffer), "\\u%04x", c);
                     result += buffer;
                 } else {
                     result += static_cast<char>(c);
@@ -109,46 +109,46 @@ std::string escape_json(const std::string& text) {
     return result;
 }
 
-std::string json_string(const std::string& text) {
+string json_string(const string& text) {
     return "\"" + escape_json(text) + "\"";
 }
 
-std::string bool_text(bool value) {
+string bool_text(bool value) {
     return value ? "true" : "false";
 }
 
-void write_text(std::ostream& out, const AnalysisResult& result) {
+void write_text(ostream& out, const AnalysisResult& result) {
     out << "Parallel Log and SIEM Analytics Engine\n";
     out << "Phase 1 - Sequential Baseline\n";
     out << "============================================================\n\n";
 
     out << "Input\n";
-    out << "  " << std::left << std::setw(22) << "File" << ": " << result.input_path << "\n";
-    out << "  " << std::left << std::setw(22) << "Format" << ": " << result.input_format << "\n";
-    out << "  " << std::left << std::setw(22) << "Records read" << ": " << result.records_read << "\n";
-    out << "  " << std::left << std::setw(22) << "Valid records" << ": " << result.valid_records << "\n";
-    out << "  " << std::left << std::setw(22) << "Malformed records" << ": " << result.malformed_records << "\n";
-    out << "  " << std::left << std::setw(22) << "Blank lines" << ": " << result.blank_lines << "\n";
-    out << "  " << std::left << std::setw(22) << "Unique source IPs" << ": " << result.unique_source_ips << "\n";
-    out << "  " << std::left << std::setw(22) << "Processing time" << ": "
+    out << "  " << left << setw(22) << "File" << ": " << result.input_path << "\n";
+    out << "  " << left << setw(22) << "Format" << ": " << result.input_format << "\n";
+    out << "  " << left << setw(22) << "Records read" << ": " << result.records_read << "\n";
+    out << "  " << left << setw(22) << "Valid records" << ": " << result.valid_records << "\n";
+    out << "  " << left << setw(22) << "Malformed records" << ": " << result.malformed_records << "\n";
+    out << "  " << left << setw(22) << "Blank lines" << ": " << result.blank_lines << "\n";
+    out << "  " << left << setw(22) << "Unique source IPs" << ": " << result.unique_source_ips << "\n";
+    out << "  " << left << setw(22) << "Processing time" << ": "
         << fixed_double(result.processing_seconds, 6) << " s\n";
-    out << "  " << std::left << std::setw(22) << "Throughput" << ": "
+    out << "  " << left << setw(22) << "Throughput" << ": "
         << fixed_double(result.records_per_second(), 2) << " valid records/s\n";
-    out << "  " << std::left << std::setw(22) << "Unknown severity" << ": "
+    out << "  " << left << setw(22) << "Unknown severity" << ": "
         << result.unknown_severity_records << " records\n";
-    out << "  " << std::left << std::setw(22) << "Unknown event type" << ": "
+    out << "  " << left << setw(22) << "Unknown event type" << ": "
         << result.unknown_event_type_records << " records\n\n";
 
     out << "Severity distribution\n";
     bool any_severity = false;
-    for (std::size_t i = 0; i < kSeverityCount; ++i) {
+    for (size_t i = 0; i < kSeverityCount; ++i) {
         if (result.severity_counts[i] == 0) {
             continue;
         }
         any_severity = true;
-        out << "  " << std::left << std::setw(12)
+        out << "  " << left << setw(12)
             << severity_name(static_cast<Severity>(i))
-            << std::right << std::setw(12) << result.severity_counts[i] << "\n";
+            << right << setw(12) << result.severity_counts[i] << "\n";
     }
     if (!any_severity) {
         out << "  (none)\n";
@@ -157,24 +157,24 @@ void write_text(std::ostream& out, const AnalysisResult& result) {
 
     out << "Event type distribution\n";
     bool any_event = false;
-    for (std::size_t i = 0; i < kEventTypeCount; ++i) {
+    for (size_t i = 0; i < kEventTypeCount; ++i) {
         if (result.event_type_counts[i] == 0) {
             continue;
         }
         any_event = true;
-        out << "  " << std::left << std::setw(18)
+        out << "  " << left << setw(18)
             << event_type_name(static_cast<EventType>(i))
-            << std::right << std::setw(12) << result.event_type_counts[i] << "\n";
+            << right << setw(12) << result.event_type_counts[i] << "\n";
     }
     if (!any_event) {
         out << "  (none)\n";
     }
     out << "\n";
 
-    const std::size_t limit =
+    const size_t limit =
         result.config.top_n == 0
             ? result.ip_summaries.size()
-            : std::min(result.config.top_n, result.ip_summaries.size());
+            : min(result.config.top_n, result.ip_summaries.size());
 
     out << "Source IP activity";
     if (limit < result.ip_summaries.size()) {
@@ -186,53 +186,53 @@ void write_text(std::ostream& out, const AnalysisResult& result) {
     if (result.ip_summaries.empty()) {
         out << "  (no source IP addresses present)\n";
     } else {
-        out << "  " << std::left << std::setw(40) << "IP"
-            << std::right << std::setw(9) << "Events"
-            << std::setw(9) << "Failed"
-            << std::setw(9) << "Denied"
-            << std::setw(11) << "Restricted"
-            << std::setw(10) << "OffHours"
-            << "  " << std::left << std::setw(21) << "First seen"
-            << std::setw(21) << "Last seen" << "\n";
-        for (std::size_t i = 0; i < limit; ++i) {
+        out << "  " << left << setw(40) << "IP"
+            << right << setw(9) << "Events"
+            << setw(9) << "Failed"
+            << setw(9) << "Denied"
+            << setw(11) << "Restricted"
+            << setw(10) << "OffHours"
+            << "  " << left << setw(21) << "First seen"
+            << setw(21) << "Last seen" << "\n";
+        for (size_t i = 0; i < limit; ++i) {
             const IpSummary& summary = result.ip_summaries[i];
-            out << "  " << std::left << std::setw(40) << summary.ip
-                << std::right << std::setw(9) << summary.events
-                << std::setw(9) << summary.failed_logins
-                << std::setw(9) << summary.access_denied
-                << std::setw(11) << summary.restricted_attempts
-                << std::setw(10) << summary.off_hours_events
-                << "  " << std::left << std::setw(21) << iso(summary.first_seen)
-                << std::setw(21) << iso(summary.last_seen) << "\n";
+            out << "  " << left << setw(40) << summary.ip
+                << right << setw(9) << summary.events
+                << setw(9) << summary.failed_logins
+                << setw(9) << summary.access_denied
+                << setw(11) << summary.restricted_attempts
+                << setw(10) << summary.off_hours_events
+                << "  " << left << setw(21) << iso(summary.first_seen)
+                << setw(21) << iso(summary.last_seen) << "\n";
         }
     }
     out << "\n";
 
-    std::vector<const IpSummary*> failed;
+    vector<const IpSummary*> failed;
     for (const IpSummary& summary : result.ip_summaries) {
         if (summary.failed_logins > 0) {
             failed.push_back(&summary);
         }
     }
-    std::sort(failed.begin(), failed.end(),
-              [](const IpSummary* left, const IpSummary* right) {
-                  if (left->failed_logins != right->failed_logins) {
-                      return left->failed_logins > right->failed_logins;
-                  }
-                  return left->ip < right->ip;
-              });
+    sort(failed.begin(), failed.end(),
+         [](const IpSummary* left, const IpSummary* right) {
+             if (left->failed_logins != right->failed_logins) {
+                 return left->failed_logins > right->failed_logins;
+             }
+             return left->ip < right->ip;
+         });
     if (!failed.empty()) {
-        const std::size_t failed_limit =
+        const size_t failed_limit =
             result.config.top_n == 0 ? failed.size()
-                                     : std::min(result.config.top_n, failed.size());
+                                     : min(result.config.top_n, failed.size());
         out << "Top source IPs by failed logins";
         if (failed_limit < failed.size()) {
             out << " (top " << failed_limit << " of " << failed.size() << ")";
         }
         out << "\n";
-        for (std::size_t i = 0; i < failed_limit; ++i) {
-            out << "  " << std::left << std::setw(40) << failed[i]->ip
-                << std::right << std::setw(12) << failed[i]->failed_logins << "\n";
+        for (size_t i = 0; i < failed_limit; ++i) {
+            out << "  " << left << setw(40) << failed[i]->ip
+                << right << setw(12) << failed[i]->failed_logins << "\n";
         }
         out << "\n";
     }
@@ -241,7 +241,7 @@ void write_text(std::ostream& out, const AnalysisResult& result) {
     if (result.findings.empty()) {
         out << "  No anomaly findings.\n";
     } else {
-        for (std::size_t rule = 0; rule < kRuleCount; ++rule) {
+        for (size_t rule = 0; rule < kRuleCount; ++rule) {
             if (result.findings_by_rule[rule] == 0) {
                 continue;
             }
@@ -281,20 +281,20 @@ void write_text(std::ostream& out, const AnalysisResult& result) {
     out << "\n";
 
     out << "Rule configuration\n";
-    out << "  " << std::left << std::setw(28) << "Repeated failed logins"
+    out << "  " << left << setw(28) << "Repeated failed logins"
         << ": " << (result.config.enable_failed_login ? "enabled" : "disabled")
         << ", >" << result.config.failed_login_threshold
         << " in " << result.config.failed_login_window_seconds << " s\n";
-    out << "  " << std::left << std::setw(28) << "High event rate"
+    out << "  " << left << setw(28) << "High event rate"
         << ": " << (result.config.enable_high_event_rate ? "enabled" : "disabled")
         << ", >" << result.config.high_event_threshold
         << " in " << result.config.high_event_window_seconds << " s\n";
-    out << "  " << std::left << std::setw(28) << "Error spike"
+    out << "  " << left << setw(28) << "Error spike"
         << ": " << (result.config.enable_error_spike ? "enabled" : "disabled")
         << ", >= " << result.config.error_min_count
         << " errors/min, >=" << fixed_double(result.config.error_multiplier, 2)
         << "x baseline of " << result.config.error_baseline_minutes << " min\n";
-    out << "  " << std::left << std::setw(28) << "Restricted resources"
+    out << "  " << left << setw(28) << "Restricted resources"
         << ": " << (result.config.enable_restricted ? "enabled" : "disabled")
         << ", >" << result.config.restricted_threshold
         << " in " << result.config.restricted_window_seconds << " s";
@@ -302,7 +302,7 @@ void write_text(std::ostream& out, const AnalysisResult& result) {
         out << ", prefixes=" << join_prefixes(result.config.restricted_prefixes);
     }
     out << "\n";
-    out << "  " << std::left << std::setw(28) << "Non-working hours"
+    out << "  " << left << setw(28) << "Non-working hours"
         << ": " << (result.config.enable_non_working ? "enabled" : "disabled")
         << ", >= " << result.config.non_working_threshold
         << " events/IP outside "
@@ -313,7 +313,7 @@ void write_text(std::ostream& out, const AnalysisResult& result) {
     out << "Note: rule matches are indicators for review, not proof of an attack.\n";
 }
 
-void write_csv(std::ostream& out, const AnalysisResult& result) {
+void write_csv(ostream& out, const AnalysisResult& result) {
     csv_row(out, {"section", "key", "subkey", "metric", "value", "extra"});
 
     csv_row(out, {"input", "file", "", "path", result.input_path, ""});
@@ -338,11 +338,11 @@ void write_csv(std::ostream& out, const AnalysisResult& result) {
     csv_row(out, {"timing", "throughput", "", "valid_records_per_second",
                   fixed_double(result.records_per_second(), 2), ""});
 
-    for (std::size_t i = 0; i < kSeverityCount; ++i) {
+    for (size_t i = 0; i < kSeverityCount; ++i) {
         csv_row(out, {"severity", severity_name(static_cast<Severity>(i)), "", "count",
                       number(result.severity_counts[i]), ""});
     }
-    for (std::size_t i = 0; i < kEventTypeCount; ++i) {
+    for (size_t i = 0; i < kEventTypeCount; ++i) {
         csv_row(out, {"event_type", event_type_name(static_cast<EventType>(i)), "", "count",
                       number(result.event_type_counts[i]), ""});
     }
@@ -362,10 +362,10 @@ void write_csv(std::ostream& out, const AnalysisResult& result) {
     }
 
     for (const AnomalyFinding& finding : result.findings) {
-        std::string extra = "window_start=" + iso(finding.window_start) +
+        string extra = "window_start=" + iso(finding.window_start) +
                             ";window_end=" + iso(finding.window_end) +
-                            ";window_start_epoch=" + std::to_string(finding.window_start) +
-                            ";window_end_epoch=" + std::to_string(finding.window_end);
+                            ";window_start_epoch=" + to_string(finding.window_start) +
+                            ";window_end_epoch=" + to_string(finding.window_end);
         if (!finding.resource.empty()) {
             extra += ";resource=" + finding.resource;
         }
@@ -377,7 +377,7 @@ void write_csv(std::ostream& out, const AnalysisResult& result) {
     }
 
     for (const MalformedSample& sample : result.malformed_samples) {
-        csv_row(out, {"malformed", std::to_string(sample.line_number), "", "reason",
+        csv_row(out, {"malformed", to_string(sample.line_number), "", "reason",
                       sample.reason, ""});
     }
 
@@ -386,13 +386,13 @@ void write_csv(std::ostream& out, const AnalysisResult& result) {
     csv_row(out, {"config", "failed_login", "threshold", "value",
                   number(result.config.failed_login_threshold), ""});
     csv_row(out, {"config", "failed_login", "window_seconds", "value",
-                  std::to_string(result.config.failed_login_window_seconds), ""});
+                  to_string(result.config.failed_login_window_seconds), ""});
     csv_row(out, {"config", "high_event_rate", "enabled",
                   "value", bool_text(result.config.enable_high_event_rate), ""});
     csv_row(out, {"config", "high_event_rate", "threshold", "value",
                   number(result.config.high_event_threshold), ""});
     csv_row(out, {"config", "high_event_rate", "window_seconds", "value",
-                  std::to_string(result.config.high_event_window_seconds), ""});
+                  to_string(result.config.high_event_window_seconds), ""});
     csv_row(out, {"config", "error_spike", "enabled",
                   "value", bool_text(result.config.enable_error_spike), ""});
     csv_row(out, {"config", "error_spike", "min_count", "value",
@@ -400,13 +400,13 @@ void write_csv(std::ostream& out, const AnalysisResult& result) {
     csv_row(out, {"config", "error_spike", "multiplier", "value",
                   fixed_double(result.config.error_multiplier, 2), ""});
     csv_row(out, {"config", "error_spike", "baseline_minutes", "value",
-                  std::to_string(result.config.error_baseline_minutes), ""});
+                  to_string(result.config.error_baseline_minutes), ""});
     csv_row(out, {"config", "restricted", "enabled",
                   "value", bool_text(result.config.enable_restricted), ""});
     csv_row(out, {"config", "restricted", "threshold", "value",
                   number(result.config.restricted_threshold), ""});
     csv_row(out, {"config", "restricted", "window_seconds", "value",
-                  std::to_string(result.config.restricted_window_seconds), ""});
+                  to_string(result.config.restricted_window_seconds), ""});
     csv_row(out, {"config", "restricted", "prefixes", "value",
                   join_prefixes(result.config.restricted_prefixes), ""});
     csv_row(out, {"config", "non_working", "enabled",
@@ -420,7 +420,7 @@ void write_csv(std::ostream& out, const AnalysisResult& result) {
                   work_days_text(result.config.work_days), ""});
 }
 
-void write_json(std::ostream& out, const AnalysisResult& result) {
+void write_json(ostream& out, const AnalysisResult& result) {
     out << "{\n";
     out << "  \"tool\": \"log_analyzer\",\n";
     out << "  \"phase\": \"phase1-sequential-baseline\",\n";
@@ -446,14 +446,14 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
     out << "    \"unknown_event_type_records\": " << result.unknown_event_type_records << ",\n";
     out << "    \"rule_matched_events\": " << result.rule_matched_events << ",\n";
     out << "    \"severity_counts\": {\n";
-    for (std::size_t i = 0; i < kSeverityCount; ++i) {
+    for (size_t i = 0; i < kSeverityCount; ++i) {
         out << "      " << json_string(severity_name(static_cast<Severity>(i)))
             << ": " << result.severity_counts[i]
             << (i + 1 == kSeverityCount ? "\n" : ",\n");
     }
     out << "    },\n";
     out << "    \"event_type_counts\": {\n";
-    for (std::size_t i = 0; i < kEventTypeCount; ++i) {
+    for (size_t i = 0; i < kEventTypeCount; ++i) {
         out << "      " << json_string(event_type_name(static_cast<EventType>(i)))
             << ": " << result.event_type_counts[i]
             << (i + 1 == kEventTypeCount ? "\n" : ",\n");
@@ -462,7 +462,7 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
     out << "  },\n";
 
     out << "  \"source_ips\": [\n";
-    for (std::size_t i = 0; i < result.ip_summaries.size(); ++i) {
+    for (size_t i = 0; i < result.ip_summaries.size(); ++i) {
         const IpSummary& summary = result.ip_summaries[i];
         out << "    {\n";
         out << "      \"ip\": " << json_string(summary.ip) << ",\n";
@@ -484,14 +484,14 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
     out << "  \"anomalies\": {\n";
     out << "    \"total_findings\": " << result.findings.size() << ",\n";
     out << "    \"by_rule\": {\n";
-    for (std::size_t i = 0; i < kRuleCount; ++i) {
+    for (size_t i = 0; i < kRuleCount; ++i) {
         out << "      " << json_string(rule_name(static_cast<RuleId>(i)))
             << ": " << result.findings_by_rule[i]
             << (i + 1 == kRuleCount ? "\n" : ",\n");
     }
     out << "    },\n";
     out << "    \"findings\": [\n";
-    for (std::size_t i = 0; i < result.findings.size(); ++i) {
+    for (size_t i = 0; i < result.findings.size(); ++i) {
         const AnomalyFinding& finding = result.findings[i];
         out << "      {\n";
         out << "        \"rule\": " << json_string(rule_name(finding.rule)) << ",\n";
@@ -509,7 +509,7 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
     out << "  },\n";
 
     out << "  \"malformed_samples\": [\n";
-    for (std::size_t i = 0; i < result.malformed_samples.size(); ++i) {
+    for (size_t i = 0; i < result.malformed_samples.size(); ++i) {
         const MalformedSample& sample = result.malformed_samples[i];
         out << "    {\"line_number\": " << sample.line_number
             << ", \"reason\": " << json_string(sample.reason) << "}"
@@ -532,7 +532,7 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
         << ", \"threshold\": " << result.config.restricted_threshold
         << ", \"window_seconds\": " << result.config.restricted_window_seconds
         << ", \"prefixes\": [";
-    for (std::size_t i = 0; i < result.config.restricted_prefixes.size(); ++i) {
+    for (size_t i = 0; i < result.config.restricted_prefixes.size(); ++i) {
         if (i != 0) {
             out << ", ";
         }
@@ -545,7 +545,7 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
                                                "-" + clock_text(result.config.work_end_minute) +
                                                " UTC")
         << ", \"work_days\": [";
-    for (std::size_t i = 0; i < result.config.work_days.size(); ++i) {
+    for (size_t i = 0; i < result.config.work_days.size(); ++i) {
         if (i != 0) {
             out << ", ";
         }
@@ -556,10 +556,10 @@ void write_json(std::ostream& out, const AnalysisResult& result) {
     out << "}\n";
 }
 
-}  // namespace
+}
 
-ReportFormat parse_report_format(const std::string& input) {
-    const std::string format = to_lower(trim(input));
+ReportFormat parse_report_format(const string& input) {
+    const string format = to_lower(trim(input));
     if (format == "text" || format == "txt") {
         return ReportFormat::Text;
     }
@@ -581,7 +581,7 @@ const char* report_format_name(ReportFormat format) {
     return "text";
 }
 
-void write_report(std::ostream& out,
+void write_report(ostream& out,
                   const AnalysisResult& result,
                   ReportFormat format) {
     switch (format) {
@@ -597,4 +597,4 @@ void write_report(std::ostream& out,
     }
 }
 
-}  // namespace loganalyzer
+}

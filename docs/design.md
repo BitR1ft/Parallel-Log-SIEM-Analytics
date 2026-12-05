@@ -456,7 +456,7 @@ subtly different parser for parallel code.
 
 ### 10.2 Phase 2 — OpenMP
 
-- Read the file with independent `std::ifstream` handles per thread (or one
+- Read the file with independent `ifstream` handles per thread (or one
   pread-based reader) over adjusted byte ranges.
 - Use `#pragma omp parallel for schedule(dynamic, 1)` over chunks so anomaly-
   heavy chunks do not dominate; optionally test `static` and guided schedules.

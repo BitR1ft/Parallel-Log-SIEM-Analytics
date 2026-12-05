@@ -1,5 +1,3 @@
-// Command-line parsing for the sequential executable.
-
 #pragma once
 
 #include "log_analyzer/config.hpp"
@@ -9,10 +7,12 @@
 
 namespace loganalyzer {
 
+using namespace std;
+
 struct CliOptions {
-    std::string input_path;
-    std::string output_path;
-    std::string input_format = "auto";
+    string input_path;
+    string output_path;
+    string input_format = "auto";
     ReportFormat report_format = ReportFormat::Text;
     bool report_format_explicit = false;
     bool quiet = false;
@@ -21,8 +21,8 @@ struct CliOptions {
     AnalysisConfig config;
 };
 
-bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error);
-std::string usage_text();
-std::string version_text();
+bool parse_cli(int argc, char** argv, CliOptions& options, string& error);
+string usage_text();
+string version_text();
 
-}  // namespace loganalyzer
+}

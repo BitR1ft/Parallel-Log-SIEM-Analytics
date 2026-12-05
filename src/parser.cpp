@@ -1,24 +1,24 @@
-// Parser factory and input-format detection.
-
 #include "log_analyzer/parser.hpp"
 
 #include <algorithm>
 #include <fstream>
 #include <string>
 
+using namespace std;
+
 namespace loganalyzer {
 namespace {
 
-std::string extension_of(const std::string& path) {
-    const std::size_t slash = path.find_last_of("/\\");
-    const std::size_t dot = path.find_last_of('.');
-    if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) {
+string extension_of(const string& path) {
+    const size_t slash = path.find_last_of("/\\");
+    const size_t dot = path.find_last_of('.');
+    if (dot == string::npos || (slash != string::npos && dot < slash)) {
         return {};
     }
     return to_lower(path.substr(dot));
 }
 
-std::string strip_bom(const std::string& text) {
+string strip_bom(const string& text) {
     if (text.size() >= 3 &&
         static_cast<unsigned char>(text[0]) == 0xEF &&
         static_cast<unsigned char>(text[1]) == 0xBB &&
@@ -28,11 +28,11 @@ std::string strip_bom(const std::string& text) {
     return text;
 }
 
-bool starts_with_month(const std::string& line) {
+bool starts_with_month(const string& line) {
     if (line.size() < 3) {
         return false;
     }
-    const std::string prefix = to_lower(line.substr(0, 3));
+    const string prefix = to_lower(line.substr(0, 3));
     static const char* months[] = {"jan", "feb", "mar", "apr", "may", "jun",
                                    "jul", "aug", "sep", "oct", "nov", "dec"};
     for (const char* month : months) {
@@ -43,8 +43,8 @@ bool starts_with_month(const std::string& line) {
     return false;
 }
 
-bool detect_format(const std::string& path, std::string& detected, std::string& error) {
-    const std::string extension = extension_of(path);
+bool detect_format(const string& path, string& detected, string& error) {
+    const string extension = extension_of(path);
     if (extension == ".csv") {
         detected = "csv";
         return true;
@@ -54,14 +54,14 @@ bool detect_format(const std::string& path, std::string& detected, std::string& 
         return true;
     }
 
-    std::ifstream input(path);
+    ifstream input(path);
     if (!input.is_open()) {
         error = "cannot open input file: " + path;
         return false;
     }
 
-    std::string line;
-    while (std::getline(input, line)) {
+    string line;
+    while (getline(input, line)) {
         if (!line.empty() && line.back() == '\r') {
             line.pop_back();
         }
@@ -69,7 +69,7 @@ bool detect_format(const std::string& path, std::string& detected, std::string& 
         if (line.empty()) {
             continue;
         }
-        if (line[0] == '<' && line.find('>') != std::string::npos) {
+        if (line[0] == '<' && line.find('>') != string::npos) {
             detected = "syslog";
             return true;
         }
@@ -77,7 +77,7 @@ bool detect_format(const std::string& path, std::string& detected, std::string& 
             detected = "syslog";
             return true;
         }
-        if (line.find(',') != std::string::npos) {
+        if (line.find(',') != string::npos) {
             detected = "csv";
             return true;
         }
@@ -90,13 +90,13 @@ bool detect_format(const std::string& path, std::string& detected, std::string& 
     return true;
 }
 
-}  // namespace
+}
 
-std::unique_ptr<LogParser> create_parser(const std::string& path,
-                                         const std::string& requested_format,
-                                         const AnalysisConfig& config,
-                                         std::string& error) {
-    std::string format = to_lower(trim(requested_format));
+unique_ptr<LogParser> create_parser(const string& path,
+                                    const string& requested_format,
+                                    const AnalysisConfig& config,
+                                    string& error) {
+    string format = to_lower(trim(requested_format));
     if (format.empty() || format == "auto") {
         if (!detect_format(path, format, error)) {
             return nullptr;
@@ -115,4 +115,4 @@ std::unique_ptr<LogParser> create_parser(const std::string& path,
     return nullptr;
 }
 
-}  // namespace loganalyzer
+}

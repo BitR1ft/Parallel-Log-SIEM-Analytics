@@ -1,37 +1,31 @@
-// Parser for a documented subset of syslog:
-//   * RFC 5424: <PRI>1 TIMESTAMP HOST APP PROCID MSGID STRUCTURED-DATA MSG
-//   * RFC 3164: [<PRI>]Mmm dd HH:MM:SS HOST TAG: MSG
-//
-// The parser extracts the timestamp, a source IP when one is present, a
-// severity, an event category and a resource path.  It never invents a missing
-// timestamp or IP address.
-
 #include "log_analyzer/parser.hpp"
 
 #include <fstream>
 #include <string>
 #include <vector>
 
+using namespace std;
+
 namespace loganalyzer {
 namespace {
 
-std::string shorten(const std::string& text, std::size_t limit = 80) {
+string shorten(const string& text, size_t limit = 80) {
     if (text.size() <= limit) {
         return text;
     }
     return text.substr(0, limit) + "...";
 }
 
-bool parse_priority(const std::string& text, int& priority, std::size_t& position) {
+bool parse_priority(const string& text, int& priority, size_t& position) {
     if (text.empty() || text[0] != '<') {
         return false;
     }
-    const std::size_t close = text.find('>');
-    if (close == std::string::npos || close < 2 || close > 4) {
+    const size_t close = text.find('>');
+    if (close == string::npos || close < 2 || close > 4) {
         return false;
     }
     int value = 0;
-    for (std::size_t i = 1; i < close; ++i) {
+    for (size_t i = 1; i < close; ++i) {
         if (text[i] < '0' || text[i] > '9') {
             return false;
         }
@@ -65,8 +59,8 @@ Severity severity_from_priority(int priority) {
     }
 }
 
-Severity infer_severity(const std::string& message) {
-    const std::string lower = to_lower(message);
+Severity infer_severity(const string& message) {
+    const string lower = to_lower(message);
     if (contains(lower, "critical") || contains(lower, "fatal") ||
         contains(lower, "emergency") || contains(lower, "alert")) {
         return Severity::Critical;
@@ -85,14 +79,14 @@ Severity infer_severity(const std::string& message) {
     return Severity::Info;
 }
 
-bool next_token(const std::string& text, std::size_t& position, std::string& token) {
+bool next_token(const string& text, size_t& position, string& token) {
     while (position < text.size() && text[position] == ' ') {
         ++position;
     }
     if (position >= text.size()) {
         return false;
     }
-    const std::size_t start = position;
+    const size_t start = position;
     while (position < text.size() && text[position] != ' ') {
         ++position;
     }
@@ -102,10 +96,10 @@ bool next_token(const std::string& text, std::size_t& position, std::string& tok
 
 class SyslogParser final : public LogParser {
 public:
-    SyslogParser(std::string path, const AnalysisConfig& config)
-        : path_(std::move(path)), config_(config) {}
+    SyslogParser(string path, const AnalysisConfig& config)
+        : path_(move(path)), config_(config) {}
 
-    bool initialize(std::string& error) {
+    bool initialize(string& error) {
         input_.open(path_);
         if (!input_.is_open()) {
             error = "cannot open input file: " + path_;
@@ -120,8 +114,8 @@ public:
             result.status = ParseStatus::Eof;
             return result;
         }
-        std::string line;
-        if (!std::getline(input_, line)) {
+        string line;
+        if (!getline(input_, line)) {
             ParseResult result;
             if (input_.bad()) {
                 terminal_error_ = true;
@@ -146,18 +140,18 @@ public:
         return parse_line(trim(line), line_number_);
     }
 
-    std::string format_name() const override {
+    string format_name() const override {
         return "syslog";
     }
 
 private:
-    ParseResult parse_line(const std::string& input, std::uint64_t line_number) {
+    ParseResult parse_line(const string& input, uint64_t line_number) {
         ParseResult result;
         result.record.line_number = line_number;
 
-        std::string text = input;
+        string text = input;
         int priority = -1;
-        std::size_t position = 0;
+        size_t position = 0;
         if (!text.empty() && text[0] == '<') {
             if (!parse_priority(text, priority, position)) {
                 result.status = ParseStatus::Malformed;
@@ -173,21 +167,21 @@ private:
         }
 
         // RFC 5424 starts with version "1".  Require a following space.
-        const std::size_t first_space = text.find(' ');
-        const std::string version = first_space == std::string::npos
+        const size_t first_space = text.find(' ');
+        const string version = first_space == string::npos
                                         ? text
                                         : text.substr(0, first_space);
-        if (version == "1" && first_space != std::string::npos) {
+        if (version == "1" && first_space != string::npos) {
             return parse_rfc5424(text, priority, result);
         }
         return parse_rfc3164(text, priority, result);
     }
 
-    ParseResult parse_rfc5424(const std::string& text,
+    ParseResult parse_rfc5424(const string& text,
                               int priority,
                               ParseResult& result) {
-        std::size_t position = 0;
-        std::string token;
+        size_t position = 0;
+        string token;
 
         if (!next_token(text, position, token) || token != "1") {
             result.status = ParseStatus::Malformed;
@@ -195,11 +189,11 @@ private:
             return result;
         }
 
-        std::string timestamp_text;
-        std::string host;
-        std::string app;
-        std::string procid;
-        std::string msgid;
+        string timestamp_text;
+        string host;
+        string app;
+        string procid;
+        string msgid;
         if (!next_token(text, position, timestamp_text) ||
             !next_token(text, position, host) ||
             !next_token(text, position, app) ||
@@ -266,7 +260,7 @@ private:
         while (position < text.size() && text[position] == ' ') {
             ++position;
         }
-        const std::string message = position < text.size() ? text.substr(position) : "";
+        const string message = position < text.size() ? text.substr(position) : "";
 
         result.record.timestamp = timestamp;
         result.record.source_ip = host == "-" ? extract_ip_from_text(message)
@@ -282,14 +276,14 @@ private:
         return result;
     }
 
-    ParseResult parse_rfc3164(const std::string& text,
+    ParseResult parse_rfc3164(const string& text,
                               int priority,
                               ParseResult& result) {
-        std::size_t position = 0;
-        std::string month;
-        std::string day;
-        std::string clock;
-        std::string host;
+        size_t position = 0;
+        string month;
+        string day;
+        string clock;
+        string host;
         if (!next_token(text, position, month) ||
             !next_token(text, position, day) ||
             !next_token(text, position, clock) ||
@@ -309,7 +303,7 @@ private:
         while (position < text.size() && text[position] == ' ') {
             ++position;
         }
-        const std::string message = position < text.size() ? text.substr(position) : "";
+        const string message = position < text.size() ? text.substr(position) : "";
 
         result.record.timestamp = timestamp;
         result.record.source_ip = normalized_host(host, message);
@@ -324,37 +318,37 @@ private:
         return result;
     }
 
-    static std::string normalized_host(const std::string& host, const std::string& message) {
-        std::string normalized;
+    static string normalized_host(const string& host, const string& message) {
+        string normalized;
         if (host != "-" && parse_ip_address(host, normalized)) {
             return normalized;
         }
         return extract_ip_from_text(message);
     }
 
-    static bool failure_word(const std::string& message) {
-        const std::string lower = to_lower(message);
+    static bool failure_word(const string& message) {
+        const string lower = to_lower(message);
         return contains(lower, "fail") || contains(lower, "denied") ||
                contains(lower, "invalid") || contains(lower, "reject");
     }
 
-    std::string path_;
+    string path_;
     AnalysisConfig config_;
-    std::ifstream input_;
-    std::uint64_t line_number_ = 0;
+    ifstream input_;
+    uint64_t line_number_ = 0;
     bool terminal_error_ = false;
 };
 
-}  // namespace
+}
 
-std::unique_ptr<LogParser> create_syslog_parser(const std::string& path,
-                                                const AnalysisConfig& config,
-                                                std::string& error) {
-    auto parser = std::make_unique<SyslogParser>(path, config);
+unique_ptr<LogParser> create_syslog_parser(const string& path,
+                                           const AnalysisConfig& config,
+                                           string& error) {
+    auto parser = make_unique<SyslogParser>(path, config);
     if (!parser->initialize(error)) {
         return nullptr;
     }
     return parser;
 }
 
-}  // namespace loganalyzer
+}

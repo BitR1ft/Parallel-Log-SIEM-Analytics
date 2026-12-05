@@ -1,5 +1,3 @@
-// Command-line parsing.  No third-party argument-parsing dependency is used.
-
 #include "log_analyzer/cli.hpp"
 
 #include <algorithm>
@@ -10,58 +8,60 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 namespace loganalyzer {
 namespace {
 
-bool parse_u64(const std::string& text, std::uint64_t& value) {
+bool parse_u64(const string& text, uint64_t& value) {
     if (text.empty() || text[0] == '-') {
         return false;
     }
     errno = 0;
     char* end = nullptr;
-    const unsigned long long parsed = std::strtoull(text.c_str(), &end, 10);
+    const unsigned long long parsed = strtoull(text.c_str(), &end, 10);
     if (errno != 0 || end == text.c_str() || *end != '\0') {
         return false;
     }
-    value = static_cast<std::uint64_t>(parsed);
+    value = static_cast<uint64_t>(parsed);
     return true;
 }
 
-bool parse_i64(const std::string& text, std::int64_t& value) {
+bool parse_i64(const string& text, int64_t& value) {
     if (text.empty()) {
         return false;
     }
     errno = 0;
     char* end = nullptr;
-    const long long parsed = std::strtoll(text.c_str(), &end, 10);
+    const long long parsed = strtoll(text.c_str(), &end, 10);
     if (errno != 0 || end == text.c_str() || *end != '\0') {
         return false;
     }
-    value = static_cast<std::int64_t>(parsed);
+    value = static_cast<int64_t>(parsed);
     return true;
 }
 
-bool parse_double(const std::string& text, double& value) {
+bool parse_double(const string& text, double& value) {
     if (text.empty()) {
         return false;
     }
     errno = 0;
     char* end = nullptr;
-    const double parsed = std::strtod(text.c_str(), &end);
-    if (errno != 0 || end == text.c_str() || *end != '\0' || !std::isfinite(parsed)) {
+    const double parsed = strtod(text.c_str(), &end);
+    if (errno != 0 || end == text.c_str() || *end != '\0' || !isfinite(parsed)) {
         return false;
     }
     value = parsed;
     return true;
 }
 
-bool parse_clock(const std::string& text, int& minutes) {
-    const std::size_t colon = text.find(':');
-    if (colon == std::string::npos || text.find(':', colon + 1) != std::string::npos) {
+bool parse_clock(const string& text, int& minutes) {
+    const size_t colon = text.find(':');
+    if (colon == string::npos || text.find(':', colon + 1) != string::npos) {
         return false;
     }
-    std::uint64_t hour = 0;
-    std::uint64_t minute = 0;
+    uint64_t hour = 0;
+    uint64_t minute = 0;
     if (!parse_u64(text.substr(0, colon), hour) ||
         !parse_u64(text.substr(colon + 1), minute)) {
         return false;
@@ -73,13 +73,13 @@ bool parse_clock(const std::string& text, int& minutes) {
     return true;
 }
 
-bool parse_work_hours(const std::string& text, AnalysisConfig& config, std::string& error) {
+bool parse_work_hours(const string& text, AnalysisConfig& config, string& error) {
     if (to_lower(trim(text)) == "off") {
         config.enable_non_working = false;
         return true;
     }
-    const std::size_t dash = text.find('-');
-    if (dash == std::string::npos || dash == 0 || dash + 1 >= text.size()) {
+    const size_t dash = text.find('-');
+    if (dash == string::npos || dash == 0 || dash + 1 >= text.size()) {
         error = "invalid --work-hours value '" + text + "' (expected HH:MM-HH:MM or off)";
         return false;
     }
@@ -96,19 +96,19 @@ bool parse_work_hours(const std::string& text, AnalysisConfig& config, std::stri
     return true;
 }
 
-bool parse_work_days(const std::string& text, AnalysisConfig& config, std::string& error) {
-    std::vector<int> days;
-    std::stringstream stream(text);
-    std::string token;
-    while (std::getline(stream, token, ',')) {
+bool parse_work_days(const string& text, AnalysisConfig& config, string& error) {
+    vector<int> days;
+    stringstream stream(text);
+    string token;
+    while (getline(stream, token, ',')) {
         token = trim(token);
         if (token.empty()) {
             continue;
         }
-        const std::size_t dash = token.find('-');
-        std::uint64_t first = 0;
-        std::uint64_t last = 0;
-        if (dash == std::string::npos) {
+        const size_t dash = token.find('-');
+        uint64_t first = 0;
+        uint64_t last = 0;
+        if (dash == string::npos) {
             if (!parse_u64(token, first)) {
                 error = "invalid --work-days token '" + token + "'";
                 return false;
@@ -125,7 +125,7 @@ bool parse_work_days(const std::string& text, AnalysisConfig& config, std::strin
             error = "work days must be in the range 1-7 and ordered (got '" + token + "')";
             return false;
         }
-        for (std::uint64_t day = first; day <= last; ++day) {
+        for (uint64_t day = first; day <= last; ++day) {
             days.push_back(static_cast<int>(day));
         }
     }
@@ -133,14 +133,14 @@ bool parse_work_days(const std::string& text, AnalysisConfig& config, std::strin
         error = " --work-days requires at least one day";
         return false;
     }
-    std::sort(days.begin(), days.end());
-    days.erase(std::unique(days.begin(), days.end()), days.end());
+    sort(days.begin(), days.end());
+    days.erase(unique(days.begin(), days.end()), days.end());
     config.work_days = days;
     return true;
 }
 
-bool disable_rule(const std::string& name, AnalysisConfig& config, std::string& error) {
-    const std::string rule = to_lower(trim(name));
+bool disable_rule(const string& name, AnalysisConfig& config, string& error) {
+    const string rule = to_lower(trim(name));
     if (rule == "failed_login" || rule == "failed-logins" ||
         rule == "repeated_failed_logins") {
         config.enable_failed_login = false;
@@ -168,18 +168,18 @@ bool disable_rule(const std::string& name, AnalysisConfig& config, std::string& 
     return false;
 }
 
-std::string extension_of(const std::string& path) {
-    const std::size_t slash = path.find_last_of("/\\");
-    const std::size_t dot = path.find_last_of('.');
-    if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) {
+string extension_of(const string& path) {
+    const size_t slash = path.find_last_of("/\\");
+    const size_t dot = path.find_last_of('.');
+    if (dot == string::npos || (slash != string::npos && dot < slash)) {
         return {};
     }
     return to_lower(path.substr(dot));
 }
 
-}  // namespace
+}
 
-std::string usage_text() {
+string usage_text() {
     return
         "Usage: log_analyzer <input-file> [options]\n"
         "\n"
@@ -220,18 +220,18 @@ std::string usage_text() {
         "Exit codes: 0 success, 1 input/output error, 2 invalid command line.\n";
 }
 
-std::string version_text() {
+string version_text() {
     return "log_analyzer 1.0.0-phase1 (sequential baseline)\n";
 }
 
-bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error) {
+bool parse_cli(int argc, char** argv, CliOptions& options, string& error) {
     if (argc <= 1) {
         error = "missing input file";
         return false;
     }
 
     for (int i = 1; i < argc; ++i) {
-        std::string argument = argv[i];
+        string argument = argv[i];
         if (argument == "--help" || argument == "-h") {
             options.show_help = true;
             return true;
@@ -246,16 +246,16 @@ bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error) {
         }
 
         if (argument.rfind("--", 0) == 0) {
-            std::string name = argument;
-            std::string inline_value;
-            const std::size_t equals = argument.find('=');
-            if (equals != std::string::npos) {
+            string name = argument;
+            string inline_value;
+            const size_t equals = argument.find('=');
+            if (equals != string::npos) {
                 name = argument.substr(0, equals);
                 inline_value = argument.substr(equals + 1);
             }
 
-            auto take_value = [&](std::string& value) -> bool {
-                if (equals != std::string::npos) {
+            auto take_value = [&](string& value) -> bool {
+                if (equals != string::npos) {
                     if (inline_value.empty()) {
                         error = "option " + name + " requires a value";
                         return false;
@@ -271,9 +271,9 @@ bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error) {
                 return true;
             };
 
-            std::string value;
-            std::uint64_t u64 = 0;
-            std::int64_t i64 = 0;
+            string value;
+            uint64_t u64 = 0;
+            int64_t i64 = 0;
             double dbl = 0.0;
 
             if (name == "--input-format") {
@@ -403,7 +403,7 @@ bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error) {
                     error = "invalid --top '" + value + "'";
                     return false;
                 }
-                options.config.top_n = static_cast<std::size_t>(u64);
+                options.config.top_n = static_cast<size_t>(u64);
             } else {
                 error = "unknown option '" + name + "'";
                 return false;
@@ -428,7 +428,7 @@ bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error) {
     }
 
     if (!options.report_format_explicit && !options.output_path.empty()) {
-        const std::string extension = extension_of(options.output_path);
+        const string extension = extension_of(options.output_path);
         if (extension == ".csv") {
             options.report_format = ReportFormat::Csv;
         } else if (extension == ".json") {
@@ -438,4 +438,4 @@ bool parse_cli(int argc, char** argv, CliOptions& options, std::string& error) {
     return true;
 }
 
-}  // namespace loganalyzer
+}
