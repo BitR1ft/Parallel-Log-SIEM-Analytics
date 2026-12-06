@@ -454,25 +454,46 @@ count:
 This preserves the Phase 1 parser semantics instead of inventing a second,
 subtly different parser for parallel code.
 
-### 10.2 Phase 2 — OpenMP
+### 10.2 Phase 2 — OpenMP (implemented)
 
-- Read the file with independent `std::ifstream` handles per thread (or one
-  pread-based reader) over adjusted byte ranges.
-- Use `#pragma omp parallel for schedule(dynamic, 1)` over chunks so anomaly-
-  heavy chunks do not dominate; optionally test `static` and guided schedules.
-- Give each thread a private `Analyzer`-like accumulator. Merge per-IP maps by
-  summing counters and concatenating timestamp vectors, merge severity/event
-  arrays and minute buckets, then run finalisation once on the merged state.
-- Avoid sharing `unordered_map` nodes across threads; false sharing on counters
-  is avoided by per-thread accumulators.
-- Determinism: merge IP keys in sorted order and apply the existing finding
-  sort. Report output must be byte-identical to Phase 1 apart from timing
-  fields.
-- Measure 1, 2, 4 and 8 threads on the same datasets. Report speedup
-  `T1/Tp`, parallel efficiency `speedup/p`, and the effect of chunk size.
+The implementation follows 10.1 with these concrete choices:
 
-Key risks: CSV multiline boundary handling, load imbalance from injected
-anomaly bursts, memory bandwidth, and the serial merge/finalisation tail.
+- The input is mapped read-only with `mmap`; every worker reads the same bytes
+  without reopening the file. This replaced the earlier per-thread `ifstream`
+  idea because it removes duplicated read buffers and keeps chunk offsets
+  explicit.
+- CSV boundaries are found by one quote-state scan over the data range. The
+  scan handles doubled quotes and embedded newlines exactly like the
+  sequential logical-line reader. Syslog boundaries are the next `\n`.
+- The CSV header and `CsvSchema` are built once by the main thread. Leading
+  blank lines before the header are counted by the main thread; all other
+  blank lines are counted by the chunk that contains them.
+- `#pragma omp parallel for schedule(dynamic, 1)` is used over chunks. The
+  automatic target is `threads * 8` chunks, clamped to 256 KiB - 16 MiB and
+  capped at 65,536 chunks; `--chunk-kb N` overrides it.
+- Each chunk owns a private `Analyzer`. `Analyzer::merge_from` sums counters
+  and arrays, merges per-IP counters and timestamp vectors, sums error-minute
+  buckets and appends malformed samples in file order. Detection runs once in
+  `finalize()` after the merge, so cross-chunk bursts and baselines are
+  preserved.
+- The merge loop uses per-chunk release/acquire flags. The OpenMP barrier
+  already orders the hand-off; the flags also make it visible to
+  ThreadSanitizer, which does not instrument libgomp's barrier.
+- Shared parser code lives in `parser_internal.hpp` and is used by both the
+  sequential parsers and the parallel chunk readers, preventing semantic drift.
+- The sequential and OpenMP binaries are separate targets
+  (`build/log_analyzer` and `build/log_analyzer_omp`); `--threads` and
+  `--chunk-kb` are accepted only by the OpenMP build.
+
+Measured results for 1, 2, 4 and 8 threads, the chunk-size experiment, and the
+observed-vs-ideal discussion are in `docs/phase2_report.md`. The main result on
+5,000,000 records is 3.34x speedup at 8 threads (efficiency 0.42) on the
+4-core / 8-thread host.
+
+Key risks that materialised: CSV multiline boundary handling (covered by
+dedicated fixtures), load imbalance from injected anomaly bursts (dynamic
+scheduling helps), memory bandwidth, and the serial merge/finalisation tail
+(the dominant reason efficiency falls at 8 threads).
 
 ### 10.3 Phase 3 — MPI
 
