@@ -1,0 +1,17 @@
+captured_utc=2026-12-05T10:03:24+00:00
+platform=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+kernel=6.18.58.1-microsoft-standard-WSL2
+distribution=Ubuntu 26.04.1 LTS
+cpu_model=AMD Ryzen 5 PRO 3500U w/ Radeon Vega Mobile Gfx
+logical_cpus=8
+nproc=8
+memory_total=7050912 kB
+compiler=g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+python=3.13.18
+repo=/home/ctfad/PDC/Parallel-Log-SIEM-Analytics
+git_head=6ff4c704a87a7cc05e6bd67000331c0fae074e97
+git_dirty=no
+sequential_binary=/home/ctfad/PDC/Parallel-Log-SIEM-Analytics/build/log_analyzer
+openmp_binary=/home/ctfad/PDC/Parallel-Log-SIEM-Analytics/build/log_analyzer_omp
+cxxflags=-O2 -std=c++17 -Wall -Wextra -Wpedantic
+openmp_flags=-fopenmp -DUSE_OPENMP

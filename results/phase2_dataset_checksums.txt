@@ -1,0 +1,6 @@
+# Synthetic Phase 2 datasets
+# Generator: build/gen_dataset --seed 426
+# Regenerate with: make benchmark-parallel (or build/gen_dataset directly)
+5bea84b21475c6055fe69e57d66c9d1bd74511a2d6fb419341b97eb0e827f166  data/generated/logs_100k.csv
+cb3cb0105a429731af994bb3b6130da2d9c6b3065ab45971b27c56ecaf4ff2b5  data/generated/logs_1m.csv
+7bd997e2a1a0013419e02a34e75abed14d1f7331d51e7a1d5eb8bbe964df2265  data/generated/logs_5m.csv
