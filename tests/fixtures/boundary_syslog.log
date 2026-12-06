@@ -1,0 +1,1200 @@
+
+<13>Feb 15 10:01:00 host1 sshd[1]: Failed password for user1 from 10.0.1.2
+<14>Mar 15 10:02:00 host2 sshd[2]: Failed password for user2 from 10.0.2.3
+<16>1 2026-01-15T10:03:00Z host3 app 3 msg - user login failed from 10.0.3.4 for /admin
+<16>Feb 15 10:04:00 host4 sshd[4]: Failed password for user4 from 10.0.0.5
+<12>Mar 15 10:05:00 host0 sshd[5]: Failed password for user5 from 10.0.1.6
+<16>1 2026-01-15T10:06:00Z host1 app 6 msg - user login failed from 10.0.2.7 for /admin
+<14>Feb 15 10:07:00 host2 sshd[7]: Failed password for user0 from 10.0.3.8
+<15>Mar 15 10:08:00 host3 sshd[8]: Failed password for user1 from 10.0.0.9
+<16>1 2026-01-15T10:09:00Z host4 app 9 msg - user login failed from 10.0.1.1 for /admin
+<12>Feb 15 10:10:00 host0 sshd[10]: Failed password for user3 from 10.0.2.2
+
+<16>1 2026-01-15T10:12:00Z host2 app 12 msg - user login failed from 10.0.0.4 for /admin
+<15>Feb 15 10:13:00 host3 sshd[13]: Failed password for user6 from 10.0.1.5
+<16>Mar 15 10:14:00 host4 sshd[14]: Failed password for user0 from 10.0.2.6
+<16>1 2026-01-15T10:15:00Z host0 app 15 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[16]: Failed password for user2 from 10.0.0.8
+not a syslog line
+<16>1 2026-01-15T10:18:00Z host3 app 18 msg - user login failed from 10.0.2.1 for /admin
+<16>Feb 15 10:19:00 host4 sshd[19]: Failed password for user5 from 10.0.3.2
+<12>Mar 15 10:20:00 host0 sshd[20]: Failed password for user6 from 10.0.0.3
+<16>1 2026-01-15T10:21:00Z host1 app 21 msg - user login failed from 10.0.1.4 for /admin
+
+<15>Mar 15 10:23:00 host3 sshd[23]: Failed password for user2 from 10.0.3.6
+<16>1 2026-01-15T10:24:00Z host4 app 24 msg - user login failed from 10.0.0.7 for /admin
+<12>Feb 15 10:25:00 host0 sshd[25]: Failed password for user4 from 10.0.1.8
+<13>Mar 15 10:26:00 host1 sshd[26]: Failed password for user5 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 27 msg - user login failed from 10.0.3.1 for /admin
+<15>Feb 15 10:28:00 host3 sshd[28]: Failed password for user0 from 10.0.0.2
+<16>Mar 15 10:29:00 host4 sshd[29]: Failed password for user1 from 10.0.1.3
+<16>1 2026-01-15T10:30:00Z host0 app 30 msg - user login failed from 10.0.2.4 for /admin
+<13>Feb 15 10:31:00 host1 sshd[31]: Failed password for user3 from 10.0.3.5
+<14>Mar 15 10:32:00 host2 sshd[32]: Failed password for user4 from 10.0.0.6
+
+not a syslog line
+<12>Mar 15 10:35:00 host0 sshd[35]: Failed password for user0 from 10.0.3.9
+<16>1 2026-01-15T10:36:00Z host1 app 36 msg - user login failed from 10.0.0.1 for /admin
+<14>Feb 15 10:37:00 host2 sshd[37]: Failed password for user2 from 10.0.1.2
+<15>Mar 15 10:38:00 host3 sshd[38]: Failed password for user3 from 10.0.2.3
+<16>1 2026-01-15T10:39:00Z host4 app 39 msg - user login failed from 10.0.3.4 for /admin
+<12>Feb 15 10:40:00 host0 sshd[40]: Failed password for user5 from 10.0.0.5
+<13>Mar 15 10:41:00 host1 sshd[41]: Failed password for user6 from 10.0.1.6
+<16>1 2026-01-15T10:42:00Z host2 app 42 msg - user login failed from 10.0.2.7 for /admin
+<15>Feb 15 10:43:00 host3 sshd[43]: Failed password for user1 from 10.0.3.8
+
+<16>1 2026-01-15T10:45:00Z host0 app 45 msg - user login failed from 10.0.1.1 for /admin
+<13>Feb 15 10:46:00 host1 sshd[46]: Failed password for user4 from 10.0.2.2
+<14>Mar 15 10:47:00 host2 sshd[47]: Failed password for user5 from 10.0.3.3
+<16>1 2026-01-15T10:48:00Z host3 app 48 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[49]: Failed password for user0 from 10.0.1.5
+<12>Mar 15 10:50:00 host0 sshd[50]: Failed password for user1 from 10.0.2.6
+<16>1 2026-01-15T10:51:00Z host1 app 51 msg - user login failed from 10.0.3.7 for /admin
+<14>Feb 15 10:52:00 host2 sshd[52]: Failed password for user3 from 10.0.0.8
+<15>Mar 15 10:53:00 host3 sshd[53]: Failed password for user4 from 10.0.1.9
+<16>1 2026-01-15T10:54:00Z host4 app 54 msg - user login failed from 10.0.2.1 for /admin
+
+<13>Mar 15 10:56:00 host1 sshd[56]: Failed password for user0 from 10.0.0.3
+<16>1 2026-01-15T10:57:00Z host2 app 57 msg - user login failed from 10.0.1.4 for /admin
+<15>Feb 15 10:58:00 host3 sshd[58]: Failed password for user2 from 10.0.2.5
+<16>Mar 15 10:59:00 host4 sshd[59]: Failed password for user3 from 10.0.3.6
+<16>1 2026-01-15T10:00:00Z host0 app 60 msg - user login failed from 10.0.0.7 for /admin
+<13>Feb 15 10:01:00 host1 sshd[61]: Failed password for user5 from 10.0.1.8
+<14>Mar 15 10:02:00 host2 sshd[62]: Failed password for user6 from 10.0.2.9
+<16>1 2026-01-15T10:03:00Z host3 app 63 msg - user login failed from 10.0.3.1 for /admin
+<16>Feb 15 10:04:00 host4 sshd[64]: Failed password for user1 from 10.0.0.2
+<12>Mar 15 10:05:00 host0 sshd[65]: Failed password for user2 from 10.0.1.3
+
+<14>Feb 15 10:07:00 host2 sshd[67]: Failed password for user4 from 10.0.3.5
+not a syslog line
+<16>1 2026-01-15T10:09:00Z host4 app 69 msg - user login failed from 10.0.1.7 for /admin
+<12>Feb 15 10:10:00 host0 sshd[70]: Failed password for user0 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[71]: Failed password for user1 from 10.0.3.9
+<16>1 2026-01-15T10:12:00Z host2 app 72 msg - user login failed from 10.0.0.1 for /admin
+<15>Feb 15 10:13:00 host3 sshd[73]: Failed password for user3 from 10.0.1.2
+<16>Mar 15 10:14:00 host4 sshd[74]: Failed password for user4 from 10.0.2.3
+<16>1 2026-01-15T10:15:00Z host0 app 75 msg - user login failed from 10.0.3.4 for /admin
+<13>Feb 15 10:16:00 host1 sshd[76]: Failed password for user6 from 10.0.0.5
+
+<16>1 2026-01-15T10:18:00Z host3 app 78 msg - user login failed from 10.0.2.7 for /admin
+<16>Feb 15 10:19:00 host4 sshd[79]: Failed password for user2 from 10.0.3.8
+<12>Mar 15 10:20:00 host0 sshd[80]: Failed password for user3 from 10.0.0.9
+<16>1 2026-01-15T10:21:00Z host1 app 81 msg - user login failed from 10.0.1.1 for /admin
+<14>Feb 15 10:22:00 host2 sshd[82]: Failed password for user5 from 10.0.2.2
+<15>Mar 15 10:23:00 host3 sshd[83]: Failed password for user6 from 10.0.3.3
+<16>1 2026-01-15T10:24:00Z host4 app 84 msg - user login failed from 10.0.0.4 for /admin
+not a syslog line
+<13>Mar 15 10:26:00 host1 sshd[86]: Failed password for user2 from 10.0.2.6
+<16>1 2026-01-15T10:27:00Z host2 app 87 msg - user login failed from 10.0.3.7 for /admin
+
+<16>Mar 15 10:29:00 host4 sshd[89]: Failed password for user5 from 10.0.1.9
+<16>1 2026-01-15T10:30:00Z host0 app 90 msg - user login failed from 10.0.2.1 for /admin
+<13>Feb 15 10:31:00 host1 sshd[91]: Failed password for user0 from 10.0.3.2
+<14>Mar 15 10:32:00 host2 sshd[92]: Failed password for user1 from 10.0.0.3
+<16>1 2026-01-15T10:33:00Z host3 app 93 msg - user login failed from 10.0.1.4 for /admin
+<16>Feb 15 10:34:00 host4 sshd[94]: Failed password for user3 from 10.0.2.5
+<12>Mar 15 10:35:00 host0 sshd[95]: Failed password for user4 from 10.0.3.6
+<16>1 2026-01-15T10:36:00Z host1 app 96 msg - user login failed from 10.0.0.7 for /admin
+<14>Feb 15 10:37:00 host2 sshd[97]: Failed password for user6 from 10.0.1.8
+<15>Mar 15 10:38:00 host3 sshd[98]: Failed password for user0 from 10.0.2.9
+
+<12>Feb 15 10:40:00 host0 sshd[100]: Failed password for user2 from 10.0.0.2
+<13>Mar 15 10:41:00 host1 sshd[101]: Failed password for user3 from 10.0.1.3
+<16>1 2026-01-15T10:42:00Z host2 app 102 msg - user login failed from 10.0.2.4 for /admin
+<15>Feb 15 10:43:00 host3 sshd[103]: Failed password for user5 from 10.0.3.5
+<16>Mar 15 10:44:00 host4 sshd[104]: Failed password for user6 from 10.0.0.6
+<16>1 2026-01-15T10:45:00Z host0 app 105 msg - user login failed from 10.0.1.7 for /admin
+<13>Feb 15 10:46:00 host1 sshd[106]: Failed password for user1 from 10.0.2.8
+<14>Mar 15 10:47:00 host2 sshd[107]: Failed password for user2 from 10.0.3.9
+<16>1 2026-01-15T10:48:00Z host3 app 108 msg - user login failed from 10.0.0.1 for /admin
+<16>Feb 15 10:49:00 host4 sshd[109]: Failed password for user4 from 10.0.1.2
+
+<16>1 2026-01-15T10:51:00Z host1 app 111 msg - user login failed from 10.0.3.4 for /admin
+<14>Feb 15 10:52:00 host2 sshd[112]: Failed password for user0 from 10.0.0.5
+<15>Mar 15 10:53:00 host3 sshd[113]: Failed password for user1 from 10.0.1.6
+<16>1 2026-01-15T10:54:00Z host4 app 114 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[115]: Failed password for user3 from 10.0.3.8
+<13>Mar 15 10:56:00 host1 sshd[116]: Failed password for user4 from 10.0.0.9
+<16>1 2026-01-15T10:57:00Z host2 app 117 msg - user login failed from 10.0.1.1 for /admin
+<15>Feb 15 10:58:00 host3 sshd[118]: Failed password for user6 from 10.0.2.2
+not a syslog line
+<16>1 2026-01-15T10:00:00Z host0 app 120 msg - user login failed from 10.0.0.4 for /admin
+
+<14>Mar 15 10:02:00 host2 sshd[122]: Failed password for user3 from 10.0.2.6
+<16>1 2026-01-15T10:03:00Z host3 app 123 msg - user login failed from 10.0.3.7 for /admin
+<16>Feb 15 10:04:00 host4 sshd[124]: Failed password for user5 from 10.0.0.8
+<12>Mar 15 10:05:00 host0 sshd[125]: Failed password for user6 from 10.0.1.9
+<16>1 2026-01-15T10:06:00Z host1 app 126 msg - user login failed from 10.0.2.1 for /admin
+<14>Feb 15 10:07:00 host2 sshd[127]: Failed password for user1 from 10.0.3.2
+<15>Mar 15 10:08:00 host3 sshd[128]: Failed password for user2 from 10.0.0.3
+<16>1 2026-01-15T10:09:00Z host4 app 129 msg - user login failed from 10.0.1.4 for /admin
+<12>Feb 15 10:10:00 host0 sshd[130]: Failed password for user4 from 10.0.2.5
+<13>Mar 15 10:11:00 host1 sshd[131]: Failed password for user5 from 10.0.3.6
+
+<15>Feb 15 10:13:00 host3 sshd[133]: Failed password for user0 from 10.0.1.8
+<16>Mar 15 10:14:00 host4 sshd[134]: Failed password for user1 from 10.0.2.9
+<16>1 2026-01-15T10:15:00Z host0 app 135 msg - user login failed from 10.0.3.1 for /admin
+not a syslog line
+<14>Mar 15 10:17:00 host2 sshd[137]: Failed password for user4 from 10.0.1.3
+<16>1 2026-01-15T10:18:00Z host3 app 138 msg - user login failed from 10.0.2.4 for /admin
+<16>Feb 15 10:19:00 host4 sshd[139]: Failed password for user6 from 10.0.3.5
+<12>Mar 15 10:20:00 host0 sshd[140]: Failed password for user0 from 10.0.0.6
+<16>1 2026-01-15T10:21:00Z host1 app 141 msg - user login failed from 10.0.1.7 for /admin
+<14>Feb 15 10:22:00 host2 sshd[142]: Failed password for user2 from 10.0.2.8
+
+<16>1 2026-01-15T10:24:00Z host4 app 144 msg - user login failed from 10.0.0.1 for /admin
+<12>Feb 15 10:25:00 host0 sshd[145]: Failed password for user5 from 10.0.1.2
+<13>Mar 15 10:26:00 host1 sshd[146]: Failed password for user6 from 10.0.2.3
+<16>1 2026-01-15T10:27:00Z host2 app 147 msg - user login failed from 10.0.3.4 for /admin
+<15>Feb 15 10:28:00 host3 sshd[148]: Failed password for user1 from 10.0.0.5
+<16>Mar 15 10:29:00 host4 sshd[149]: Failed password for user2 from 10.0.1.6
+<16>1 2026-01-15T10:30:00Z host0 app 150 msg - user login failed from 10.0.2.7 for /admin
+<13>Feb 15 10:31:00 host1 sshd[151]: Failed password for user4 from 10.0.3.8
+<14>Mar 15 10:32:00 host2 sshd[152]: Failed password for user5 from 10.0.0.9
+<16>1 2026-01-15T10:33:00Z host3 app 153 msg - user login failed from 10.0.1.1 for /admin
+
+<12>Mar 15 10:35:00 host0 sshd[155]: Failed password for user1 from 10.0.3.3
+<16>1 2026-01-15T10:36:00Z host1 app 156 msg - user login failed from 10.0.0.4 for /admin
+<14>Feb 15 10:37:00 host2 sshd[157]: Failed password for user3 from 10.0.1.5
+<15>Mar 15 10:38:00 host3 sshd[158]: Failed password for user4 from 10.0.2.6
+<16>1 2026-01-15T10:39:00Z host4 app 159 msg - user login failed from 10.0.3.7 for /admin
+<12>Feb 15 10:40:00 host0 sshd[160]: Failed password for user6 from 10.0.0.8
+<13>Mar 15 10:41:00 host1 sshd[161]: Failed password for user0 from 10.0.1.9
+<16>1 2026-01-15T10:42:00Z host2 app 162 msg - user login failed from 10.0.2.1 for /admin
+<15>Feb 15 10:43:00 host3 sshd[163]: Failed password for user2 from 10.0.3.2
+<16>Mar 15 10:44:00 host4 sshd[164]: Failed password for user3 from 10.0.0.3
+
+<13>Feb 15 10:46:00 host1 sshd[166]: Failed password for user5 from 10.0.2.5
+<14>Mar 15 10:47:00 host2 sshd[167]: Failed password for user6 from 10.0.3.6
+<16>1 2026-01-15T10:48:00Z host3 app 168 msg - user login failed from 10.0.0.7 for /admin
+<16>Feb 15 10:49:00 host4 sshd[169]: Failed password for user1 from 10.0.1.8
+not a syslog line
+<16>1 2026-01-15T10:51:00Z host1 app 171 msg - user login failed from 10.0.3.1 for /admin
+<14>Feb 15 10:52:00 host2 sshd[172]: Failed password for user4 from 10.0.0.2
+<15>Mar 15 10:53:00 host3 sshd[173]: Failed password for user5 from 10.0.1.3
+<16>1 2026-01-15T10:54:00Z host4 app 174 msg - user login failed from 10.0.2.4 for /admin
+<12>Feb 15 10:55:00 host0 sshd[175]: Failed password for user0 from 10.0.3.5
+
+<16>1 2026-01-15T10:57:00Z host2 app 177 msg - user login failed from 10.0.1.7 for /admin
+<15>Feb 15 10:58:00 host3 sshd[178]: Failed password for user3 from 10.0.2.8
+<16>Mar 15 10:59:00 host4 sshd[179]: Failed password for user4 from 10.0.3.9
+<16>1 2026-01-15T10:00:00Z host0 app 180 msg - user login failed from 10.0.0.1 for /admin
+<13>Feb 15 10:01:00 host1 sshd[181]: Failed password for user6 from 10.0.1.2
+<14>Mar 15 10:02:00 host2 sshd[182]: Failed password for user0 from 10.0.2.3
+<16>1 2026-01-15T10:03:00Z host3 app 183 msg - user login failed from 10.0.3.4 for /admin
+<16>Feb 15 10:04:00 host4 sshd[184]: Failed password for user2 from 10.0.0.5
+<12>Mar 15 10:05:00 host0 sshd[185]: Failed password for user3 from 10.0.1.6
+<16>1 2026-01-15T10:06:00Z host1 app 186 msg - user login failed from 10.0.2.7 for /admin
+
+<15>Mar 15 10:08:00 host3 sshd[188]: Failed password for user6 from 10.0.0.9
+<16>1 2026-01-15T10:09:00Z host4 app 189 msg - user login failed from 10.0.1.1 for /admin
+<12>Feb 15 10:10:00 host0 sshd[190]: Failed password for user1 from 10.0.2.2
+<13>Mar 15 10:11:00 host1 sshd[191]: Failed password for user2 from 10.0.3.3
+<16>1 2026-01-15T10:12:00Z host2 app 192 msg - user login failed from 10.0.0.4 for /admin
+<15>Feb 15 10:13:00 host3 sshd[193]: Failed password for user4 from 10.0.1.5
+<16>Mar 15 10:14:00 host4 sshd[194]: Failed password for user5 from 10.0.2.6
+<16>1 2026-01-15T10:15:00Z host0 app 195 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[196]: Failed password for user0 from 10.0.0.8
+<14>Mar 15 10:17:00 host2 sshd[197]: Failed password for user1 from 10.0.1.9
+
+<16>Feb 15 10:19:00 host4 sshd[199]: Failed password for user3 from 10.0.3.2
+<12>Mar 15 10:20:00 host0 sshd[200]: Failed password for user4 from 10.0.0.3
+<16>1 2026-01-15T10:21:00Z host1 app 201 msg - user login failed from 10.0.1.4 for /admin
+<14>Feb 15 10:22:00 host2 sshd[202]: Failed password for user6 from 10.0.2.5
+<15>Mar 15 10:23:00 host3 sshd[203]: Failed password for user0 from 10.0.3.6
+<16>1 2026-01-15T10:24:00Z host4 app 204 msg - user login failed from 10.0.0.7 for /admin
+<12>Feb 15 10:25:00 host0 sshd[205]: Failed password for user2 from 10.0.1.8
+<13>Mar 15 10:26:00 host1 sshd[206]: Failed password for user3 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 207 msg - user login failed from 10.0.3.1 for /admin
+<15>Feb 15 10:28:00 host3 sshd[208]: Failed password for user5 from 10.0.0.2
+
+<16>1 2026-01-15T10:30:00Z host0 app 210 msg - user login failed from 10.0.2.4 for /admin
+<13>Feb 15 10:31:00 host1 sshd[211]: Failed password for user1 from 10.0.3.5
+<14>Mar 15 10:32:00 host2 sshd[212]: Failed password for user2 from 10.0.0.6
+<16>1 2026-01-15T10:33:00Z host3 app 213 msg - user login failed from 10.0.1.7 for /admin
+<16>Feb 15 10:34:00 host4 sshd[214]: Failed password for user4 from 10.0.2.8
+<12>Mar 15 10:35:00 host0 sshd[215]: Failed password for user5 from 10.0.3.9
+<16>1 2026-01-15T10:36:00Z host1 app 216 msg - user login failed from 10.0.0.1 for /admin
+<14>Feb 15 10:37:00 host2 sshd[217]: Failed password for user0 from 10.0.1.2
+<15>Mar 15 10:38:00 host3 sshd[218]: Failed password for user1 from 10.0.2.3
+<16>1 2026-01-15T10:39:00Z host4 app 219 msg - user login failed from 10.0.3.4 for /admin
+
+not a syslog line
+<16>1 2026-01-15T10:42:00Z host2 app 222 msg - user login failed from 10.0.2.7 for /admin
+<15>Feb 15 10:43:00 host3 sshd[223]: Failed password for user6 from 10.0.3.8
+<16>Mar 15 10:44:00 host4 sshd[224]: Failed password for user0 from 10.0.0.9
+<16>1 2026-01-15T10:45:00Z host0 app 225 msg - user login failed from 10.0.1.1 for /admin
+<13>Feb 15 10:46:00 host1 sshd[226]: Failed password for user2 from 10.0.2.2
+<14>Mar 15 10:47:00 host2 sshd[227]: Failed password for user3 from 10.0.3.3
+<16>1 2026-01-15T10:48:00Z host3 app 228 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[229]: Failed password for user5 from 10.0.1.5
+<12>Mar 15 10:50:00 host0 sshd[230]: Failed password for user6 from 10.0.2.6
+
+<14>Feb 15 10:52:00 host2 sshd[232]: Failed password for user1 from 10.0.0.8
+<15>Mar 15 10:53:00 host3 sshd[233]: Failed password for user2 from 10.0.1.9
+<16>1 2026-01-15T10:54:00Z host4 app 234 msg - user login failed from 10.0.2.1 for /admin
+<12>Feb 15 10:55:00 host0 sshd[235]: Failed password for user4 from 10.0.3.2
+<13>Mar 15 10:56:00 host1 sshd[236]: Failed password for user5 from 10.0.0.3
+<16>1 2026-01-15T10:57:00Z host2 app 237 msg - user login failed from 10.0.1.4 for /admin
+not a syslog line
+<16>Mar 15 10:59:00 host4 sshd[239]: Failed password for user1 from 10.0.3.6
+<16>1 2026-01-15T10:00:00Z host0 app 240 msg - user login failed from 10.0.0.7 for /admin
+<13>Feb 15 10:01:00 host1 sshd[241]: Failed password for user3 from 10.0.1.8
+
+<16>1 2026-01-15T10:03:00Z host3 app 243 msg - user login failed from 10.0.3.1 for /admin
+<16>Feb 15 10:04:00 host4 sshd[244]: Failed password for user6 from 10.0.0.2
+<12>Mar 15 10:05:00 host0 sshd[245]: Failed password for user0 from 10.0.1.3
+<16>1 2026-01-15T10:06:00Z host1 app 246 msg - user login failed from 10.0.2.4 for /admin
+<14>Feb 15 10:07:00 host2 sshd[247]: Failed password for user2 from 10.0.3.5
+<15>Mar 15 10:08:00 host3 sshd[248]: Failed password for user3 from 10.0.0.6
+<16>1 2026-01-15T10:09:00Z host4 app 249 msg - user login failed from 10.0.1.7 for /admin
+<12>Feb 15 10:10:00 host0 sshd[250]: Failed password for user5 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[251]: Failed password for user6 from 10.0.3.9
+<16>1 2026-01-15T10:12:00Z host2 app 252 msg - user login failed from 10.0.0.1 for /admin
+
+<16>Mar 15 10:14:00 host4 sshd[254]: Failed password for user2 from 10.0.2.3
+<16>1 2026-01-15T10:15:00Z host0 app 255 msg - user login failed from 10.0.3.4 for /admin
+<13>Feb 15 10:16:00 host1 sshd[256]: Failed password for user4 from 10.0.0.5
+<14>Mar 15 10:17:00 host2 sshd[257]: Failed password for user5 from 10.0.1.6
+<16>1 2026-01-15T10:18:00Z host3 app 258 msg - user login failed from 10.0.2.7 for /admin
+<16>Feb 15 10:19:00 host4 sshd[259]: Failed password for user0 from 10.0.3.8
+<12>Mar 15 10:20:00 host0 sshd[260]: Failed password for user1 from 10.0.0.9
+<16>1 2026-01-15T10:21:00Z host1 app 261 msg - user login failed from 10.0.1.1 for /admin
+<14>Feb 15 10:22:00 host2 sshd[262]: Failed password for user3 from 10.0.2.2
+<15>Mar 15 10:23:00 host3 sshd[263]: Failed password for user4 from 10.0.3.3
+
+<12>Feb 15 10:25:00 host0 sshd[265]: Failed password for user6 from 10.0.1.5
+<13>Mar 15 10:26:00 host1 sshd[266]: Failed password for user0 from 10.0.2.6
+<16>1 2026-01-15T10:27:00Z host2 app 267 msg - user login failed from 10.0.3.7 for /admin
+<15>Feb 15 10:28:00 host3 sshd[268]: Failed password for user2 from 10.0.0.8
+<16>Mar 15 10:29:00 host4 sshd[269]: Failed password for user3 from 10.0.1.9
+<16>1 2026-01-15T10:30:00Z host0 app 270 msg - user login failed from 10.0.2.1 for /admin
+<13>Feb 15 10:31:00 host1 sshd[271]: Failed password for user5 from 10.0.3.2
+not a syslog line
+<16>1 2026-01-15T10:33:00Z host3 app 273 msg - user login failed from 10.0.1.4 for /admin
+<16>Feb 15 10:34:00 host4 sshd[274]: Failed password for user1 from 10.0.2.5
+
+<16>1 2026-01-15T10:36:00Z host1 app 276 msg - user login failed from 10.0.0.7 for /admin
+<14>Feb 15 10:37:00 host2 sshd[277]: Failed password for user4 from 10.0.1.8
+<15>Mar 15 10:38:00 host3 sshd[278]: Failed password for user5 from 10.0.2.9
+<16>1 2026-01-15T10:39:00Z host4 app 279 msg - user login failed from 10.0.3.1 for /admin
+<12>Feb 15 10:40:00 host0 sshd[280]: Failed password for user0 from 10.0.0.2
+<13>Mar 15 10:41:00 host1 sshd[281]: Failed password for user1 from 10.0.1.3
+<16>1 2026-01-15T10:42:00Z host2 app 282 msg - user login failed from 10.0.2.4 for /admin
+<15>Feb 15 10:43:00 host3 sshd[283]: Failed password for user3 from 10.0.3.5
+<16>Mar 15 10:44:00 host4 sshd[284]: Failed password for user4 from 10.0.0.6
+<16>1 2026-01-15T10:45:00Z host0 app 285 msg - user login failed from 10.0.1.7 for /admin
+
+<14>Mar 15 10:47:00 host2 sshd[287]: Failed password for user0 from 10.0.3.9
+<16>1 2026-01-15T10:48:00Z host3 app 288 msg - user login failed from 10.0.0.1 for /admin
+not a syslog line
+<12>Mar 15 10:50:00 host0 sshd[290]: Failed password for user3 from 10.0.2.3
+<16>1 2026-01-15T10:51:00Z host1 app 291 msg - user login failed from 10.0.3.4 for /admin
+<14>Feb 15 10:52:00 host2 sshd[292]: Failed password for user5 from 10.0.0.5
+<15>Mar 15 10:53:00 host3 sshd[293]: Failed password for user6 from 10.0.1.6
+<16>1 2026-01-15T10:54:00Z host4 app 294 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[295]: Failed password for user1 from 10.0.3.8
+<13>Mar 15 10:56:00 host1 sshd[296]: Failed password for user2 from 10.0.0.9
+
+<15>Feb 15 10:58:00 host3 sshd[298]: Failed password for user4 from 10.0.2.2
+<16>Mar 15 10:59:00 host4 sshd[299]: Failed password for user5 from 10.0.3.3
+<16>1 2026-01-15T10:00:00Z host0 app 300 msg - user login failed from 10.0.0.4 for /admin
+<13>Feb 15 10:01:00 host1 sshd[301]: Failed password for user0 from 10.0.1.5
+<14>Mar 15 10:02:00 host2 sshd[302]: Failed password for user1 from 10.0.2.6
+<16>1 2026-01-15T10:03:00Z host3 app 303 msg - user login failed from 10.0.3.7 for /admin
+<16>Feb 15 10:04:00 host4 sshd[304]: Failed password for user3 from 10.0.0.8
+<12>Mar 15 10:05:00 host0 sshd[305]: Failed password for user4 from 10.0.1.9
+<16>1 2026-01-15T10:06:00Z host1 app 306 msg - user login failed from 10.0.2.1 for /admin
+<14>Feb 15 10:07:00 host2 sshd[307]: Failed password for user6 from 10.0.3.2
+
+<16>1 2026-01-15T10:09:00Z host4 app 309 msg - user login failed from 10.0.1.4 for /admin
+<12>Feb 15 10:10:00 host0 sshd[310]: Failed password for user2 from 10.0.2.5
+<13>Mar 15 10:11:00 host1 sshd[311]: Failed password for user3 from 10.0.3.6
+<16>1 2026-01-15T10:12:00Z host2 app 312 msg - user login failed from 10.0.0.7 for /admin
+<15>Feb 15 10:13:00 host3 sshd[313]: Failed password for user5 from 10.0.1.8
+<16>Mar 15 10:14:00 host4 sshd[314]: Failed password for user6 from 10.0.2.9
+<16>1 2026-01-15T10:15:00Z host0 app 315 msg - user login failed from 10.0.3.1 for /admin
+<13>Feb 15 10:16:00 host1 sshd[316]: Failed password for user1 from 10.0.0.2
+<14>Mar 15 10:17:00 host2 sshd[317]: Failed password for user2 from 10.0.1.3
+<16>1 2026-01-15T10:18:00Z host3 app 318 msg - user login failed from 10.0.2.4 for /admin
+
+<12>Mar 15 10:20:00 host0 sshd[320]: Failed password for user5 from 10.0.0.6
+<16>1 2026-01-15T10:21:00Z host1 app 321 msg - user login failed from 10.0.1.7 for /admin
+<14>Feb 15 10:22:00 host2 sshd[322]: Failed password for user0 from 10.0.2.8
+not a syslog line
+<16>1 2026-01-15T10:24:00Z host4 app 324 msg - user login failed from 10.0.0.1 for /admin
+<12>Feb 15 10:25:00 host0 sshd[325]: Failed password for user3 from 10.0.1.2
+<13>Mar 15 10:26:00 host1 sshd[326]: Failed password for user4 from 10.0.2.3
+<16>1 2026-01-15T10:27:00Z host2 app 327 msg - user login failed from 10.0.3.4 for /admin
+<15>Feb 15 10:28:00 host3 sshd[328]: Failed password for user6 from 10.0.0.5
+<16>Mar 15 10:29:00 host4 sshd[329]: Failed password for user0 from 10.0.1.6
+
+<13>Feb 15 10:31:00 host1 sshd[331]: Failed password for user2 from 10.0.3.8
+<14>Mar 15 10:32:00 host2 sshd[332]: Failed password for user3 from 10.0.0.9
+<16>1 2026-01-15T10:33:00Z host3 app 333 msg - user login failed from 10.0.1.1 for /admin
+<16>Feb 15 10:34:00 host4 sshd[334]: Failed password for user5 from 10.0.2.2
+<12>Mar 15 10:35:00 host0 sshd[335]: Failed password for user6 from 10.0.3.3
+<16>1 2026-01-15T10:36:00Z host1 app 336 msg - user login failed from 10.0.0.4 for /admin
+<14>Feb 15 10:37:00 host2 sshd[337]: Failed password for user1 from 10.0.1.5
+<15>Mar 15 10:38:00 host3 sshd[338]: Failed password for user2 from 10.0.2.6
+<16>1 2026-01-15T10:39:00Z host4 app 339 msg - user login failed from 10.0.3.7 for /admin
+not a syslog line
+
+<16>1 2026-01-15T10:42:00Z host2 app 342 msg - user login failed from 10.0.2.1 for /admin
+<15>Feb 15 10:43:00 host3 sshd[343]: Failed password for user0 from 10.0.3.2
+<16>Mar 15 10:44:00 host4 sshd[344]: Failed password for user1 from 10.0.0.3
+<16>1 2026-01-15T10:45:00Z host0 app 345 msg - user login failed from 10.0.1.4 for /admin
+<13>Feb 15 10:46:00 host1 sshd[346]: Failed password for user3 from 10.0.2.5
+<14>Mar 15 10:47:00 host2 sshd[347]: Failed password for user4 from 10.0.3.6
+<16>1 2026-01-15T10:48:00Z host3 app 348 msg - user login failed from 10.0.0.7 for /admin
+<16>Feb 15 10:49:00 host4 sshd[349]: Failed password for user6 from 10.0.1.8
+<12>Mar 15 10:50:00 host0 sshd[350]: Failed password for user0 from 10.0.2.9
+<16>1 2026-01-15T10:51:00Z host1 app 351 msg - user login failed from 10.0.3.1 for /admin
+
+<15>Mar 15 10:53:00 host3 sshd[353]: Failed password for user3 from 10.0.1.3
+<16>1 2026-01-15T10:54:00Z host4 app 354 msg - user login failed from 10.0.2.4 for /admin
+<12>Feb 15 10:55:00 host0 sshd[355]: Failed password for user5 from 10.0.3.5
+<13>Mar 15 10:56:00 host1 sshd[356]: Failed password for user6 from 10.0.0.6
+<16>1 2026-01-15T10:57:00Z host2 app 357 msg - user login failed from 10.0.1.7 for /admin
+<15>Feb 15 10:58:00 host3 sshd[358]: Failed password for user1 from 10.0.2.8
+<16>Mar 15 10:59:00 host4 sshd[359]: Failed password for user2 from 10.0.3.9
+<16>1 2026-01-15T10:00:00Z host0 app 360 msg - user login failed from 10.0.0.1 for /admin
+<13>Feb 15 10:01:00 host1 sshd[361]: Failed password for user4 from 10.0.1.2
+<14>Mar 15 10:02:00 host2 sshd[362]: Failed password for user5 from 10.0.2.3
+
+<16>Feb 15 10:04:00 host4 sshd[364]: Failed password for user0 from 10.0.0.5
+<12>Mar 15 10:05:00 host0 sshd[365]: Failed password for user1 from 10.0.1.6
+<16>1 2026-01-15T10:06:00Z host1 app 366 msg - user login failed from 10.0.2.7 for /admin
+<14>Feb 15 10:07:00 host2 sshd[367]: Failed password for user3 from 10.0.3.8
+<15>Mar 15 10:08:00 host3 sshd[368]: Failed password for user4 from 10.0.0.9
+<16>1 2026-01-15T10:09:00Z host4 app 369 msg - user login failed from 10.0.1.1 for /admin
+<12>Feb 15 10:10:00 host0 sshd[370]: Failed password for user6 from 10.0.2.2
+<13>Mar 15 10:11:00 host1 sshd[371]: Failed password for user0 from 10.0.3.3
+<16>1 2026-01-15T10:12:00Z host2 app 372 msg - user login failed from 10.0.0.4 for /admin
+<15>Feb 15 10:13:00 host3 sshd[373]: Failed password for user2 from 10.0.1.5
+
+<16>1 2026-01-15T10:15:00Z host0 app 375 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[376]: Failed password for user5 from 10.0.0.8
+<14>Mar 15 10:17:00 host2 sshd[377]: Failed password for user6 from 10.0.1.9
+<16>1 2026-01-15T10:18:00Z host3 app 378 msg - user login failed from 10.0.2.1 for /admin
+<16>Feb 15 10:19:00 host4 sshd[379]: Failed password for user1 from 10.0.3.2
+<12>Mar 15 10:20:00 host0 sshd[380]: Failed password for user2 from 10.0.0.3
+<16>1 2026-01-15T10:21:00Z host1 app 381 msg - user login failed from 10.0.1.4 for /admin
+<14>Feb 15 10:22:00 host2 sshd[382]: Failed password for user4 from 10.0.2.5
+<15>Mar 15 10:23:00 host3 sshd[383]: Failed password for user5 from 10.0.3.6
+<16>1 2026-01-15T10:24:00Z host4 app 384 msg - user login failed from 10.0.0.7 for /admin
+
+<13>Mar 15 10:26:00 host1 sshd[386]: Failed password for user1 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 387 msg - user login failed from 10.0.3.1 for /admin
+<15>Feb 15 10:28:00 host3 sshd[388]: Failed password for user3 from 10.0.0.2
+<16>Mar 15 10:29:00 host4 sshd[389]: Failed password for user4 from 10.0.1.3
+<16>1 2026-01-15T10:30:00Z host0 app 390 msg - user login failed from 10.0.2.4 for /admin
+not a syslog line
+<14>Mar 15 10:32:00 host2 sshd[392]: Failed password for user0 from 10.0.0.6
+<16>1 2026-01-15T10:33:00Z host3 app 393 msg - user login failed from 10.0.1.7 for /admin
+<16>Feb 15 10:34:00 host4 sshd[394]: Failed password for user2 from 10.0.2.8
+<12>Mar 15 10:35:00 host0 sshd[395]: Failed password for user3 from 10.0.3.9
+
+<14>Feb 15 10:37:00 host2 sshd[397]: Failed password for user5 from 10.0.1.2
+<15>Mar 15 10:38:00 host3 sshd[398]: Failed password for user6 from 10.0.2.3
+<16>1 2026-01-15T10:39:00Z host4 app 399 msg - user login failed from 10.0.3.4 for /admin
+<12>Feb 15 10:40:00 host0 sshd[400]: Failed password for user1 from 10.0.0.5
+<13>Mar 15 10:41:00 host1 sshd[401]: Failed password for user2 from 10.0.1.6
+<16>1 2026-01-15T10:42:00Z host2 app 402 msg - user login failed from 10.0.2.7 for /admin
+<15>Feb 15 10:43:00 host3 sshd[403]: Failed password for user4 from 10.0.3.8
+<16>Mar 15 10:44:00 host4 sshd[404]: Failed password for user5 from 10.0.0.9
+<16>1 2026-01-15T10:45:00Z host0 app 405 msg - user login failed from 10.0.1.1 for /admin
+<13>Feb 15 10:46:00 host1 sshd[406]: Failed password for user0 from 10.0.2.2
+
+<16>1 2026-01-15T10:48:00Z host3 app 408 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[409]: Failed password for user3 from 10.0.1.5
+<12>Mar 15 10:50:00 host0 sshd[410]: Failed password for user4 from 10.0.2.6
+<16>1 2026-01-15T10:51:00Z host1 app 411 msg - user login failed from 10.0.3.7 for /admin
+<14>Feb 15 10:52:00 host2 sshd[412]: Failed password for user6 from 10.0.0.8
+<15>Mar 15 10:53:00 host3 sshd[413]: Failed password for user0 from 10.0.1.9
+<16>1 2026-01-15T10:54:00Z host4 app 414 msg - user login failed from 10.0.2.1 for /admin
+<12>Feb 15 10:55:00 host0 sshd[415]: Failed password for user2 from 10.0.3.2
+<13>Mar 15 10:56:00 host1 sshd[416]: Failed password for user3 from 10.0.0.3
+<16>1 2026-01-15T10:57:00Z host2 app 417 msg - user login failed from 10.0.1.4 for /admin
+
+<16>Mar 15 10:59:00 host4 sshd[419]: Failed password for user6 from 10.0.3.6
+<16>1 2026-01-15T10:00:00Z host0 app 420 msg - user login failed from 10.0.0.7 for /admin
+<13>Feb 15 10:01:00 host1 sshd[421]: Failed password for user1 from 10.0.1.8
+<14>Mar 15 10:02:00 host2 sshd[422]: Failed password for user2 from 10.0.2.9
+<16>1 2026-01-15T10:03:00Z host3 app 423 msg - user login failed from 10.0.3.1 for /admin
+<16>Feb 15 10:04:00 host4 sshd[424]: Failed password for user4 from 10.0.0.2
+not a syslog line
+<16>1 2026-01-15T10:06:00Z host1 app 426 msg - user login failed from 10.0.2.4 for /admin
+<14>Feb 15 10:07:00 host2 sshd[427]: Failed password for user0 from 10.0.3.5
+<15>Mar 15 10:08:00 host3 sshd[428]: Failed password for user1 from 10.0.0.6
+
+<12>Feb 15 10:10:00 host0 sshd[430]: Failed password for user3 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[431]: Failed password for user4 from 10.0.3.9
+<16>1 2026-01-15T10:12:00Z host2 app 432 msg - user login failed from 10.0.0.1 for /admin
+<15>Feb 15 10:13:00 host3 sshd[433]: Failed password for user6 from 10.0.1.2
+<16>Mar 15 10:14:00 host4 sshd[434]: Failed password for user0 from 10.0.2.3
+<16>1 2026-01-15T10:15:00Z host0 app 435 msg - user login failed from 10.0.3.4 for /admin
+<13>Feb 15 10:16:00 host1 sshd[436]: Failed password for user2 from 10.0.0.5
+<14>Mar 15 10:17:00 host2 sshd[437]: Failed password for user3 from 10.0.1.6
+<16>1 2026-01-15T10:18:00Z host3 app 438 msg - user login failed from 10.0.2.7 for /admin
+<16>Feb 15 10:19:00 host4 sshd[439]: Failed password for user5 from 10.0.3.8
+
+<16>1 2026-01-15T10:21:00Z host1 app 441 msg - user login failed from 10.0.1.1 for /admin
+not a syslog line
+<15>Mar 15 10:23:00 host3 sshd[443]: Failed password for user2 from 10.0.3.3
+<16>1 2026-01-15T10:24:00Z host4 app 444 msg - user login failed from 10.0.0.4 for /admin
+<12>Feb 15 10:25:00 host0 sshd[445]: Failed password for user4 from 10.0.1.5
+<13>Mar 15 10:26:00 host1 sshd[446]: Failed password for user5 from 10.0.2.6
+<16>1 2026-01-15T10:27:00Z host2 app 447 msg - user login failed from 10.0.3.7 for /admin
+<15>Feb 15 10:28:00 host3 sshd[448]: Failed password for user0 from 10.0.0.8
+<16>Mar 15 10:29:00 host4 sshd[449]: Failed password for user1 from 10.0.1.9
+<16>1 2026-01-15T10:30:00Z host0 app 450 msg - user login failed from 10.0.2.1 for /admin
+
+<14>Mar 15 10:32:00 host2 sshd[452]: Failed password for user4 from 10.0.0.3
+<16>1 2026-01-15T10:33:00Z host3 app 453 msg - user login failed from 10.0.1.4 for /admin
+<16>Feb 15 10:34:00 host4 sshd[454]: Failed password for user6 from 10.0.2.5
+<12>Mar 15 10:35:00 host0 sshd[455]: Failed password for user0 from 10.0.3.6
+<16>1 2026-01-15T10:36:00Z host1 app 456 msg - user login failed from 10.0.0.7 for /admin
+<14>Feb 15 10:37:00 host2 sshd[457]: Failed password for user2 from 10.0.1.8
+<15>Mar 15 10:38:00 host3 sshd[458]: Failed password for user3 from 10.0.2.9
+<16>1 2026-01-15T10:39:00Z host4 app 459 msg - user login failed from 10.0.3.1 for /admin
+<12>Feb 15 10:40:00 host0 sshd[460]: Failed password for user5 from 10.0.0.2
+<13>Mar 15 10:41:00 host1 sshd[461]: Failed password for user6 from 10.0.1.3
+
+<15>Feb 15 10:43:00 host3 sshd[463]: Failed password for user1 from 10.0.3.5
+<16>Mar 15 10:44:00 host4 sshd[464]: Failed password for user2 from 10.0.0.6
+<16>1 2026-01-15T10:45:00Z host0 app 465 msg - user login failed from 10.0.1.7 for /admin
+<13>Feb 15 10:46:00 host1 sshd[466]: Failed password for user4 from 10.0.2.8
+<14>Mar 15 10:47:00 host2 sshd[467]: Failed password for user5 from 10.0.3.9
+<16>1 2026-01-15T10:48:00Z host3 app 468 msg - user login failed from 10.0.0.1 for /admin
+<16>Feb 15 10:49:00 host4 sshd[469]: Failed password for user0 from 10.0.1.2
+<12>Mar 15 10:50:00 host0 sshd[470]: Failed password for user1 from 10.0.2.3
+<16>1 2026-01-15T10:51:00Z host1 app 471 msg - user login failed from 10.0.3.4 for /admin
+<14>Feb 15 10:52:00 host2 sshd[472]: Failed password for user3 from 10.0.0.5
+
+<16>1 2026-01-15T10:54:00Z host4 app 474 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[475]: Failed password for user6 from 10.0.3.8
+not a syslog line
+<16>1 2026-01-15T10:57:00Z host2 app 477 msg - user login failed from 10.0.1.1 for /admin
+<15>Feb 15 10:58:00 host3 sshd[478]: Failed password for user2 from 10.0.2.2
+<16>Mar 15 10:59:00 host4 sshd[479]: Failed password for user3 from 10.0.3.3
+<16>1 2026-01-15T10:00:00Z host0 app 480 msg - user login failed from 10.0.0.4 for /admin
+<13>Feb 15 10:01:00 host1 sshd[481]: Failed password for user5 from 10.0.1.5
+<14>Mar 15 10:02:00 host2 sshd[482]: Failed password for user6 from 10.0.2.6
+<16>1 2026-01-15T10:03:00Z host3 app 483 msg - user login failed from 10.0.3.7 for /admin
+
+<12>Mar 15 10:05:00 host0 sshd[485]: Failed password for user2 from 10.0.1.9
+<16>1 2026-01-15T10:06:00Z host1 app 486 msg - user login failed from 10.0.2.1 for /admin
+<14>Feb 15 10:07:00 host2 sshd[487]: Failed password for user4 from 10.0.3.2
+<15>Mar 15 10:08:00 host3 sshd[488]: Failed password for user5 from 10.0.0.3
+<16>1 2026-01-15T10:09:00Z host4 app 489 msg - user login failed from 10.0.1.4 for /admin
+<12>Feb 15 10:10:00 host0 sshd[490]: Failed password for user0 from 10.0.2.5
+<13>Mar 15 10:11:00 host1 sshd[491]: Failed password for user1 from 10.0.3.6
+<16>1 2026-01-15T10:12:00Z host2 app 492 msg - user login failed from 10.0.0.7 for /admin
+not a syslog line
+<16>Mar 15 10:14:00 host4 sshd[494]: Failed password for user4 from 10.0.2.9
+
+<13>Feb 15 10:16:00 host1 sshd[496]: Failed password for user6 from 10.0.0.2
+<14>Mar 15 10:17:00 host2 sshd[497]: Failed password for user0 from 10.0.1.3
+<16>1 2026-01-15T10:18:00Z host3 app 498 msg - user login failed from 10.0.2.4 for /admin
+<16>Feb 15 10:19:00 host4 sshd[499]: Failed password for user2 from 10.0.3.5
+<12>Mar 15 10:20:00 host0 sshd[500]: Failed password for user3 from 10.0.0.6
+<16>1 2026-01-15T10:21:00Z host1 app 501 msg - user login failed from 10.0.1.7 for /admin
+<14>Feb 15 10:22:00 host2 sshd[502]: Failed password for user5 from 10.0.2.8
+<15>Mar 15 10:23:00 host3 sshd[503]: Failed password for user6 from 10.0.3.9
+<16>1 2026-01-15T10:24:00Z host4 app 504 msg - user login failed from 10.0.0.1 for /admin
+<12>Feb 15 10:25:00 host0 sshd[505]: Failed password for user1 from 10.0.1.2
+
+<16>1 2026-01-15T10:27:00Z host2 app 507 msg - user login failed from 10.0.3.4 for /admin
+<15>Feb 15 10:28:00 host3 sshd[508]: Failed password for user4 from 10.0.0.5
+<16>Mar 15 10:29:00 host4 sshd[509]: Failed password for user5 from 10.0.1.6
+<16>1 2026-01-15T10:30:00Z host0 app 510 msg - user login failed from 10.0.2.7 for /admin
+<13>Feb 15 10:31:00 host1 sshd[511]: Failed password for user0 from 10.0.3.8
+<14>Mar 15 10:32:00 host2 sshd[512]: Failed password for user1 from 10.0.0.9
+<16>1 2026-01-15T10:33:00Z host3 app 513 msg - user login failed from 10.0.1.1 for /admin
+<16>Feb 15 10:34:00 host4 sshd[514]: Failed password for user3 from 10.0.2.2
+<12>Mar 15 10:35:00 host0 sshd[515]: Failed password for user4 from 10.0.3.3
+<16>1 2026-01-15T10:36:00Z host1 app 516 msg - user login failed from 10.0.0.4 for /admin
+
+<15>Mar 15 10:38:00 host3 sshd[518]: Failed password for user0 from 10.0.2.6
+<16>1 2026-01-15T10:39:00Z host4 app 519 msg - user login failed from 10.0.3.7 for /admin
+<12>Feb 15 10:40:00 host0 sshd[520]: Failed password for user2 from 10.0.0.8
+<13>Mar 15 10:41:00 host1 sshd[521]: Failed password for user3 from 10.0.1.9
+<16>1 2026-01-15T10:42:00Z host2 app 522 msg - user login failed from 10.0.2.1 for /admin
+<15>Feb 15 10:43:00 host3 sshd[523]: Failed password for user5 from 10.0.3.2
+<16>Mar 15 10:44:00 host4 sshd[524]: Failed password for user6 from 10.0.0.3
+<16>1 2026-01-15T10:45:00Z host0 app 525 msg - user login failed from 10.0.1.4 for /admin
+<13>Feb 15 10:46:00 host1 sshd[526]: Failed password for user1 from 10.0.2.5
+not a syslog line
+
+<16>Feb 15 10:49:00 host4 sshd[529]: Failed password for user4 from 10.0.1.8
+<12>Mar 15 10:50:00 host0 sshd[530]: Failed password for user5 from 10.0.2.9
+<16>1 2026-01-15T10:51:00Z host1 app 531 msg - user login failed from 10.0.3.1 for /admin
+<14>Feb 15 10:52:00 host2 sshd[532]: Failed password for user0 from 10.0.0.2
+<15>Mar 15 10:53:00 host3 sshd[533]: Failed password for user1 from 10.0.1.3
+<16>1 2026-01-15T10:54:00Z host4 app 534 msg - user login failed from 10.0.2.4 for /admin
+<12>Feb 15 10:55:00 host0 sshd[535]: Failed password for user3 from 10.0.3.5
+<13>Mar 15 10:56:00 host1 sshd[536]: Failed password for user4 from 10.0.0.6
+<16>1 2026-01-15T10:57:00Z host2 app 537 msg - user login failed from 10.0.1.7 for /admin
+<15>Feb 15 10:58:00 host3 sshd[538]: Failed password for user6 from 10.0.2.8
+
+<16>1 2026-01-15T10:00:00Z host0 app 540 msg - user login failed from 10.0.0.1 for /admin
+<13>Feb 15 10:01:00 host1 sshd[541]: Failed password for user2 from 10.0.1.2
+<14>Mar 15 10:02:00 host2 sshd[542]: Failed password for user3 from 10.0.2.3
+<16>1 2026-01-15T10:03:00Z host3 app 543 msg - user login failed from 10.0.3.4 for /admin
+not a syslog line
+<12>Mar 15 10:05:00 host0 sshd[545]: Failed password for user6 from 10.0.1.6
+<16>1 2026-01-15T10:06:00Z host1 app 546 msg - user login failed from 10.0.2.7 for /admin
+<14>Feb 15 10:07:00 host2 sshd[547]: Failed password for user1 from 10.0.3.8
+<15>Mar 15 10:08:00 host3 sshd[548]: Failed password for user2 from 10.0.0.9
+<16>1 2026-01-15T10:09:00Z host4 app 549 msg - user login failed from 10.0.1.1 for /admin
+
+<13>Mar 15 10:11:00 host1 sshd[551]: Failed password for user5 from 10.0.3.3
+<16>1 2026-01-15T10:12:00Z host2 app 552 msg - user login failed from 10.0.0.4 for /admin
+<15>Feb 15 10:13:00 host3 sshd[553]: Failed password for user0 from 10.0.1.5
+<16>Mar 15 10:14:00 host4 sshd[554]: Failed password for user1 from 10.0.2.6
+<16>1 2026-01-15T10:15:00Z host0 app 555 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[556]: Failed password for user3 from 10.0.0.8
+<14>Mar 15 10:17:00 host2 sshd[557]: Failed password for user4 from 10.0.1.9
+<16>1 2026-01-15T10:18:00Z host3 app 558 msg - user login failed from 10.0.2.1 for /admin
+<16>Feb 15 10:19:00 host4 sshd[559]: Failed password for user6 from 10.0.3.2
+<12>Mar 15 10:20:00 host0 sshd[560]: Failed password for user0 from 10.0.0.3
+
+<14>Feb 15 10:22:00 host2 sshd[562]: Failed password for user2 from 10.0.2.5
+<15>Mar 15 10:23:00 host3 sshd[563]: Failed password for user3 from 10.0.3.6
+<16>1 2026-01-15T10:24:00Z host4 app 564 msg - user login failed from 10.0.0.7 for /admin
+<12>Feb 15 10:25:00 host0 sshd[565]: Failed password for user5 from 10.0.1.8
+<13>Mar 15 10:26:00 host1 sshd[566]: Failed password for user6 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 567 msg - user login failed from 10.0.3.1 for /admin
+<15>Feb 15 10:28:00 host3 sshd[568]: Failed password for user1 from 10.0.0.2
+<16>Mar 15 10:29:00 host4 sshd[569]: Failed password for user2 from 10.0.1.3
+<16>1 2026-01-15T10:30:00Z host0 app 570 msg - user login failed from 10.0.2.4 for /admin
+<13>Feb 15 10:31:00 host1 sshd[571]: Failed password for user4 from 10.0.3.5
+
+<16>1 2026-01-15T10:33:00Z host3 app 573 msg - user login failed from 10.0.1.7 for /admin
+<16>Feb 15 10:34:00 host4 sshd[574]: Failed password for user0 from 10.0.2.8
+<12>Mar 15 10:35:00 host0 sshd[575]: Failed password for user1 from 10.0.3.9
+<16>1 2026-01-15T10:36:00Z host1 app 576 msg - user login failed from 10.0.0.1 for /admin
+<14>Feb 15 10:37:00 host2 sshd[577]: Failed password for user3 from 10.0.1.2
+not a syslog line
+<16>1 2026-01-15T10:39:00Z host4 app 579 msg - user login failed from 10.0.3.4 for /admin
+<12>Feb 15 10:40:00 host0 sshd[580]: Failed password for user6 from 10.0.0.5
+<13>Mar 15 10:41:00 host1 sshd[581]: Failed password for user0 from 10.0.1.6
+<16>1 2026-01-15T10:42:00Z host2 app 582 msg - user login failed from 10.0.2.7 for /admin
+
+<16>Mar 15 10:44:00 host4 sshd[584]: Failed password for user3 from 10.0.0.9
+<16>1 2026-01-15T10:45:00Z host0 app 585 msg - user login failed from 10.0.1.1 for /admin
+<13>Feb 15 10:46:00 host1 sshd[586]: Failed password for user5 from 10.0.2.2
+<14>Mar 15 10:47:00 host2 sshd[587]: Failed password for user6 from 10.0.3.3
+<16>1 2026-01-15T10:48:00Z host3 app 588 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[589]: Failed password for user1 from 10.0.1.5
+<12>Mar 15 10:50:00 host0 sshd[590]: Failed password for user2 from 10.0.2.6
+<16>1 2026-01-15T10:51:00Z host1 app 591 msg - user login failed from 10.0.3.7 for /admin
+<14>Feb 15 10:52:00 host2 sshd[592]: Failed password for user4 from 10.0.0.8
+<15>Mar 15 10:53:00 host3 sshd[593]: Failed password for user5 from 10.0.1.9
+
+not a syslog line
+<13>Mar 15 10:56:00 host1 sshd[596]: Failed password for user1 from 10.0.0.3
+<16>1 2026-01-15T10:57:00Z host2 app 597 msg - user login failed from 10.0.1.4 for /admin
+<15>Feb 15 10:58:00 host3 sshd[598]: Failed password for user3 from 10.0.2.5
+<16>Mar 15 10:59:00 host4 sshd[599]: Failed password for user4 from 10.0.3.6
+<16>1 2026-01-15T10:00:00Z host0 app 600 msg - user login failed from 10.0.0.7 for /admin
+<13>Feb 15 10:01:00 host1 sshd[601]: Failed password for user6 from 10.0.1.8
+<14>Mar 15 10:02:00 host2 sshd[602]: Failed password for user0 from 10.0.2.9
+<16>1 2026-01-15T10:03:00Z host3 app 603 msg - user login failed from 10.0.3.1 for /admin
+<16>Feb 15 10:04:00 host4 sshd[604]: Failed password for user2 from 10.0.0.2
+
+<16>1 2026-01-15T10:06:00Z host1 app 606 msg - user login failed from 10.0.2.4 for /admin
+<14>Feb 15 10:07:00 host2 sshd[607]: Failed password for user5 from 10.0.3.5
+<15>Mar 15 10:08:00 host3 sshd[608]: Failed password for user6 from 10.0.0.6
+<16>1 2026-01-15T10:09:00Z host4 app 609 msg - user login failed from 10.0.1.7 for /admin
+<12>Feb 15 10:10:00 host0 sshd[610]: Failed password for user1 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[611]: Failed password for user2 from 10.0.3.9
+<16>1 2026-01-15T10:12:00Z host2 app 612 msg - user login failed from 10.0.0.1 for /admin
+<15>Feb 15 10:13:00 host3 sshd[613]: Failed password for user4 from 10.0.1.2
+<16>Mar 15 10:14:00 host4 sshd[614]: Failed password for user5 from 10.0.2.3
+<16>1 2026-01-15T10:15:00Z host0 app 615 msg - user login failed from 10.0.3.4 for /admin
+
+<14>Mar 15 10:17:00 host2 sshd[617]: Failed password for user1 from 10.0.1.6
+<16>1 2026-01-15T10:18:00Z host3 app 618 msg - user login failed from 10.0.2.7 for /admin
+<16>Feb 15 10:19:00 host4 sshd[619]: Failed password for user3 from 10.0.3.8
+<12>Mar 15 10:20:00 host0 sshd[620]: Failed password for user4 from 10.0.0.9
+<16>1 2026-01-15T10:21:00Z host1 app 621 msg - user login failed from 10.0.1.1 for /admin
+<14>Feb 15 10:22:00 host2 sshd[622]: Failed password for user6 from 10.0.2.2
+<15>Mar 15 10:23:00 host3 sshd[623]: Failed password for user0 from 10.0.3.3
+<16>1 2026-01-15T10:24:00Z host4 app 624 msg - user login failed from 10.0.0.4 for /admin
+<12>Feb 15 10:25:00 host0 sshd[625]: Failed password for user2 from 10.0.1.5
+<13>Mar 15 10:26:00 host1 sshd[626]: Failed password for user3 from 10.0.2.6
+
+<15>Feb 15 10:28:00 host3 sshd[628]: Failed password for user5 from 10.0.0.8
+not a syslog line
+<16>1 2026-01-15T10:30:00Z host0 app 630 msg - user login failed from 10.0.2.1 for /admin
+<13>Feb 15 10:31:00 host1 sshd[631]: Failed password for user1 from 10.0.3.2
+<14>Mar 15 10:32:00 host2 sshd[632]: Failed password for user2 from 10.0.0.3
+<16>1 2026-01-15T10:33:00Z host3 app 633 msg - user login failed from 10.0.1.4 for /admin
+<16>Feb 15 10:34:00 host4 sshd[634]: Failed password for user4 from 10.0.2.5
+<12>Mar 15 10:35:00 host0 sshd[635]: Failed password for user5 from 10.0.3.6
+<16>1 2026-01-15T10:36:00Z host1 app 636 msg - user login failed from 10.0.0.7 for /admin
+<14>Feb 15 10:37:00 host2 sshd[637]: Failed password for user0 from 10.0.1.8
+
+<16>1 2026-01-15T10:39:00Z host4 app 639 msg - user login failed from 10.0.3.1 for /admin
+<12>Feb 15 10:40:00 host0 sshd[640]: Failed password for user3 from 10.0.0.2
+<13>Mar 15 10:41:00 host1 sshd[641]: Failed password for user4 from 10.0.1.3
+<16>1 2026-01-15T10:42:00Z host2 app 642 msg - user login failed from 10.0.2.4 for /admin
+<15>Feb 15 10:43:00 host3 sshd[643]: Failed password for user6 from 10.0.3.5
+<16>Mar 15 10:44:00 host4 sshd[644]: Failed password for user0 from 10.0.0.6
+<16>1 2026-01-15T10:45:00Z host0 app 645 msg - user login failed from 10.0.1.7 for /admin
+not a syslog line
+<14>Mar 15 10:47:00 host2 sshd[647]: Failed password for user3 from 10.0.3.9
+<16>1 2026-01-15T10:48:00Z host3 app 648 msg - user login failed from 10.0.0.1 for /admin
+
+<12>Mar 15 10:50:00 host0 sshd[650]: Failed password for user6 from 10.0.2.3
+<16>1 2026-01-15T10:51:00Z host1 app 651 msg - user login failed from 10.0.3.4 for /admin
+<14>Feb 15 10:52:00 host2 sshd[652]: Failed password for user1 from 10.0.0.5
+<15>Mar 15 10:53:00 host3 sshd[653]: Failed password for user2 from 10.0.1.6
+<16>1 2026-01-15T10:54:00Z host4 app 654 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[655]: Failed password for user4 from 10.0.3.8
+<13>Mar 15 10:56:00 host1 sshd[656]: Failed password for user5 from 10.0.0.9
+<16>1 2026-01-15T10:57:00Z host2 app 657 msg - user login failed from 10.0.1.1 for /admin
+<15>Feb 15 10:58:00 host3 sshd[658]: Failed password for user0 from 10.0.2.2
+<16>Mar 15 10:59:00 host4 sshd[659]: Failed password for user1 from 10.0.3.3
+
+<13>Feb 15 10:01:00 host1 sshd[661]: Failed password for user3 from 10.0.1.5
+<14>Mar 15 10:02:00 host2 sshd[662]: Failed password for user4 from 10.0.2.6
+<16>1 2026-01-15T10:03:00Z host3 app 663 msg - user login failed from 10.0.3.7 for /admin
+<16>Feb 15 10:04:00 host4 sshd[664]: Failed password for user6 from 10.0.0.8
+<12>Mar 15 10:05:00 host0 sshd[665]: Failed password for user0 from 10.0.1.9
+<16>1 2026-01-15T10:06:00Z host1 app 666 msg - user login failed from 10.0.2.1 for /admin
+<14>Feb 15 10:07:00 host2 sshd[667]: Failed password for user2 from 10.0.3.2
+<15>Mar 15 10:08:00 host3 sshd[668]: Failed password for user3 from 10.0.0.3
+<16>1 2026-01-15T10:09:00Z host4 app 669 msg - user login failed from 10.0.1.4 for /admin
+<12>Feb 15 10:10:00 host0 sshd[670]: Failed password for user5 from 10.0.2.5
+
+<16>1 2026-01-15T10:12:00Z host2 app 672 msg - user login failed from 10.0.0.7 for /admin
+<15>Feb 15 10:13:00 host3 sshd[673]: Failed password for user1 from 10.0.1.8
+<16>Mar 15 10:14:00 host4 sshd[674]: Failed password for user2 from 10.0.2.9
+<16>1 2026-01-15T10:15:00Z host0 app 675 msg - user login failed from 10.0.3.1 for /admin
+<13>Feb 15 10:16:00 host1 sshd[676]: Failed password for user4 from 10.0.0.2
+<14>Mar 15 10:17:00 host2 sshd[677]: Failed password for user5 from 10.0.1.3
+<16>1 2026-01-15T10:18:00Z host3 app 678 msg - user login failed from 10.0.2.4 for /admin
+<16>Feb 15 10:19:00 host4 sshd[679]: Failed password for user0 from 10.0.3.5
+not a syslog line
+<16>1 2026-01-15T10:21:00Z host1 app 681 msg - user login failed from 10.0.1.7 for /admin
+
+<15>Mar 15 10:23:00 host3 sshd[683]: Failed password for user4 from 10.0.3.9
+<16>1 2026-01-15T10:24:00Z host4 app 684 msg - user login failed from 10.0.0.1 for /admin
+<12>Feb 15 10:25:00 host0 sshd[685]: Failed password for user6 from 10.0.1.2
+<13>Mar 15 10:26:00 host1 sshd[686]: Failed password for user0 from 10.0.2.3
+<16>1 2026-01-15T10:27:00Z host2 app 687 msg - user login failed from 10.0.3.4 for /admin
+<15>Feb 15 10:28:00 host3 sshd[688]: Failed password for user2 from 10.0.0.5
+<16>Mar 15 10:29:00 host4 sshd[689]: Failed password for user3 from 10.0.1.6
+<16>1 2026-01-15T10:30:00Z host0 app 690 msg - user login failed from 10.0.2.7 for /admin
+<13>Feb 15 10:31:00 host1 sshd[691]: Failed password for user5 from 10.0.3.8
+<14>Mar 15 10:32:00 host2 sshd[692]: Failed password for user6 from 10.0.0.9
+
+<16>Feb 15 10:34:00 host4 sshd[694]: Failed password for user1 from 10.0.2.2
+<12>Mar 15 10:35:00 host0 sshd[695]: Failed password for user2 from 10.0.3.3
+<16>1 2026-01-15T10:36:00Z host1 app 696 msg - user login failed from 10.0.0.4 for /admin
+not a syslog line
+<15>Mar 15 10:38:00 host3 sshd[698]: Failed password for user5 from 10.0.2.6
+<16>1 2026-01-15T10:39:00Z host4 app 699 msg - user login failed from 10.0.3.7 for /admin
+<12>Feb 15 10:40:00 host0 sshd[700]: Failed password for user0 from 10.0.0.8
+<13>Mar 15 10:41:00 host1 sshd[701]: Failed password for user1 from 10.0.1.9
+<16>1 2026-01-15T10:42:00Z host2 app 702 msg - user login failed from 10.0.2.1 for /admin
+<15>Feb 15 10:43:00 host3 sshd[703]: Failed password for user3 from 10.0.3.2
+
+<16>1 2026-01-15T10:45:00Z host0 app 705 msg - user login failed from 10.0.1.4 for /admin
+<13>Feb 15 10:46:00 host1 sshd[706]: Failed password for user6 from 10.0.2.5
+<14>Mar 15 10:47:00 host2 sshd[707]: Failed password for user0 from 10.0.3.6
+<16>1 2026-01-15T10:48:00Z host3 app 708 msg - user login failed from 10.0.0.7 for /admin
+<16>Feb 15 10:49:00 host4 sshd[709]: Failed password for user2 from 10.0.1.8
+<12>Mar 15 10:50:00 host0 sshd[710]: Failed password for user3 from 10.0.2.9
+<16>1 2026-01-15T10:51:00Z host1 app 711 msg - user login failed from 10.0.3.1 for /admin
+<14>Feb 15 10:52:00 host2 sshd[712]: Failed password for user5 from 10.0.0.2
+<15>Mar 15 10:53:00 host3 sshd[713]: Failed password for user6 from 10.0.1.3
+<16>1 2026-01-15T10:54:00Z host4 app 714 msg - user login failed from 10.0.2.4 for /admin
+
+<13>Mar 15 10:56:00 host1 sshd[716]: Failed password for user2 from 10.0.0.6
+<16>1 2026-01-15T10:57:00Z host2 app 717 msg - user login failed from 10.0.1.7 for /admin
+<15>Feb 15 10:58:00 host3 sshd[718]: Failed password for user4 from 10.0.2.8
+<16>Mar 15 10:59:00 host4 sshd[719]: Failed password for user5 from 10.0.3.9
+<16>1 2026-01-15T10:00:00Z host0 app 720 msg - user login failed from 10.0.0.1 for /admin
+<13>Feb 15 10:01:00 host1 sshd[721]: Failed password for user0 from 10.0.1.2
+<14>Mar 15 10:02:00 host2 sshd[722]: Failed password for user1 from 10.0.2.3
+<16>1 2026-01-15T10:03:00Z host3 app 723 msg - user login failed from 10.0.3.4 for /admin
+<16>Feb 15 10:04:00 host4 sshd[724]: Failed password for user3 from 10.0.0.5
+<12>Mar 15 10:05:00 host0 sshd[725]: Failed password for user4 from 10.0.1.6
+
+<14>Feb 15 10:07:00 host2 sshd[727]: Failed password for user6 from 10.0.3.8
+<15>Mar 15 10:08:00 host3 sshd[728]: Failed password for user0 from 10.0.0.9
+<16>1 2026-01-15T10:09:00Z host4 app 729 msg - user login failed from 10.0.1.1 for /admin
+<12>Feb 15 10:10:00 host0 sshd[730]: Failed password for user2 from 10.0.2.2
+not a syslog line
+<16>1 2026-01-15T10:12:00Z host2 app 732 msg - user login failed from 10.0.0.4 for /admin
+<15>Feb 15 10:13:00 host3 sshd[733]: Failed password for user5 from 10.0.1.5
+<16>Mar 15 10:14:00 host4 sshd[734]: Failed password for user6 from 10.0.2.6
+<16>1 2026-01-15T10:15:00Z host0 app 735 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[736]: Failed password for user1 from 10.0.0.8
+
+<16>1 2026-01-15T10:18:00Z host3 app 738 msg - user login failed from 10.0.2.1 for /admin
+<16>Feb 15 10:19:00 host4 sshd[739]: Failed password for user4 from 10.0.3.2
+<12>Mar 15 10:20:00 host0 sshd[740]: Failed password for user5 from 10.0.0.3
+<16>1 2026-01-15T10:21:00Z host1 app 741 msg - user login failed from 10.0.1.4 for /admin
+<14>Feb 15 10:22:00 host2 sshd[742]: Failed password for user0 from 10.0.2.5
+<15>Mar 15 10:23:00 host3 sshd[743]: Failed password for user1 from 10.0.3.6
+<16>1 2026-01-15T10:24:00Z host4 app 744 msg - user login failed from 10.0.0.7 for /admin
+<12>Feb 15 10:25:00 host0 sshd[745]: Failed password for user3 from 10.0.1.8
+<13>Mar 15 10:26:00 host1 sshd[746]: Failed password for user4 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 747 msg - user login failed from 10.0.3.1 for /admin
+
+<16>Mar 15 10:29:00 host4 sshd[749]: Failed password for user0 from 10.0.1.3
+<16>1 2026-01-15T10:30:00Z host0 app 750 msg - user login failed from 10.0.2.4 for /admin
+<13>Feb 15 10:31:00 host1 sshd[751]: Failed password for user2 from 10.0.3.5
+<14>Mar 15 10:32:00 host2 sshd[752]: Failed password for user3 from 10.0.0.6
+<16>1 2026-01-15T10:33:00Z host3 app 753 msg - user login failed from 10.0.1.7 for /admin
+<16>Feb 15 10:34:00 host4 sshd[754]: Failed password for user5 from 10.0.2.8
+<12>Mar 15 10:35:00 host0 sshd[755]: Failed password for user6 from 10.0.3.9
+<16>1 2026-01-15T10:36:00Z host1 app 756 msg - user login failed from 10.0.0.1 for /admin
+<14>Feb 15 10:37:00 host2 sshd[757]: Failed password for user1 from 10.0.1.2
+<15>Mar 15 10:38:00 host3 sshd[758]: Failed password for user2 from 10.0.2.3
+
+<12>Feb 15 10:40:00 host0 sshd[760]: Failed password for user4 from 10.0.0.5
+<13>Mar 15 10:41:00 host1 sshd[761]: Failed password for user5 from 10.0.1.6
+<16>1 2026-01-15T10:42:00Z host2 app 762 msg - user login failed from 10.0.2.7 for /admin
+<15>Feb 15 10:43:00 host3 sshd[763]: Failed password for user0 from 10.0.3.8
+<16>Mar 15 10:44:00 host4 sshd[764]: Failed password for user1 from 10.0.0.9
+<16>1 2026-01-15T10:45:00Z host0 app 765 msg - user login failed from 10.0.1.1 for /admin
+<13>Feb 15 10:46:00 host1 sshd[766]: Failed password for user3 from 10.0.2.2
+<14>Mar 15 10:47:00 host2 sshd[767]: Failed password for user4 from 10.0.3.3
+<16>1 2026-01-15T10:48:00Z host3 app 768 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[769]: Failed password for user6 from 10.0.1.5
+
+<16>1 2026-01-15T10:51:00Z host1 app 771 msg - user login failed from 10.0.3.7 for /admin
+<14>Feb 15 10:52:00 host2 sshd[772]: Failed password for user2 from 10.0.0.8
+<15>Mar 15 10:53:00 host3 sshd[773]: Failed password for user3 from 10.0.1.9
+<16>1 2026-01-15T10:54:00Z host4 app 774 msg - user login failed from 10.0.2.1 for /admin
+<12>Feb 15 10:55:00 host0 sshd[775]: Failed password for user5 from 10.0.3.2
+<13>Mar 15 10:56:00 host1 sshd[776]: Failed password for user6 from 10.0.0.3
+<16>1 2026-01-15T10:57:00Z host2 app 777 msg - user login failed from 10.0.1.4 for /admin
+<15>Feb 15 10:58:00 host3 sshd[778]: Failed password for user1 from 10.0.2.5
+<16>Mar 15 10:59:00 host4 sshd[779]: Failed password for user2 from 10.0.3.6
+<16>1 2026-01-15T10:00:00Z host0 app 780 msg - user login failed from 10.0.0.7 for /admin
+
+not a syslog line
+<16>1 2026-01-15T10:03:00Z host3 app 783 msg - user login failed from 10.0.3.1 for /admin
+<16>Feb 15 10:04:00 host4 sshd[784]: Failed password for user0 from 10.0.0.2
+<12>Mar 15 10:05:00 host0 sshd[785]: Failed password for user1 from 10.0.1.3
+<16>1 2026-01-15T10:06:00Z host1 app 786 msg - user login failed from 10.0.2.4 for /admin
+<14>Feb 15 10:07:00 host2 sshd[787]: Failed password for user3 from 10.0.3.5
+<15>Mar 15 10:08:00 host3 sshd[788]: Failed password for user4 from 10.0.0.6
+<16>1 2026-01-15T10:09:00Z host4 app 789 msg - user login failed from 10.0.1.7 for /admin
+<12>Feb 15 10:10:00 host0 sshd[790]: Failed password for user6 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[791]: Failed password for user0 from 10.0.3.9
+
+<15>Feb 15 10:13:00 host3 sshd[793]: Failed password for user2 from 10.0.1.2
+<16>Mar 15 10:14:00 host4 sshd[794]: Failed password for user3 from 10.0.2.3
+<16>1 2026-01-15T10:15:00Z host0 app 795 msg - user login failed from 10.0.3.4 for /admin
+<13>Feb 15 10:16:00 host1 sshd[796]: Failed password for user5 from 10.0.0.5
+<14>Mar 15 10:17:00 host2 sshd[797]: Failed password for user6 from 10.0.1.6
+<16>1 2026-01-15T10:18:00Z host3 app 798 msg - user login failed from 10.0.2.7 for /admin
+not a syslog line
+<12>Mar 15 10:20:00 host0 sshd[800]: Failed password for user2 from 10.0.0.9
+<16>1 2026-01-15T10:21:00Z host1 app 801 msg - user login failed from 10.0.1.1 for /admin
+<14>Feb 15 10:22:00 host2 sshd[802]: Failed password for user4 from 10.0.2.2
+
+<16>1 2026-01-15T10:24:00Z host4 app 804 msg - user login failed from 10.0.0.4 for /admin
+<12>Feb 15 10:25:00 host0 sshd[805]: Failed password for user0 from 10.0.1.5
+<13>Mar 15 10:26:00 host1 sshd[806]: Failed password for user1 from 10.0.2.6
+<16>1 2026-01-15T10:27:00Z host2 app 807 msg - user login failed from 10.0.3.7 for /admin
+<15>Feb 15 10:28:00 host3 sshd[808]: Failed password for user3 from 10.0.0.8
+<16>Mar 15 10:29:00 host4 sshd[809]: Failed password for user4 from 10.0.1.9
+<16>1 2026-01-15T10:30:00Z host0 app 810 msg - user login failed from 10.0.2.1 for /admin
+<13>Feb 15 10:31:00 host1 sshd[811]: Failed password for user6 from 10.0.3.2
+<14>Mar 15 10:32:00 host2 sshd[812]: Failed password for user0 from 10.0.0.3
+<16>1 2026-01-15T10:33:00Z host3 app 813 msg - user login failed from 10.0.1.4 for /admin
+
+<12>Mar 15 10:35:00 host0 sshd[815]: Failed password for user3 from 10.0.3.6
+<16>1 2026-01-15T10:36:00Z host1 app 816 msg - user login failed from 10.0.0.7 for /admin
+<14>Feb 15 10:37:00 host2 sshd[817]: Failed password for user5 from 10.0.1.8
+<15>Mar 15 10:38:00 host3 sshd[818]: Failed password for user6 from 10.0.2.9
+<16>1 2026-01-15T10:39:00Z host4 app 819 msg - user login failed from 10.0.3.1 for /admin
+<12>Feb 15 10:40:00 host0 sshd[820]: Failed password for user1 from 10.0.0.2
+<13>Mar 15 10:41:00 host1 sshd[821]: Failed password for user2 from 10.0.1.3
+<16>1 2026-01-15T10:42:00Z host2 app 822 msg - user login failed from 10.0.2.4 for /admin
+<15>Feb 15 10:43:00 host3 sshd[823]: Failed password for user4 from 10.0.3.5
+<16>Mar 15 10:44:00 host4 sshd[824]: Failed password for user5 from 10.0.0.6
+
+<13>Feb 15 10:46:00 host1 sshd[826]: Failed password for user0 from 10.0.2.8
+<14>Mar 15 10:47:00 host2 sshd[827]: Failed password for user1 from 10.0.3.9
+<16>1 2026-01-15T10:48:00Z host3 app 828 msg - user login failed from 10.0.0.1 for /admin
+<16>Feb 15 10:49:00 host4 sshd[829]: Failed password for user3 from 10.0.1.2
+<12>Mar 15 10:50:00 host0 sshd[830]: Failed password for user4 from 10.0.2.3
+<16>1 2026-01-15T10:51:00Z host1 app 831 msg - user login failed from 10.0.3.4 for /admin
+<14>Feb 15 10:52:00 host2 sshd[832]: Failed password for user6 from 10.0.0.5
+not a syslog line
+<16>1 2026-01-15T10:54:00Z host4 app 834 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[835]: Failed password for user2 from 10.0.3.8
+
+<16>1 2026-01-15T10:57:00Z host2 app 837 msg - user login failed from 10.0.1.1 for /admin
+<15>Feb 15 10:58:00 host3 sshd[838]: Failed password for user5 from 10.0.2.2
+<16>Mar 15 10:59:00 host4 sshd[839]: Failed password for user6 from 10.0.3.3
+<16>1 2026-01-15T10:00:00Z host0 app 840 msg - user login failed from 10.0.0.4 for /admin
+<13>Feb 15 10:01:00 host1 sshd[841]: Failed password for user1 from 10.0.1.5
+<14>Mar 15 10:02:00 host2 sshd[842]: Failed password for user2 from 10.0.2.6
+<16>1 2026-01-15T10:03:00Z host3 app 843 msg - user login failed from 10.0.3.7 for /admin
+<16>Feb 15 10:04:00 host4 sshd[844]: Failed password for user4 from 10.0.0.8
+<12>Mar 15 10:05:00 host0 sshd[845]: Failed password for user5 from 10.0.1.9
+<16>1 2026-01-15T10:06:00Z host1 app 846 msg - user login failed from 10.0.2.1 for /admin
+
+<15>Mar 15 10:08:00 host3 sshd[848]: Failed password for user1 from 10.0.0.3
+<16>1 2026-01-15T10:09:00Z host4 app 849 msg - user login failed from 10.0.1.4 for /admin
+not a syslog line
+<13>Mar 15 10:11:00 host1 sshd[851]: Failed password for user4 from 10.0.3.6
+<16>1 2026-01-15T10:12:00Z host2 app 852 msg - user login failed from 10.0.0.7 for /admin
+<15>Feb 15 10:13:00 host3 sshd[853]: Failed password for user6 from 10.0.1.8
+<16>Mar 15 10:14:00 host4 sshd[854]: Failed password for user0 from 10.0.2.9
+<16>1 2026-01-15T10:15:00Z host0 app 855 msg - user login failed from 10.0.3.1 for /admin
+<13>Feb 15 10:16:00 host1 sshd[856]: Failed password for user2 from 10.0.0.2
+<14>Mar 15 10:17:00 host2 sshd[857]: Failed password for user3 from 10.0.1.3
+
+<16>Feb 15 10:19:00 host4 sshd[859]: Failed password for user5 from 10.0.3.5
+<12>Mar 15 10:20:00 host0 sshd[860]: Failed password for user6 from 10.0.0.6
+<16>1 2026-01-15T10:21:00Z host1 app 861 msg - user login failed from 10.0.1.7 for /admin
+<14>Feb 15 10:22:00 host2 sshd[862]: Failed password for user1 from 10.0.2.8
+<15>Mar 15 10:23:00 host3 sshd[863]: Failed password for user2 from 10.0.3.9
+<16>1 2026-01-15T10:24:00Z host4 app 864 msg - user login failed from 10.0.0.1 for /admin
+<12>Feb 15 10:25:00 host0 sshd[865]: Failed password for user4 from 10.0.1.2
+<13>Mar 15 10:26:00 host1 sshd[866]: Failed password for user5 from 10.0.2.3
+<16>1 2026-01-15T10:27:00Z host2 app 867 msg - user login failed from 10.0.3.4 for /admin
+<15>Feb 15 10:28:00 host3 sshd[868]: Failed password for user0 from 10.0.0.5
+
+<16>1 2026-01-15T10:30:00Z host0 app 870 msg - user login failed from 10.0.2.7 for /admin
+<13>Feb 15 10:31:00 host1 sshd[871]: Failed password for user3 from 10.0.3.8
+<14>Mar 15 10:32:00 host2 sshd[872]: Failed password for user4 from 10.0.0.9
+<16>1 2026-01-15T10:33:00Z host3 app 873 msg - user login failed from 10.0.1.1 for /admin
+<16>Feb 15 10:34:00 host4 sshd[874]: Failed password for user6 from 10.0.2.2
+<12>Mar 15 10:35:00 host0 sshd[875]: Failed password for user0 from 10.0.3.3
+<16>1 2026-01-15T10:36:00Z host1 app 876 msg - user login failed from 10.0.0.4 for /admin
+<14>Feb 15 10:37:00 host2 sshd[877]: Failed password for user2 from 10.0.1.5
+<15>Mar 15 10:38:00 host3 sshd[878]: Failed password for user3 from 10.0.2.6
+<16>1 2026-01-15T10:39:00Z host4 app 879 msg - user login failed from 10.0.3.7 for /admin
+
+<13>Mar 15 10:41:00 host1 sshd[881]: Failed password for user6 from 10.0.1.9
+<16>1 2026-01-15T10:42:00Z host2 app 882 msg - user login failed from 10.0.2.1 for /admin
+<15>Feb 15 10:43:00 host3 sshd[883]: Failed password for user1 from 10.0.3.2
+not a syslog line
+<16>1 2026-01-15T10:45:00Z host0 app 885 msg - user login failed from 10.0.1.4 for /admin
+<13>Feb 15 10:46:00 host1 sshd[886]: Failed password for user4 from 10.0.2.5
+<14>Mar 15 10:47:00 host2 sshd[887]: Failed password for user5 from 10.0.3.6
+<16>1 2026-01-15T10:48:00Z host3 app 888 msg - user login failed from 10.0.0.7 for /admin
+<16>Feb 15 10:49:00 host4 sshd[889]: Failed password for user0 from 10.0.1.8
+<12>Mar 15 10:50:00 host0 sshd[890]: Failed password for user1 from 10.0.2.9
+
+<14>Feb 15 10:52:00 host2 sshd[892]: Failed password for user3 from 10.0.0.2
+<15>Mar 15 10:53:00 host3 sshd[893]: Failed password for user4 from 10.0.1.3
+<16>1 2026-01-15T10:54:00Z host4 app 894 msg - user login failed from 10.0.2.4 for /admin
+<12>Feb 15 10:55:00 host0 sshd[895]: Failed password for user6 from 10.0.3.5
+<13>Mar 15 10:56:00 host1 sshd[896]: Failed password for user0 from 10.0.0.6
+<16>1 2026-01-15T10:57:00Z host2 app 897 msg - user login failed from 10.0.1.7 for /admin
+<15>Feb 15 10:58:00 host3 sshd[898]: Failed password for user2 from 10.0.2.8
+<16>Mar 15 10:59:00 host4 sshd[899]: Failed password for user3 from 10.0.3.9
+<16>1 2026-01-15T10:00:00Z host0 app 900 msg - user login failed from 10.0.0.1 for /admin
+not a syslog line
+
+<16>1 2026-01-15T10:03:00Z host3 app 903 msg - user login failed from 10.0.3.4 for /admin
+<16>Feb 15 10:04:00 host4 sshd[904]: Failed password for user1 from 10.0.0.5
+<12>Mar 15 10:05:00 host0 sshd[905]: Failed password for user2 from 10.0.1.6
+<16>1 2026-01-15T10:06:00Z host1 app 906 msg - user login failed from 10.0.2.7 for /admin
+<14>Feb 15 10:07:00 host2 sshd[907]: Failed password for user4 from 10.0.3.8
+<15>Mar 15 10:08:00 host3 sshd[908]: Failed password for user5 from 10.0.0.9
+<16>1 2026-01-15T10:09:00Z host4 app 909 msg - user login failed from 10.0.1.1 for /admin
+<12>Feb 15 10:10:00 host0 sshd[910]: Failed password for user0 from 10.0.2.2
+<13>Mar 15 10:11:00 host1 sshd[911]: Failed password for user1 from 10.0.3.3
+<16>1 2026-01-15T10:12:00Z host2 app 912 msg - user login failed from 10.0.0.4 for /admin
+
+<16>Mar 15 10:14:00 host4 sshd[914]: Failed password for user4 from 10.0.2.6
+<16>1 2026-01-15T10:15:00Z host0 app 915 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[916]: Failed password for user6 from 10.0.0.8
+<14>Mar 15 10:17:00 host2 sshd[917]: Failed password for user0 from 10.0.1.9
+<16>1 2026-01-15T10:18:00Z host3 app 918 msg - user login failed from 10.0.2.1 for /admin
+<16>Feb 15 10:19:00 host4 sshd[919]: Failed password for user2 from 10.0.3.2
+<12>Mar 15 10:20:00 host0 sshd[920]: Failed password for user3 from 10.0.0.3
+<16>1 2026-01-15T10:21:00Z host1 app 921 msg - user login failed from 10.0.1.4 for /admin
+<14>Feb 15 10:22:00 host2 sshd[922]: Failed password for user5 from 10.0.2.5
+<15>Mar 15 10:23:00 host3 sshd[923]: Failed password for user6 from 10.0.3.6
+
+<12>Feb 15 10:25:00 host0 sshd[925]: Failed password for user1 from 10.0.1.8
+<13>Mar 15 10:26:00 host1 sshd[926]: Failed password for user2 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 927 msg - user login failed from 10.0.3.1 for /admin
+<15>Feb 15 10:28:00 host3 sshd[928]: Failed password for user4 from 10.0.0.2
+<16>Mar 15 10:29:00 host4 sshd[929]: Failed password for user5 from 10.0.1.3
+<16>1 2026-01-15T10:30:00Z host0 app 930 msg - user login failed from 10.0.2.4 for /admin
+<13>Feb 15 10:31:00 host1 sshd[931]: Failed password for user0 from 10.0.3.5
+<14>Mar 15 10:32:00 host2 sshd[932]: Failed password for user1 from 10.0.0.6
+<16>1 2026-01-15T10:33:00Z host3 app 933 msg - user login failed from 10.0.1.7 for /admin
+<16>Feb 15 10:34:00 host4 sshd[934]: Failed password for user3 from 10.0.2.8
+
+<16>1 2026-01-15T10:36:00Z host1 app 936 msg - user login failed from 10.0.0.1 for /admin
+<14>Feb 15 10:37:00 host2 sshd[937]: Failed password for user6 from 10.0.1.2
+<15>Mar 15 10:38:00 host3 sshd[938]: Failed password for user0 from 10.0.2.3
+<16>1 2026-01-15T10:39:00Z host4 app 939 msg - user login failed from 10.0.3.4 for /admin
+<12>Feb 15 10:40:00 host0 sshd[940]: Failed password for user2 from 10.0.0.5
+<13>Mar 15 10:41:00 host1 sshd[941]: Failed password for user3 from 10.0.1.6
+<16>1 2026-01-15T10:42:00Z host2 app 942 msg - user login failed from 10.0.2.7 for /admin
+<15>Feb 15 10:43:00 host3 sshd[943]: Failed password for user5 from 10.0.3.8
+<16>Mar 15 10:44:00 host4 sshd[944]: Failed password for user6 from 10.0.0.9
+<16>1 2026-01-15T10:45:00Z host0 app 945 msg - user login failed from 10.0.1.1 for /admin
+
+<14>Mar 15 10:47:00 host2 sshd[947]: Failed password for user2 from 10.0.3.3
+<16>1 2026-01-15T10:48:00Z host3 app 948 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[949]: Failed password for user4 from 10.0.1.5
+<12>Mar 15 10:50:00 host0 sshd[950]: Failed password for user5 from 10.0.2.6
+<16>1 2026-01-15T10:51:00Z host1 app 951 msg - user login failed from 10.0.3.7 for /admin
+not a syslog line
+<15>Mar 15 10:53:00 host3 sshd[953]: Failed password for user1 from 10.0.1.9
+<16>1 2026-01-15T10:54:00Z host4 app 954 msg - user login failed from 10.0.2.1 for /admin
+<12>Feb 15 10:55:00 host0 sshd[955]: Failed password for user3 from 10.0.3.2
+<13>Mar 15 10:56:00 host1 sshd[956]: Failed password for user4 from 10.0.0.3
+
+<15>Feb 15 10:58:00 host3 sshd[958]: Failed password for user6 from 10.0.2.5
+<16>Mar 15 10:59:00 host4 sshd[959]: Failed password for user0 from 10.0.3.6
+<16>1 2026-01-15T10:00:00Z host0 app 960 msg - user login failed from 10.0.0.7 for /admin
+<13>Feb 15 10:01:00 host1 sshd[961]: Failed password for user2 from 10.0.1.8
+<14>Mar 15 10:02:00 host2 sshd[962]: Failed password for user3 from 10.0.2.9
+<16>1 2026-01-15T10:03:00Z host3 app 963 msg - user login failed from 10.0.3.1 for /admin
+<16>Feb 15 10:04:00 host4 sshd[964]: Failed password for user5 from 10.0.0.2
+<12>Mar 15 10:05:00 host0 sshd[965]: Failed password for user6 from 10.0.1.3
+<16>1 2026-01-15T10:06:00Z host1 app 966 msg - user login failed from 10.0.2.4 for /admin
+<14>Feb 15 10:07:00 host2 sshd[967]: Failed password for user1 from 10.0.3.5
+
+<16>1 2026-01-15T10:09:00Z host4 app 969 msg - user login failed from 10.0.1.7 for /admin
+<12>Feb 15 10:10:00 host0 sshd[970]: Failed password for user4 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[971]: Failed password for user5 from 10.0.3.9
+<16>1 2026-01-15T10:12:00Z host2 app 972 msg - user login failed from 10.0.0.1 for /admin
+<15>Feb 15 10:13:00 host3 sshd[973]: Failed password for user0 from 10.0.1.2
+<16>Mar 15 10:14:00 host4 sshd[974]: Failed password for user1 from 10.0.2.3
+<16>1 2026-01-15T10:15:00Z host0 app 975 msg - user login failed from 10.0.3.4 for /admin
+<13>Feb 15 10:16:00 host1 sshd[976]: Failed password for user3 from 10.0.0.5
+<14>Mar 15 10:17:00 host2 sshd[977]: Failed password for user4 from 10.0.1.6
+<16>1 2026-01-15T10:18:00Z host3 app 978 msg - user login failed from 10.0.2.7 for /admin
+
+<12>Mar 15 10:20:00 host0 sshd[980]: Failed password for user0 from 10.0.0.9
+<16>1 2026-01-15T10:21:00Z host1 app 981 msg - user login failed from 10.0.1.1 for /admin
+<14>Feb 15 10:22:00 host2 sshd[982]: Failed password for user2 from 10.0.2.2
+<15>Mar 15 10:23:00 host3 sshd[983]: Failed password for user3 from 10.0.3.3
+<16>1 2026-01-15T10:24:00Z host4 app 984 msg - user login failed from 10.0.0.4 for /admin
+<12>Feb 15 10:25:00 host0 sshd[985]: Failed password for user5 from 10.0.1.5
+not a syslog line
+<16>1 2026-01-15T10:27:00Z host2 app 987 msg - user login failed from 10.0.3.7 for /admin
+<15>Feb 15 10:28:00 host3 sshd[988]: Failed password for user1 from 10.0.0.8
+<16>Mar 15 10:29:00 host4 sshd[989]: Failed password for user2 from 10.0.1.9
+
+<13>Feb 15 10:31:00 host1 sshd[991]: Failed password for user4 from 10.0.3.2
+<14>Mar 15 10:32:00 host2 sshd[992]: Failed password for user5 from 10.0.0.3
+<16>1 2026-01-15T10:33:00Z host3 app 993 msg - user login failed from 10.0.1.4 for /admin
+<16>Feb 15 10:34:00 host4 sshd[994]: Failed password for user0 from 10.0.2.5
+<12>Mar 15 10:35:00 host0 sshd[995]: Failed password for user1 from 10.0.3.6
+<16>1 2026-01-15T10:36:00Z host1 app 996 msg - user login failed from 10.0.0.7 for /admin
+<14>Feb 15 10:37:00 host2 sshd[997]: Failed password for user3 from 10.0.1.8
+<15>Mar 15 10:38:00 host3 sshd[998]: Failed password for user4 from 10.0.2.9
+<16>1 2026-01-15T10:39:00Z host4 app 999 msg - user login failed from 10.0.3.1 for /admin
+<12>Feb 15 10:40:00 host0 sshd[1000]: Failed password for user6 from 10.0.0.2
+
+<16>1 2026-01-15T10:42:00Z host2 app 1002 msg - user login failed from 10.0.2.4 for /admin
+not a syslog line
+<16>Mar 15 10:44:00 host4 sshd[1004]: Failed password for user3 from 10.0.0.6
+<16>1 2026-01-15T10:45:00Z host0 app 1005 msg - user login failed from 10.0.1.7 for /admin
+<13>Feb 15 10:46:00 host1 sshd[1006]: Failed password for user5 from 10.0.2.8
+<14>Mar 15 10:47:00 host2 sshd[1007]: Failed password for user6 from 10.0.3.9
+<16>1 2026-01-15T10:48:00Z host3 app 1008 msg - user login failed from 10.0.0.1 for /admin
+<16>Feb 15 10:49:00 host4 sshd[1009]: Failed password for user1 from 10.0.1.2
+<12>Mar 15 10:50:00 host0 sshd[1010]: Failed password for user2 from 10.0.2.3
+<16>1 2026-01-15T10:51:00Z host1 app 1011 msg - user login failed from 10.0.3.4 for /admin
+
+<15>Mar 15 10:53:00 host3 sshd[1013]: Failed password for user5 from 10.0.1.6
+<16>1 2026-01-15T10:54:00Z host4 app 1014 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[1015]: Failed password for user0 from 10.0.3.8
+<13>Mar 15 10:56:00 host1 sshd[1016]: Failed password for user1 from 10.0.0.9
+<16>1 2026-01-15T10:57:00Z host2 app 1017 msg - user login failed from 10.0.1.1 for /admin
+<15>Feb 15 10:58:00 host3 sshd[1018]: Failed password for user3 from 10.0.2.2
+<16>Mar 15 10:59:00 host4 sshd[1019]: Failed password for user4 from 10.0.3.3
+<16>1 2026-01-15T10:00:00Z host0 app 1020 msg - user login failed from 10.0.0.4 for /admin
+<13>Feb 15 10:01:00 host1 sshd[1021]: Failed password for user6 from 10.0.1.5
+<14>Mar 15 10:02:00 host2 sshd[1022]: Failed password for user0 from 10.0.2.6
+
+<16>Feb 15 10:04:00 host4 sshd[1024]: Failed password for user2 from 10.0.0.8
+<12>Mar 15 10:05:00 host0 sshd[1025]: Failed password for user3 from 10.0.1.9
+<16>1 2026-01-15T10:06:00Z host1 app 1026 msg - user login failed from 10.0.2.1 for /admin
+<14>Feb 15 10:07:00 host2 sshd[1027]: Failed password for user5 from 10.0.3.2
+<15>Mar 15 10:08:00 host3 sshd[1028]: Failed password for user6 from 10.0.0.3
+<16>1 2026-01-15T10:09:00Z host4 app 1029 msg - user login failed from 10.0.1.4 for /admin
+<12>Feb 15 10:10:00 host0 sshd[1030]: Failed password for user1 from 10.0.2.5
+<13>Mar 15 10:11:00 host1 sshd[1031]: Failed password for user2 from 10.0.3.6
+<16>1 2026-01-15T10:12:00Z host2 app 1032 msg - user login failed from 10.0.0.7 for /admin
+<15>Feb 15 10:13:00 host3 sshd[1033]: Failed password for user4 from 10.0.1.8
+
+<16>1 2026-01-15T10:15:00Z host0 app 1035 msg - user login failed from 10.0.3.1 for /admin
+<13>Feb 15 10:16:00 host1 sshd[1036]: Failed password for user0 from 10.0.0.2
+not a syslog line
+<16>1 2026-01-15T10:18:00Z host3 app 1038 msg - user login failed from 10.0.2.4 for /admin
+<16>Feb 15 10:19:00 host4 sshd[1039]: Failed password for user3 from 10.0.3.5
+<12>Mar 15 10:20:00 host0 sshd[1040]: Failed password for user4 from 10.0.0.6
+<16>1 2026-01-15T10:21:00Z host1 app 1041 msg - user login failed from 10.0.1.7 for /admin
+<14>Feb 15 10:22:00 host2 sshd[1042]: Failed password for user6 from 10.0.2.8
+<15>Mar 15 10:23:00 host3 sshd[1043]: Failed password for user0 from 10.0.3.9
+<16>1 2026-01-15T10:24:00Z host4 app 1044 msg - user login failed from 10.0.0.1 for /admin
+
+<13>Mar 15 10:26:00 host1 sshd[1046]: Failed password for user3 from 10.0.2.3
+<16>1 2026-01-15T10:27:00Z host2 app 1047 msg - user login failed from 10.0.3.4 for /admin
+<15>Feb 15 10:28:00 host3 sshd[1048]: Failed password for user5 from 10.0.0.5
+<16>Mar 15 10:29:00 host4 sshd[1049]: Failed password for user6 from 10.0.1.6
+<16>1 2026-01-15T10:30:00Z host0 app 1050 msg - user login failed from 10.0.2.7 for /admin
+<13>Feb 15 10:31:00 host1 sshd[1051]: Failed password for user1 from 10.0.3.8
+<14>Mar 15 10:32:00 host2 sshd[1052]: Failed password for user2 from 10.0.0.9
+<16>1 2026-01-15T10:33:00Z host3 app 1053 msg - user login failed from 10.0.1.1 for /admin
+not a syslog line
+<12>Mar 15 10:35:00 host0 sshd[1055]: Failed password for user5 from 10.0.3.3
+
+<14>Feb 15 10:37:00 host2 sshd[1057]: Failed password for user0 from 10.0.1.5
+<15>Mar 15 10:38:00 host3 sshd[1058]: Failed password for user1 from 10.0.2.6
+<16>1 2026-01-15T10:39:00Z host4 app 1059 msg - user login failed from 10.0.3.7 for /admin
+<12>Feb 15 10:40:00 host0 sshd[1060]: Failed password for user3 from 10.0.0.8
+<13>Mar 15 10:41:00 host1 sshd[1061]: Failed password for user4 from 10.0.1.9
+<16>1 2026-01-15T10:42:00Z host2 app 1062 msg - user login failed from 10.0.2.1 for /admin
+<15>Feb 15 10:43:00 host3 sshd[1063]: Failed password for user6 from 10.0.3.2
+<16>Mar 15 10:44:00 host4 sshd[1064]: Failed password for user0 from 10.0.0.3
+<16>1 2026-01-15T10:45:00Z host0 app 1065 msg - user login failed from 10.0.1.4 for /admin
+<13>Feb 15 10:46:00 host1 sshd[1066]: Failed password for user2 from 10.0.2.5
+
+<16>1 2026-01-15T10:48:00Z host3 app 1068 msg - user login failed from 10.0.0.7 for /admin
+<16>Feb 15 10:49:00 host4 sshd[1069]: Failed password for user5 from 10.0.1.8
+<12>Mar 15 10:50:00 host0 sshd[1070]: Failed password for user6 from 10.0.2.9
+<16>1 2026-01-15T10:51:00Z host1 app 1071 msg - user login failed from 10.0.3.1 for /admin
+<14>Feb 15 10:52:00 host2 sshd[1072]: Failed password for user1 from 10.0.0.2
+<15>Mar 15 10:53:00 host3 sshd[1073]: Failed password for user2 from 10.0.1.3
+<16>1 2026-01-15T10:54:00Z host4 app 1074 msg - user login failed from 10.0.2.4 for /admin
+<12>Feb 15 10:55:00 host0 sshd[1075]: Failed password for user4 from 10.0.3.5
+<13>Mar 15 10:56:00 host1 sshd[1076]: Failed password for user5 from 10.0.0.6
+<16>1 2026-01-15T10:57:00Z host2 app 1077 msg - user login failed from 10.0.1.7 for /admin
+
+<16>Mar 15 10:59:00 host4 sshd[1079]: Failed password for user1 from 10.0.3.9
+<16>1 2026-01-15T10:00:00Z host0 app 1080 msg - user login failed from 10.0.0.1 for /admin
+<13>Feb 15 10:01:00 host1 sshd[1081]: Failed password for user3 from 10.0.1.2
+<14>Mar 15 10:02:00 host2 sshd[1082]: Failed password for user4 from 10.0.2.3
+<16>1 2026-01-15T10:03:00Z host3 app 1083 msg - user login failed from 10.0.3.4 for /admin
+<16>Feb 15 10:04:00 host4 sshd[1084]: Failed password for user6 from 10.0.0.5
+<12>Mar 15 10:05:00 host0 sshd[1085]: Failed password for user0 from 10.0.1.6
+<16>1 2026-01-15T10:06:00Z host1 app 1086 msg - user login failed from 10.0.2.7 for /admin
+<14>Feb 15 10:07:00 host2 sshd[1087]: Failed password for user2 from 10.0.3.8
+not a syslog line
+
+<12>Feb 15 10:10:00 host0 sshd[1090]: Failed password for user5 from 10.0.2.2
+<13>Mar 15 10:11:00 host1 sshd[1091]: Failed password for user6 from 10.0.3.3
+<16>1 2026-01-15T10:12:00Z host2 app 1092 msg - user login failed from 10.0.0.4 for /admin
+<15>Feb 15 10:13:00 host3 sshd[1093]: Failed password for user1 from 10.0.1.5
+<16>Mar 15 10:14:00 host4 sshd[1094]: Failed password for user2 from 10.0.2.6
+<16>1 2026-01-15T10:15:00Z host0 app 1095 msg - user login failed from 10.0.3.7 for /admin
+<13>Feb 15 10:16:00 host1 sshd[1096]: Failed password for user4 from 10.0.0.8
+<14>Mar 15 10:17:00 host2 sshd[1097]: Failed password for user5 from 10.0.1.9
+<16>1 2026-01-15T10:18:00Z host3 app 1098 msg - user login failed from 10.0.2.1 for /admin
+<16>Feb 15 10:19:00 host4 sshd[1099]: Failed password for user0 from 10.0.3.2
+
+<16>1 2026-01-15T10:21:00Z host1 app 1101 msg - user login failed from 10.0.1.4 for /admin
+<14>Feb 15 10:22:00 host2 sshd[1102]: Failed password for user3 from 10.0.2.5
+<15>Mar 15 10:23:00 host3 sshd[1103]: Failed password for user4 from 10.0.3.6
+<16>1 2026-01-15T10:24:00Z host4 app 1104 msg - user login failed from 10.0.0.7 for /admin
+not a syslog line
+<13>Mar 15 10:26:00 host1 sshd[1106]: Failed password for user0 from 10.0.2.9
+<16>1 2026-01-15T10:27:00Z host2 app 1107 msg - user login failed from 10.0.3.1 for /admin
+<15>Feb 15 10:28:00 host3 sshd[1108]: Failed password for user2 from 10.0.0.2
+<16>Mar 15 10:29:00 host4 sshd[1109]: Failed password for user3 from 10.0.1.3
+<16>1 2026-01-15T10:30:00Z host0 app 1110 msg - user login failed from 10.0.2.4 for /admin
+
+<14>Mar 15 10:32:00 host2 sshd[1112]: Failed password for user6 from 10.0.0.6
+<16>1 2026-01-15T10:33:00Z host3 app 1113 msg - user login failed from 10.0.1.7 for /admin
+<16>Feb 15 10:34:00 host4 sshd[1114]: Failed password for user1 from 10.0.2.8
+<12>Mar 15 10:35:00 host0 sshd[1115]: Failed password for user2 from 10.0.3.9
+<16>1 2026-01-15T10:36:00Z host1 app 1116 msg - user login failed from 10.0.0.1 for /admin
+<14>Feb 15 10:37:00 host2 sshd[1117]: Failed password for user4 from 10.0.1.2
+<15>Mar 15 10:38:00 host3 sshd[1118]: Failed password for user5 from 10.0.2.3
+<16>1 2026-01-15T10:39:00Z host4 app 1119 msg - user login failed from 10.0.3.4 for /admin
+<12>Feb 15 10:40:00 host0 sshd[1120]: Failed password for user0 from 10.0.0.5
+<13>Mar 15 10:41:00 host1 sshd[1121]: Failed password for user1 from 10.0.1.6
+
+<15>Feb 15 10:43:00 host3 sshd[1123]: Failed password for user3 from 10.0.3.8
+<16>Mar 15 10:44:00 host4 sshd[1124]: Failed password for user4 from 10.0.0.9
+<16>1 2026-01-15T10:45:00Z host0 app 1125 msg - user login failed from 10.0.1.1 for /admin
+<13>Feb 15 10:46:00 host1 sshd[1126]: Failed password for user6 from 10.0.2.2
+<14>Mar 15 10:47:00 host2 sshd[1127]: Failed password for user0 from 10.0.3.3
+<16>1 2026-01-15T10:48:00Z host3 app 1128 msg - user login failed from 10.0.0.4 for /admin
+<16>Feb 15 10:49:00 host4 sshd[1129]: Failed password for user2 from 10.0.1.5
+<12>Mar 15 10:50:00 host0 sshd[1130]: Failed password for user3 from 10.0.2.6
+<16>1 2026-01-15T10:51:00Z host1 app 1131 msg - user login failed from 10.0.3.7 for /admin
+<14>Feb 15 10:52:00 host2 sshd[1132]: Failed password for user5 from 10.0.0.8
+
+<16>1 2026-01-15T10:54:00Z host4 app 1134 msg - user login failed from 10.0.2.1 for /admin
+<12>Feb 15 10:55:00 host0 sshd[1135]: Failed password for user1 from 10.0.3.2
+<13>Mar 15 10:56:00 host1 sshd[1136]: Failed password for user2 from 10.0.0.3
+<16>1 2026-01-15T10:57:00Z host2 app 1137 msg - user login failed from 10.0.1.4 for /admin
+<15>Feb 15 10:58:00 host3 sshd[1138]: Failed password for user4 from 10.0.2.5
+not a syslog line
+<16>1 2026-01-15T10:00:00Z host0 app 1140 msg - user login failed from 10.0.0.7 for /admin
+<13>Feb 15 10:01:00 host1 sshd[1141]: Failed password for user0 from 10.0.1.8
+<14>Mar 15 10:02:00 host2 sshd[1142]: Failed password for user1 from 10.0.2.9
+<16>1 2026-01-15T10:03:00Z host3 app 1143 msg - user login failed from 10.0.3.1 for /admin
+
+<12>Mar 15 10:05:00 host0 sshd[1145]: Failed password for user4 from 10.0.1.3
+<16>1 2026-01-15T10:06:00Z host1 app 1146 msg - user login failed from 10.0.2.4 for /admin
+<14>Feb 15 10:07:00 host2 sshd[1147]: Failed password for user6 from 10.0.3.5
+<15>Mar 15 10:08:00 host3 sshd[1148]: Failed password for user0 from 10.0.0.6
+<16>1 2026-01-15T10:09:00Z host4 app 1149 msg - user login failed from 10.0.1.7 for /admin
+<12>Feb 15 10:10:00 host0 sshd[1150]: Failed password for user2 from 10.0.2.8
+<13>Mar 15 10:11:00 host1 sshd[1151]: Failed password for user3 from 10.0.3.9
+<16>1 2026-01-15T10:12:00Z host2 app 1152 msg - user login failed from 10.0.0.1 for /admin
+<15>Feb 15 10:13:00 host3 sshd[1153]: Failed password for user5 from 10.0.1.2
+<16>Mar 15 10:14:00 host4 sshd[1154]: Failed password for user6 from 10.0.2.3
+
+not a syslog line
+<14>Mar 15 10:17:00 host2 sshd[1157]: Failed password for user2 from 10.0.1.6
+<16>1 2026-01-15T10:18:00Z host3 app 1158 msg - user login failed from 10.0.2.7 for /admin
+<16>Feb 15 10:19:00 host4 sshd[1159]: Failed password for user4 from 10.0.3.8
+<12>Mar 15 10:20:00 host0 sshd[1160]: Failed password for user5 from 10.0.0.9
+<16>1 2026-01-15T10:21:00Z host1 app 1161 msg - user login failed from 10.0.1.1 for /admin
+<14>Feb 15 10:22:00 host2 sshd[1162]: Failed password for user0 from 10.0.2.2
+<15>Mar 15 10:23:00 host3 sshd[1163]: Failed password for user1 from 10.0.3.3
+<16>1 2026-01-15T10:24:00Z host4 app 1164 msg - user login failed from 10.0.0.4 for /admin
+<12>Feb 15 10:25:00 host0 sshd[1165]: Failed password for user3 from 10.0.1.5
+
+<16>1 2026-01-15T10:27:00Z host2 app 1167 msg - user login failed from 10.0.3.7 for /admin
+<15>Feb 15 10:28:00 host3 sshd[1168]: Failed password for user6 from 10.0.0.8
+<16>Mar 15 10:29:00 host4 sshd[1169]: Failed password for user0 from 10.0.1.9
+<16>1 2026-01-15T10:30:00Z host0 app 1170 msg - user login failed from 10.0.2.1 for /admin
+<13>Feb 15 10:31:00 host1 sshd[1171]: Failed password for user2 from 10.0.3.2
+<14>Mar 15 10:32:00 host2 sshd[1172]: Failed password for user3 from 10.0.0.3
+<16>1 2026-01-15T10:33:00Z host3 app 1173 msg - user login failed from 10.0.1.4 for /admin
+<16>Feb 15 10:34:00 host4 sshd[1174]: Failed password for user5 from 10.0.2.5
+<12>Mar 15 10:35:00 host0 sshd[1175]: Failed password for user6 from 10.0.3.6
+<16>1 2026-01-15T10:36:00Z host1 app 1176 msg - user login failed from 10.0.0.7 for /admin
+
+<15>Mar 15 10:38:00 host3 sshd[1178]: Failed password for user2 from 10.0.2.9
+<16>1 2026-01-15T10:39:00Z host4 app 1179 msg - user login failed from 10.0.3.1 for /admin
+<12>Feb 15 10:40:00 host0 sshd[1180]: Failed password for user4 from 10.0.0.2
+<13>Mar 15 10:41:00 host1 sshd[1181]: Failed password for user5 from 10.0.1.3
+<16>1 2026-01-15T10:42:00Z host2 app 1182 msg - user login failed from 10.0.2.4 for /admin
+<15>Feb 15 10:43:00 host3 sshd[1183]: Failed password for user0 from 10.0.3.5
+<16>Mar 15 10:44:00 host4 sshd[1184]: Failed password for user1 from 10.0.0.6
+<16>1 2026-01-15T10:45:00Z host0 app 1185 msg - user login failed from 10.0.1.7 for /admin
+<13>Feb 15 10:46:00 host1 sshd[1186]: Failed password for user3 from 10.0.2.8
+<14>Mar 15 10:47:00 host2 sshd[1187]: Failed password for user4 from 10.0.3.9
+
+<16>Feb 15 10:49:00 host4 sshd[1189]: Failed password for user6 from 10.0.1.2
+not a syslog line
+<16>1 2026-01-15T10:51:00Z host1 app 1191 msg - user login failed from 10.0.3.4 for /admin
+<14>Feb 15 10:52:00 host2 sshd[1192]: Failed password for user2 from 10.0.0.5
+<15>Mar 15 10:53:00 host3 sshd[1193]: Failed password for user3 from 10.0.1.6
+<16>1 2026-01-15T10:54:00Z host4 app 1194 msg - user login failed from 10.0.2.7 for /admin
+<12>Feb 15 10:55:00 host0 sshd[1195]: Failed password for user5 from 10.0.3.8
+<13>Mar 15 10:56:00 host1 sshd[1196]: Failed password for user6 from 10.0.0.9
+<16>1 2026-01-15T10:57:00Z host2 app 1197 msg - user login failed from 10.0.1.1 for /admin
+<15>Feb 15 10:58:00 host3 sshd[1198]: Failed password for user1 from 10.0.2.2
+
