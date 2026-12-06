@@ -1,7 +1,3 @@
-// Deterministic synthetic CSV log generator for correctness and benchmark
-// datasets.  The generator is deliberately separate from the analyzer so
-// dataset generation time is never included in a timing measurement.
-
 #include "log_analyzer/types.hpp"
 
 #include <algorithm>
@@ -107,7 +103,7 @@ bool parse_u64(const string& text, uint64_t& value) {
     return true;
 }
 
-}  // namespace
+}
 
 int main(int argc, char** argv) {
     uint64_t records = 100000;

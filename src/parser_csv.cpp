@@ -1,8 +1,5 @@
-// Streaming CSV parser.  It supports a header row (columns may be reordered),
-// quoted fields, escaped quotes, commas inside quotes, and quoted fields that
-// span physical lines.  The file is never loaded into memory as a whole.
-
 #include "log_analyzer/parser.hpp"
+#include "log_analyzer/parser_internal.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -10,34 +7,26 @@
 #include <utility>
 #include <vector>
 
+using namespace std;
+
 namespace loganalyzer {
 namespace {
 
-std::string shorten(const std::string& text, std::size_t limit = 80) {
+string shorten(const string& text, size_t limit = 80) {
     if (text.size() <= limit) {
         return text;
     }
     return text.substr(0, limit) + "...";
 }
 
-std::string strip_bom(const std::string& text) {
-    if (text.size() >= 3 &&
-        static_cast<unsigned char>(text[0]) == 0xEF &&
-        static_cast<unsigned char>(text[1]) == 0xBB &&
-        static_cast<unsigned char>(text[2]) == 0xBF) {
-        return text.substr(3);
-    }
-    return text;
-}
-
-std::string normalize_header(const std::string& text) {
-    std::string value = to_lower(trim(text));
+string normalize_header(const string& text) {
+    string value = to_lower(trim(text));
     value = strip_bom(value);
-    std::replace(value.begin(), value.end(), '-', '_');
+    replace(value.begin(), value.end(), '-', '_');
     return value;
 }
 
-bool matches_any(const std::string& value, std::initializer_list<const char*> aliases) {
+bool matches_any(const string& value, initializer_list<const char*> aliases) {
     for (const char* alias : aliases) {
         if (value == alias) {
             return true;
@@ -46,7 +35,7 @@ bool matches_any(const std::string& value, std::initializer_list<const char*> al
     return false;
 }
 
-bool is_known_header(const std::string& value) {
+bool is_known_header(const string& value) {
     return matches_any(value, {"timestamp", "time", "event_time", "@timestamp", "ts",
                                "datetime", "date_time", "source_ip", "src_ip", "ip",
                                "source_address", "src", "client_ip", "remote_ip",
@@ -59,14 +48,16 @@ bool is_known_header(const std::string& value) {
                                "status", "result", "outcome", "disposition"});
 }
 
-bool looks_like_header(const std::vector<std::string>& fields) {
+}
+
+bool looks_like_header(const vector<string>& fields) {
     if (fields.empty()) {
         return false;
     }
-    std::size_t matches = 0;
+    size_t matches = 0;
     bool has_timestamp_header = false;
-    for (const std::string& field : fields) {
-        const std::string name = normalize_header(field);
+    for (const string& field : fields) {
+        const string name = normalize_header(field);
         if (is_known_header(name)) {
             ++matches;
         }
@@ -81,10 +72,12 @@ bool looks_like_header(const std::vector<std::string>& fields) {
     return has_timestamp_header && matches >= 3;
 }
 
-int find_column(const std::vector<std::string>& headers,
-                std::initializer_list<const char*> aliases) {
-    for (std::size_t i = 0; i < headers.size(); ++i) {
-        const std::string name = normalize_header(headers[i]);
+namespace {
+
+int find_column(const vector<string>& headers,
+                initializer_list<const char*> aliases) {
+    for (size_t i = 0; i < headers.size(); ++i) {
+        const string name = normalize_header(headers[i]);
         if (matches_any(name, aliases)) {
             return static_cast<int>(i);
         }
@@ -92,15 +85,17 @@ int find_column(const std::vector<std::string>& headers,
     return -1;
 }
 
-bool parse_csv_fields(const std::string& line,
-                      std::vector<std::string>& fields,
-                      std::string& error) {
+}
+
+bool parse_csv_fields(const string& line,
+                      vector<string>& fields,
+                      string& error) {
     fields.clear();
-    std::string field;
+    string field;
     bool in_quotes = false;
     bool after_quote = false;
 
-    for (std::size_t i = 0; i < line.size(); ++i) {
+    for (size_t i = 0; i < line.size(); ++i) {
         const char c = line[i];
         if (in_quotes) {
             if (c == '"') {
@@ -149,9 +144,9 @@ bool parse_csv_fields(const std::string& line,
     return true;
 }
 
-bool line_has_unclosed_quote(const std::string& text) {
+bool line_has_unclosed_quote(const string& text) {
     bool in_quotes = false;
-    for (std::size_t i = 0; i < text.size(); ++i) {
+    for (size_t i = 0; i < text.size(); ++i) {
         if (text[i] != '"') {
             continue;
         }
@@ -164,12 +159,156 @@ bool line_has_unclosed_quote(const std::string& text) {
     return in_quotes;
 }
 
+bool map_csv_header(const vector<string>& headers,
+                    CsvSchema& schema,
+                    string& error) {
+    schema.headers = headers;
+    schema.header_mode = true;
+    schema.col_timestamp = find_column(headers, {"timestamp", "time", "event_time",
+                                                 "@timestamp", "ts", "datetime",
+                                                 "date_time"});
+    schema.col_source_ip = find_column(headers, {"source_ip", "src_ip", "ip",
+                                                 "source_address", "src", "client_ip",
+                                                 "remote_ip", "address"});
+    schema.col_event_type = find_column(headers, {"event_type", "event", "type",
+                                                  "action", "event_name", "activity"});
+    schema.col_severity = find_column(headers, {"severity", "level", "sev",
+                                                "priority", "loglevel", "log_level"});
+    schema.col_user = find_column(headers, {"user", "username", "account",
+                                            "user_name", "actor"});
+    schema.col_message = find_column(headers, {"message", "msg", "description",
+                                               "detail", "details", "text"});
+    schema.col_resource = find_column(headers, {"resource", "target", "object",
+                                                "path", "url", "file", "endpoint"});
+    schema.col_status = find_column(headers, {"status", "result", "outcome",
+                                              "disposition"});
+
+    if (schema.col_timestamp < 0 || schema.col_event_type < 0 ||
+        schema.col_severity < 0) {
+        error = "CSV header must contain timestamp, event_type and severity columns";
+        return false;
+    }
+    return true;
+}
+
+namespace {
+
+string field_at(const vector<string>& fields, int index) {
+    if (index < 0 || static_cast<size_t>(index) >= fields.size()) {
+        return {};
+    }
+    return fields[static_cast<size_t>(index)];
+}
+
+}
+
+ParseResult parse_csv_record(const string& text,
+                             uint64_t line_number,
+                             const AnalysisConfig& config,
+                             const CsvSchema& schema) {
+    ParseResult result;
+    result.record.line_number = line_number;
+
+    vector<string> fields;
+    string field_error;
+    if (!parse_csv_fields(text, fields, field_error)) {
+        result.status = ParseStatus::Malformed;
+        result.error = "CSV syntax error: " + field_error;
+        return result;
+    }
+
+    string timestamp_text;
+    string source_ip_text;
+    string event_type_text;
+    string severity_text;
+    string user_text;
+    string message_text;
+    string resource_text;
+    string status_text;
+
+    if (schema.header_mode) {
+        const int required[] = {schema.col_timestamp, schema.col_event_type,
+                                schema.col_severity};
+        for (int index : required) {
+            if (index >= 0 && static_cast<size_t>(index) >= fields.size()) {
+                result.status = ParseStatus::Malformed;
+                result.error = "row has fewer fields than the header requires";
+                return result;
+            }
+        }
+        timestamp_text = field_at(fields, schema.col_timestamp);
+        source_ip_text = field_at(fields, schema.col_source_ip);
+        event_type_text = field_at(fields, schema.col_event_type);
+        severity_text = field_at(fields, schema.col_severity);
+        user_text = field_at(fields, schema.col_user);
+        message_text = field_at(fields, schema.col_message);
+        resource_text = field_at(fields, schema.col_resource);
+        status_text = field_at(fields, schema.col_status);
+    } else {
+        if (fields.size() < 4) {
+            result.status = ParseStatus::Malformed;
+            result.error = "expected at least 4 CSV fields "
+                           "(timestamp,source_ip,event_type,severity)";
+            return result;
+        }
+        timestamp_text = fields[0];
+        source_ip_text = fields[1];
+        event_type_text = fields[2];
+        severity_text = fields[3];
+        if (fields.size() > 4) user_text = fields[4];
+        if (fields.size() > 5) message_text = fields[5];
+        if (fields.size() > 6) resource_text = fields[6];
+        if (fields.size() > 7) status_text = fields[7];
+    }
+
+    if (trim(timestamp_text).empty()) {
+        result.status = ParseStatus::Malformed;
+        result.error = "missing timestamp";
+        return result;
+    }
+    Timestamp timestamp;
+    if (!parse_timestamp(timestamp_text, config.reference_year, timestamp)) {
+        result.status = ParseStatus::Malformed;
+        result.error = "invalid timestamp '" + shorten(trim(timestamp_text)) + "'";
+        return result;
+    }
+
+    string normalized_ip;
+    if (!trim(source_ip_text).empty()) {
+        if (!parse_ip_address(source_ip_text, normalized_ip)) {
+            result.status = ParseStatus::Malformed;
+            result.error = "invalid source IP '" + shorten(trim(source_ip_text)) + "'";
+            return result;
+        }
+    }
+
+    LogRecord record;
+    record.line_number = line_number;
+    record.timestamp = timestamp;
+    record.source_ip = normalized_ip;
+    record.event_type = classify_event(event_type_text, status_text, message_text);
+    record.severity = parse_severity(severity_text);
+    record.user = trim(user_text);
+    record.message = trim(message_text);
+    record.resource = trim(resource_text);
+    if (record.resource.empty() && !record.message.empty()) {
+        record.resource = extract_resource_from_text(record.message);
+    }
+    record.status = trim(status_text);
+
+    result.status = ParseStatus::Ok;
+    result.record = move(record);
+    return result;
+}
+
+namespace {
+
 class CsvParser final : public LogParser {
 public:
-    CsvParser(std::string path, const AnalysisConfig& config)
-        : path_(std::move(path)), config_(config) {}
+    CsvParser(string path, const AnalysisConfig& config)
+        : path_(move(path)), config_(config) {}
 
-    bool initialize(std::string& error) {
+    bool initialize(string& error) {
         input_.open(path_);
         if (!input_.is_open()) {
             error = "cannot open input file: " + path_;
@@ -190,8 +329,8 @@ public:
             return false;
         }
 
-        std::vector<std::string> fields;
-        std::string field_error;
+        vector<string> fields;
+        string field_error;
         if (!parse_csv_fields(first.text, fields, field_error)) {
             pending_record_ = true;
             pending_text_ = first.text;
@@ -201,12 +340,7 @@ public:
         }
 
         if (looks_like_header(fields)) {
-            headers_ = fields;
-            if (!map_header(error)) {
-                return false;
-            }
-            header_mode_ = true;
-            return true;
+            return map_csv_header(fields, schema_, error);
         }
 
         pending_record_ = true;
@@ -237,10 +371,10 @@ public:
         }
         if (pending_record_) {
             pending_record_ = false;
-            const std::string text = std::move(pending_text_);
+            const string text = move(pending_text_);
             pending_text_.clear();
-            const std::uint64_t line = pending_line_;
-            return parse_record(text, line);
+            const uint64_t line = pending_line_;
+            return parse_csv_record(text, line, config_, schema_);
         }
         if (eof_) {
             ParseResult result;
@@ -268,10 +402,10 @@ public:
             result.error = line.error;
             return result;
         }
-        return parse_record(line.text, line.start_line);
+        return parse_csv_record(line.text, line.start_line, config_, schema_);
     }
 
-    std::string format_name() const override {
+    string format_name() const override {
         return "csv";
     }
 
@@ -280,17 +414,17 @@ private:
 
     struct LogicalLine {
         LineStatus status = LineStatus::Eof;
-        std::string text;
-        std::uint64_t start_line = 0;
-        std::string error;
+        string text;
+        uint64_t start_line = 0;
+        string error;
     };
 
     LogicalLine read_logical_line() {
         LogicalLine result;
-        std::string line;
+        string line;
         bool any = false;
 
-        while (std::getline(input_, line)) {
+        while (getline(input_, line)) {
             ++physical_line_;
             if (!line.empty() && line.back() == '\r') {
                 line.pop_back();
@@ -332,169 +466,30 @@ private:
         return result;
     }
 
-    bool map_header(std::string& error) {
-        col_timestamp_ = find_column(headers_, {"timestamp", "time", "event_time",
-                                                "@timestamp", "ts", "datetime",
-                                                "date_time"});
-        col_source_ip_ = find_column(headers_, {"source_ip", "src_ip", "ip",
-                                                "source_address", "src", "client_ip",
-                                                "remote_ip", "address"});
-        col_event_type_ = find_column(headers_, {"event_type", "event", "type",
-                                                 "action", "event_name", "activity"});
-        col_severity_ = find_column(headers_, {"severity", "level", "sev",
-                                               "priority", "loglevel", "log_level"});
-        col_user_ = find_column(headers_, {"user", "username", "account",
-                                           "user_name", "actor"});
-        col_message_ = find_column(headers_, {"message", "msg", "description",
-                                              "detail", "details", "text"});
-        col_resource_ = find_column(headers_, {"resource", "target", "object",
-                                               "path", "url", "file", "endpoint"});
-        col_status_ = find_column(headers_, {"status", "result", "outcome",
-                                             "disposition"});
-
-        if (col_timestamp_ < 0 || col_event_type_ < 0 || col_severity_ < 0) {
-            error = "CSV header must contain timestamp, event_type and severity columns";
-            return false;
-        }
-        return true;
-    }
-
-    std::string field_at(const std::vector<std::string>& fields, int index) const {
-        if (index < 0 || static_cast<std::size_t>(index) >= fields.size()) {
-            return {};
-        }
-        return fields[static_cast<std::size_t>(index)];
-    }
-
-    ParseResult parse_record(const std::string& text, std::uint64_t line_number) {
-        ParseResult result;
-        result.record.line_number = line_number;
-
-        std::vector<std::string> fields;
-        std::string field_error;
-        if (!parse_csv_fields(text, fields, field_error)) {
-            result.status = ParseStatus::Malformed;
-            result.error = "CSV syntax error: " + field_error;
-            return result;
-        }
-
-        std::string timestamp_text;
-        std::string source_ip_text;
-        std::string event_type_text;
-        std::string severity_text;
-        std::string user_text;
-        std::string message_text;
-        std::string resource_text;
-        std::string status_text;
-
-        if (header_mode_) {
-            const int required[] = {col_timestamp_, col_event_type_, col_severity_};
-            for (int index : required) {
-                if (index >= 0 && static_cast<std::size_t>(index) >= fields.size()) {
-                    result.status = ParseStatus::Malformed;
-                    result.error = "row has fewer fields than the header requires";
-                    return result;
-                }
-            }
-            timestamp_text = field_at(fields, col_timestamp_);
-            source_ip_text = field_at(fields, col_source_ip_);
-            event_type_text = field_at(fields, col_event_type_);
-            severity_text = field_at(fields, col_severity_);
-            user_text = field_at(fields, col_user_);
-            message_text = field_at(fields, col_message_);
-            resource_text = field_at(fields, col_resource_);
-            status_text = field_at(fields, col_status_);
-        } else {
-            if (fields.size() < 4) {
-                result.status = ParseStatus::Malformed;
-                result.error = "expected at least 4 CSV fields "
-                               "(timestamp,source_ip,event_type,severity)";
-                return result;
-            }
-            timestamp_text = fields[0];
-            source_ip_text = fields[1];
-            event_type_text = fields[2];
-            severity_text = fields[3];
-            if (fields.size() > 4) user_text = fields[4];
-            if (fields.size() > 5) message_text = fields[5];
-            if (fields.size() > 6) resource_text = fields[6];
-            if (fields.size() > 7) status_text = fields[7];
-        }
-
-        if (trim(timestamp_text).empty()) {
-            result.status = ParseStatus::Malformed;
-            result.error = "missing timestamp";
-            return result;
-        }
-        Timestamp timestamp;
-        if (!parse_timestamp(timestamp_text, config_.reference_year, timestamp)) {
-            result.status = ParseStatus::Malformed;
-            result.error = "invalid timestamp '" + shorten(trim(timestamp_text)) + "'";
-            return result;
-        }
-
-        std::string normalized_ip;
-        if (!trim(source_ip_text).empty()) {
-            if (!parse_ip_address(source_ip_text, normalized_ip)) {
-                result.status = ParseStatus::Malformed;
-                result.error = "invalid source IP '" + shorten(trim(source_ip_text)) + "'";
-                return result;
-            }
-        }
-
-        LogRecord record;
-        record.line_number = line_number;
-        record.timestamp = timestamp;
-        record.source_ip = normalized_ip;
-        record.event_type = classify_event(event_type_text, status_text, message_text);
-        record.severity = parse_severity(severity_text);
-        record.user = trim(user_text);
-        record.message = trim(message_text);
-        record.resource = trim(resource_text);
-        if (record.resource.empty() && !record.message.empty()) {
-            record.resource = extract_resource_from_text(record.message);
-        }
-        record.status = trim(status_text);
-
-        result.status = ParseStatus::Ok;
-        result.record = std::move(record);
-        return result;
-    }
-
-    std::string path_;
+    string path_;
     AnalysisConfig config_;
-    std::ifstream input_;
-    std::uint64_t physical_line_ = 0;
-    std::uint64_t pending_blanks_ = 0;
+    ifstream input_;
+    uint64_t physical_line_ = 0;
+    uint64_t pending_blanks_ = 0;
     bool eof_ = false;
     bool terminal_error_ = false;
-    bool header_mode_ = false;
     bool pending_record_ = false;
-    std::string pending_text_;
-    std::uint64_t pending_line_ = 0;
-    std::string pending_error_;
-    std::vector<std::string> headers_;
-
-    int col_timestamp_ = -1;
-    int col_source_ip_ = -1;
-    int col_event_type_ = -1;
-    int col_severity_ = -1;
-    int col_user_ = -1;
-    int col_message_ = -1;
-    int col_resource_ = -1;
-    int col_status_ = -1;
+    string pending_text_;
+    uint64_t pending_line_ = 0;
+    string pending_error_;
+    CsvSchema schema_;
 };
 
-}  // namespace
+}
 
-std::unique_ptr<LogParser> create_csv_parser(const std::string& path,
-                                             const AnalysisConfig& config,
-                                             std::string& error) {
-    auto parser = std::make_unique<CsvParser>(path, config);
+unique_ptr<LogParser> create_csv_parser(const string& path,
+                                        const AnalysisConfig& config,
+                                        string& error) {
+    auto parser = make_unique<CsvParser>(path, config);
     if (!parser->initialize(error)) {
         return nullptr;
     }
     return parser;
 }
 
-}  // namespace loganalyzer
+}
