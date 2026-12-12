@@ -7,25 +7,29 @@ and flags suspicious activity with five time-window rules. The plan is four
 versions: sequential, OpenMP, MPI, and hybrid MPI + OpenMP, all producing the
 same results so their speed can be compared fairly.
 
-**Status:** Phase 1 (sequential baseline) and Phase 2 (OpenMP) are done. MPI
-and hybrid MPI + OpenMP are next.
+**Status:** Phase 1 (sequential baseline), Phase 2 (OpenMP), and Phase 3 (MPI
+and hybrid MPI + OpenMP) are complete. The Phase 3 report is in
+[docs/phase3_report.md](docs/phase3_report.md).
 
 ## Build and run
 
-Needs Linux or WSL2, `g++` with C++17 and OpenMP support, `make` and Python
-3.9+.
+Needs Linux or WSL2, `g++` with C++17 and OpenMP support, an MPI implementation
+(`mpicxx` and `mpirun`; tested with MPICH 4.3.2), `make` and Python 3.9+.
 
 ```bash
-make -j4                                      # both binaries and gen_dataset
+make -j4                                      # four binaries and gen_dataset
 ./build/log_analyzer data/sample.csv          # sequential text report
 ./build/log_analyzer_omp data/sample.csv --threads 8
 ./build/log_analyzer_omp data/sample_syslog.log --threads 4 --reference-year 2026
+mpirun -n 4 ./build/log_analyzer_mpi data/sample.csv --format json
+OMP_NUM_THREADS=2 mpirun -n 4 ./build/log_analyzer_hybrid data/sample.csv \
+    --threads 2 --quiet
 ./build/log_analyzer_omp data/sample.csv --format json --output report.json
 ./build/log_analyzer_omp data/sample.csv --quiet --threads 8
 ```
 
 For `data/sample.csv` you should see 29 records read, 26 valid, 3 malformed,
-1 blank line, 10 unique source IPs and 3 findings in both builds.
+1 blank line, 10 unique source IPs and 3 findings in every build.
 
 The OpenMP binary adds:
 
@@ -33,27 +37,50 @@ The OpenMP binary adds:
 - `--chunk-kb N` - target chunk size in KiB (default: automatic, roughly
   `threads * 8` chunks with a 256 KiB - 16 MiB clamp).
 
+The MPI binaries accept the same input and report options. Pure MPI
+(`log_analyzer_mpi`) uses one process per rank; the hybrid binary
+(`log_analyzer_hybrid`) also accepts `--threads N` for OpenMP workers inside
+each rank. Both partition the file into contiguous chunks, with four chunks per
+rank by default (eight per rank in the hybrid build). `mpirun -n 1` is a valid
+serial-through-MPI check.
+
 ## Test
 
 ```bash
-make verify               # make test + make compare
-make test                 # 25 integration tests against both binaries
-make compare              # side-by-side sequential vs OpenMP report comparison
+make verify               # test + compare + MPI/hybrid tests and comparison
+make test                 # 25 integration tests against both local binaries
+make test-mpi             # 25 tests through mpirun (default 2 ranks)
+make test-hybrid          # 25 tests for MPI + OpenMP (2 ranks x 2 threads)
+make compare              # side-by-side sequential vs OpenMP reports
+make compare-mpi          # sequential vs MPI and hybrid, ranks 1/2/4/8
 make sanitize-test        # sequential with AddressSanitizer and UBSan
 make sanitize-test-omp    # OpenMP with AddressSanitizer and UBSan
+make sanitize-test-mpi    # pure MPI with AddressSanitizer and UBSan
+make sanitize-test-hybrid # hybrid with AddressSanitizer and UBSan
 make tsan-test            # OpenMP with ThreadSanitizer
 ```
 
 `tests/compare_parallel.py` checks the full JSON, CSV and text reports with
 only timing fields removed, across thread counts and forced small chunk sizes.
-See [docs/phase2_report.md](docs/phase2_report.md) for the correctness matrix.
+`tests/compare_mpi.py` does the same for every MPI rank count and hybrid
+rank x thread split, including the boundary fixtures. See
+[docs/phase2_report.md](docs/phase2_report.md) and
+[docs/phase3_report.md](docs/phase3_report.md) for the correctness matrices.
+
+The final archive was re-validated from a fresh extraction: `make -j4`,
+25/25 sequential tests, 25/25 OpenMP tests, 284/284 report comparisons and
+sample runs all succeeded. The regenerated 100,000-record dataset matched the
+committed SHA-256.
 
 ## Benchmark
 
 ```bash
-make benchmark          # Phase 1 baseline: 100k, 1M, 5M, 10M records, 5 runs
-make benchmark-quick    # Phase 1: 100k and 1M, 3 runs
-make benchmark-parallel # Phase 2: sequential vs OpenMP 1,2,4,8 threads
+make benchmark          # Phase 1: 100k, 1M, 5M, 10M records; 5 runs
+make benchmark-quick    # Phase 1: 100k and 1M; 3 runs
+make benchmark-parallel # Phase 2: 100K, 1M, 5M; threads 1,2,4,8; 5 runs
+make benchmark-mpi      # Phase 3: strong, weak and hybrid campaigns
+make recompute-parallel # re-aggregate stored Phase 2 runs without rerunning
+make recompute-mpi      # re-aggregate stored Phase 3 weak metrics
 ```
 
 Datasets are generated with seed 426 by `build/gen_dataset` and are not
@@ -84,6 +111,55 @@ allocation-heavy, so the observed scaling is below ideal. Full tables,
 chunk-size experiments and discussion are in
 [docs/phase2_report.md](docs/phase2_report.md) and `results/phase2_openmp.md`.
 
+### Phase 3 measured results
+
+Phase 3 was measured on 11-12 December 2026 in a later and slower host state
+than the Phase 2 table; the sequential 5M time moved from 12.676 s to 29.355 s.
+Do **not** divide the Phase 3 absolute times by the Phase 2 table. Phase 3
+speedups use a same-campaign `mpi-1` baseline, and weak efficiency uses paired
+1-rank references. Full data: `results/phase3_mpi.{json,csv,md}`; environment:
+`results/phase3_environment.txt` (captured with `git_dirty=yes` before the final
+history cleanup); checksums: `results/phase3_dataset_checksums.txt`.
+
+Strong scaling, internal median of 5 runs after one warm-up (s):
+
+| Configuration | Workers | 100K | 1M | 5M | 5M speedup | 5M efficiency |
+|---|---:|---:|---:|---:|---:|---:|
+| Sequential | 1 | 0.460 | 6.098 | 29.355 | 0.922 | 0.922 |
+| OpenMP 4 | 4 | 0.240 | 2.244 | 10.773 | 2.512 | 0.628 |
+| OpenMP 8 | 8 | 0.239 | 1.876 | 9.073 | 2.982 | 0.373 |
+| MPI 1 | 1 | 0.517 | 5.448 | 27.058 | 1.000 | 1.000 |
+| MPI 2 | 2 | 0.297 | 3.068 | 14.170 | 1.909 | 0.955 |
+| MPI 4 | 4 | 0.210 | 1.931 | 8.338 | 3.245 | 0.811 |
+| MPI 8 | 8 | 0.206 | 2.144 | 8.115 | 3.334 | 0.417 |
+| Hybrid 2x2 | 4 | 0.209 | 2.836 | 8.993 | 3.009 | 0.752 |
+| Hybrid 4x2 | 8 | 0.209 | 1.967 | 7.374 | 3.669 | 0.459 |
+| Hybrid 2x4 | 8 | 0.192 | 1.849 | 8.178 | 3.308 | 0.414 |
+
+Weak scaling at 500,000 records per rank (the hybrid reference is 1x2 at 500K;
+hybrid weak scaling was measured up to 4 ranks):
+
+| Ranks | Records | Pure MPI (s) | MPI weak eff. | Hybrid (s) | Hybrid weak eff. |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 500,000 | 1.276 | 1.000 | 1.138 (1x2) | 1.000 |
+| 2 | 1,000,000 | 1.864 | 0.802 | 1.418 (2x2) | 0.664 |
+| 4 | 2,000,000 | 3.021 | 0.474 | 3.167 (4x2) | 0.382 |
+| 8 | 4,000,000 | 6.641 | 0.284 | - | - |
+
+Key findings: pure MPI is most efficient through four ranks (0.811 at 4 ranks),
+hybrid 4x2 is the fastest 5M configuration (7.374 s, 3.669x), and weak
+efficiency declines because boundary planning and the rank-0 state merge remain
+serial. At 100K, `mpirun` start-up (0.25-0.41 s) dominates the 0.19-0.24 s of
+internal work, so no pure-MPI run beats sequential end-to-end. The full
+discussion is in [docs/phase3_report.md](docs/phase3_report.md).
+
+The benchmark provenance is recorded by the harness: strong results were
+captured before the paired-reference weak rerun, and the implementation files
+were committed unchanged in the Phase 3 commit series (`git log --oneline`
+shows implementation, tests, measurements and documentation in that order).
+`results/phase3_mpi.json` stores the strong campaign timestamp and the weak
+reference runs.
+
 ### Cross-phase baseline note
 
 The Phase 1 and Phase 2 files were captured on different days on a shared WSL2
@@ -100,6 +176,7 @@ make recheck-baseline   # measure both in one session
 
 Evidence is in `results/phase1_vs_phase2_recheck.{json,md}`.
 
+## Historical Phase 1 baseline
 
 Phase 1 baseline results remain in `results/phase1_baseline.*`:
 
@@ -110,16 +187,31 @@ Phase 1 baseline results remain in `results/phase1_baseline.*`:
 | 5,000,000 | 27.225 | 183,655 | 2,575 |
 | 10,000,000 | 56.055 | 178,395 | 2,063 |
 
+**Important:** these are historical values measured on 29 Nov on a different
+host state. They are the Phase 1 deliverable, not the baseline for the Phase 2
+speedups above. Do not divide the Phase 2 table by this table; doing so mixes
+sessions and produces a false cross-phase speedup. Use the same-session recheck
+above for the Phase 1 vs Phase 2 comparison.
+
 ## Parallel design
 
 - The input is mapped read-only with `mmap` and split into contiguous byte
   ranges. CSV boundaries advance to the next newline outside a quoted field;
-  syslog boundaries advance to the next newline.
+  syslog boundaries advance to the next newline. The OpenMP, MPI and hybrid
+  builds share this code in `src/chunked.cpp`, so they cannot split records
+  differently.
 - The CSV header is parsed once and its column mapping is shared read-only.
-- Each chunk is parsed into a private `Analyzer` with
+- In the OpenMP build, each chunk is parsed into a private `Analyzer` with
   `#pragma omp parallel for schedule(dynamic, 1)`.
+- In the MPI build, rank 0 detects the format, scans boundaries and broadcasts
+  the chunk plan. Every rank maps the file and parses a contiguous block of
+  chunks; rank 0 merges serialized partial states in rank order, then runs the
+  detection rules once.
+- The hybrid build combines both levels: each rank parses its local chunks with
+  OpenMP, merges them in chunk order, then participates in the MPI reduction.
 - Partial analyzers are merged in file order; per-IP timestamp vectors and
-  error-minute buckets are combined before the detection rules run once.
+  error-minute buckets are combined before the detection rules run once. This
+  is what makes findings that cross chunk and rank boundaries correct.
 - The parser internals are shared with Phase 1 through
   `include/log_analyzer/parser_internal.hpp`, so the sequential and parallel
   builds cannot drift apart semantically.
@@ -151,18 +243,22 @@ an attack.
 ## Layout
 
 ```text
-include/log_analyzer/   headers, including parser_internal.hpp and parallel.hpp
-src/                    parsers, analyzer, reports, CLI, main, parallel.cpp
+include/log_analyzer/   headers: parser internals, chunking, OpenMP, MPI
+src/                    parsers, analyzer, reports, CLI, mains, parallel.cpp,
+                        chunked.cpp, mpi.cpp
 tools/gen_dataset.cpp   dataset generator
-tests/                  run_tests.py, compare_parallel.py and fixtures/
+tests/                  run_tests.py, compare_parallel.py, compare_mpi.py,
+                        mpi_wrapper.sh and fixtures/
 scripts/benchmark.py    Phase 1 benchmark harness
 scripts/benchmark_parallel.py  Phase 2 OpenMP benchmark harness
+scripts/benchmark_mpi.py       Phase 3 strong/weak/hybrid benchmark harness
 scripts/recheck_phase1_baseline.py  same-session Phase 1 vs Phase 2 check
 scripts/recompute_parallel_metrics.py  re-aggregate stored per-run metrics
 scripts/package.py      clean submission ZIP (excludes build/ and generated data)
 data/                   sample inputs; generated datasets are ignored
 docs/design.md          design notes and parallel plan
 docs/phase2_report.md   Phase 2 implementation, correctness and performance report
+docs/phase3_report.md   Phase 3 MPI/hybrid report, trade-offs and CP mapping
 results/                benchmark output
 ```
 
@@ -179,9 +275,16 @@ Python caches, object files and temporary results. `scripts/package.py
 
 ## Limitations
 
-- OpenMP is implemented; MPI and hybrid MPI + OpenMP are still to come.
-- The CSV boundary scan and final merge/finalisation are serial.
-- Per-IP timestamps are kept in memory, so memory grows with input size.
+- MPI was tested on one WSL2 node with up to eight ranks; multi-node execution
+  and high-latency interconnects were not available. The implementation uses
+  standard MPI point-to-point and collective operations, but interconnect
+  performance is unmeasured.
+- The CSV boundary scan, rank-0 reduction and final `finalize()` are serial, so
+  they limit strong scaling under Amdahl's law.
+- Partial analyzer states are serialized with a host-endian binary format for
+  same-architecture MPI ranks; it is not a portable on-disk format.
+- Per-IP timestamps are kept in memory, so memory grows with input size and the
+  rank-0 merge holds a full copy of the global timestamp state.
 - Event classification is keyword-based and header detection is heuristic.
 - Syslog support is a subset, and working hours are UTC only.
 - Benchmarks come from a shared WSL2 laptop, not an isolated machine.
