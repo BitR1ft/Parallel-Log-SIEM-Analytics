@@ -26,7 +26,7 @@ struct CliOptions {
 
 bool parse_cli(int argc, char** argv, CliOptions& options, string& error,
                bool allow_parallel_options);
-string usage_text(bool include_parallel);
-string version_text(bool openmp_build);
+string usage_text(bool include_parallel, bool include_mpi = false);
+string version_text(bool openmp_build, bool mpi_build = false);
 
 }

@@ -50,6 +50,12 @@ public:
     void merge_from(Analyzer&& other);
     AnalysisResult finalize();
 
+    // Serialize the pre-finalisation accumulator state for MPI rank reduction.
+    // Findings are produced by finalize(), so this is intended for partial
+    // analyzers that have not been finalized yet.
+    string serialize() const;
+    bool deserialize(const string& data, string& error);
+
 private:
     struct IpStats {
         uint64_t events = 0;

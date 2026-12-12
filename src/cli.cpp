@@ -179,7 +179,7 @@ string extension_of(const string& path) {
 
 }
 
-string usage_text(bool include_parallel) {
+string usage_text(bool include_parallel, bool include_mpi) {
     string text =
         "Usage: log_analyzer <input-file> [options]\n"
         "\n"
@@ -226,12 +226,27 @@ string usage_text(bool include_parallel) {
             "\n";
     }
 
+    if (include_mpi) {
+        text +=
+            "Parallel execution (MPI):\n"
+            "  Launch with: mpirun -n RANKS ./build/log_analyzer_mpi <input-file> ...\n"
+            "  Rank 0 plans and reduces; every rank parses one contiguous range.\n"
+            "  --chunk-kb N                    Chunk size in KiB (default: automatic)\n"
+            "\n";
+    }
+
     text +=
         "Exit codes: 0 success, 1 input/output error, 2 invalid command line.\n";
     return text;
 }
 
-string version_text(bool openmp_build) {
+string version_text(bool openmp_build, bool mpi_build) {
+    if (mpi_build && openmp_build) {
+        return "log_analyzer 1.0.0-phase3 (MPI + OpenMP hybrid)\n";
+    }
+    if (mpi_build) {
+        return "log_analyzer 1.0.0-phase3 (MPI)\n";
+    }
     if (openmp_build) {
         return "log_analyzer 1.0.0-phase2 (OpenMP)\n";
     }

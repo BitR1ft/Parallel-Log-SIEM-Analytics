@@ -1,6 +1,7 @@
 #include "log_analyzer/analyzer.hpp"
 
 #include <algorithm>
+#include <cstring>
 #include <iomanip>
 #include <iterator>
 #include <limits>
@@ -11,6 +12,82 @@ using namespace std;
 
 namespace loganalyzer {
 namespace {
+
+constexpr char kStateMagic[8] = {'L', 'A', 'N', 'S', 'T', '0', '0', '1'};
+
+void append_u64(string& out, uint64_t value) {
+    char bytes[8];
+    memcpy(bytes, &value, sizeof(bytes));
+    out.append(bytes, sizeof(bytes));
+}
+
+void append_i64(string& out, int64_t value) {
+    char bytes[8];
+    memcpy(bytes, &value, sizeof(bytes));
+    out.append(bytes, sizeof(bytes));
+}
+
+void append_string(string& out, const string& value) {
+    append_u64(out, static_cast<uint64_t>(value.size()));
+    out.append(value);
+}
+
+void append_timestamps(string& out, const vector<int64_t>& values) {
+    append_u64(out, static_cast<uint64_t>(values.size()));
+    for (int64_t value : values) {
+        append_i64(out, value);
+    }
+}
+
+bool take_u64(const char*& cursor, const char* end, uint64_t& value) {
+    if (static_cast<size_t>(end - cursor) < sizeof(value)) {
+        return false;
+    }
+    memcpy(&value, cursor, sizeof(value));
+    cursor += sizeof(value);
+    return true;
+}
+
+bool take_i64(const char*& cursor, const char* end, int64_t& value) {
+    if (static_cast<size_t>(end - cursor) < sizeof(value)) {
+        return false;
+    }
+    memcpy(&value, cursor, sizeof(value));
+    cursor += sizeof(value);
+    return true;
+}
+
+bool take_string(const char*& cursor, const char* end, string& value) {
+    uint64_t length = 0;
+    if (!take_u64(cursor, end, length)) {
+        return false;
+    }
+    if (length > static_cast<uint64_t>(end - cursor)) {
+        return false;
+    }
+    value.assign(cursor, static_cast<size_t>(length));
+    cursor += length;
+    return true;
+}
+
+bool take_timestamps(const char*& cursor,
+                     const char* end,
+                     vector<int64_t>& values) {
+    uint64_t count = 0;
+    if (!take_u64(cursor, end, count)) {
+        return false;
+    }
+    if (count > static_cast<uint64_t>(end - cursor) / sizeof(int64_t)) {
+        return false;
+    }
+    values.resize(static_cast<size_t>(count));
+    for (int64_t& value : values) {
+        if (!take_i64(cursor, end, value)) {
+            return false;
+        }
+    }
+    return true;
+}
 
 template <typename Callback>
 void for_each_burst(vector<int64_t>& timestamps,
@@ -229,6 +306,199 @@ void Analyzer::merge_from(Analyzer&& other) {
         }
         malformed_samples_.push_back(move(sample));
     }
+}
+
+string Analyzer::serialize() const {
+    string out;
+    out.reserve(1024 * 1024);
+    out.append(kStateMagic, sizeof(kStateMagic));
+
+    append_u64(out, records_read_);
+    append_u64(out, valid_records_);
+    append_u64(out, malformed_records_);
+    append_u64(out, blank_lines_);
+    append_u64(out, unknown_severity_records_);
+    append_u64(out, unknown_event_type_records_);
+
+    for (uint64_t value : severity_counts_) {
+        append_u64(out, value);
+    }
+    for (uint64_t value : event_type_counts_) {
+        append_u64(out, value);
+    }
+    for (uint64_t value : findings_by_rule_) {
+        append_u64(out, value);
+    }
+
+    append_u64(out, static_cast<uint64_t>(ip_stats_.size()));
+    for (const auto& entry : ip_stats_) {
+        const string& ip = entry.first;
+        const IpStats& stats = entry.second;
+        append_string(out, ip);
+        append_u64(out, stats.events);
+        append_u64(out, stats.failed_logins);
+        append_u64(out, stats.access_denied);
+        append_u64(out, stats.restricted_attempts);
+        append_i64(out, stats.first_seen);
+        append_i64(out, stats.last_seen);
+        append_timestamps(out, stats.all_timestamps);
+        append_timestamps(out, stats.failed_timestamps);
+
+        append_u64(out, static_cast<uint64_t>(stats.restricted_timestamps.size()));
+        for (const auto& restricted : stats.restricted_timestamps) {
+            append_string(out, restricted.first);
+            append_timestamps(out, restricted.second);
+        }
+    }
+
+    append_u64(out, static_cast<uint64_t>(error_buckets_.size()));
+    for (const auto& entry : error_buckets_) {
+        append_i64(out, entry.first);
+        append_u64(out, entry.second);
+    }
+
+    append_u64(out, static_cast<uint64_t>(malformed_samples_.size()));
+    for (const MalformedSample& sample : malformed_samples_) {
+        append_u64(out, sample.line_number);
+        append_string(out, sample.reason);
+    }
+
+    return out;
+}
+
+bool Analyzer::deserialize(const string& data, string& error) {
+    if (data.size() < sizeof(kStateMagic) ||
+        memcmp(data.data(), kStateMagic, sizeof(kStateMagic)) != 0) {
+        error = "serialized analyzer state has an invalid header";
+        return false;
+    }
+
+    const char* cursor = data.data() + sizeof(kStateMagic);
+    const char* end = data.data() + data.size();
+
+    records_read_ = 0;
+    valid_records_ = 0;
+    malformed_records_ = 0;
+    blank_lines_ = 0;
+    unknown_severity_records_ = 0;
+    unknown_event_type_records_ = 0;
+    severity_counts_.fill(0);
+    event_type_counts_.fill(0);
+    findings_by_rule_.fill(0);
+    ip_stats_.clear();
+    error_buckets_.clear();
+    findings_.clear();
+    malformed_samples_.clear();
+
+    auto fail = [&]() {
+        error = "serialized analyzer state is truncated or corrupt";
+        return false;
+    };
+
+    if (!take_u64(cursor, end, records_read_) ||
+        !take_u64(cursor, end, valid_records_) ||
+        !take_u64(cursor, end, malformed_records_) ||
+        !take_u64(cursor, end, blank_lines_) ||
+        !take_u64(cursor, end, unknown_severity_records_) ||
+        !take_u64(cursor, end, unknown_event_type_records_)) {
+        return fail();
+    }
+
+    for (uint64_t& value : severity_counts_) {
+        if (!take_u64(cursor, end, value)) {
+            return fail();
+        }
+    }
+    for (uint64_t& value : event_type_counts_) {
+        if (!take_u64(cursor, end, value)) {
+            return fail();
+        }
+    }
+    for (uint64_t& value : findings_by_rule_) {
+        if (!take_u64(cursor, end, value)) {
+            return fail();
+        }
+    }
+
+    uint64_t ip_count = 0;
+    if (!take_u64(cursor, end, ip_count)) {
+        return fail();
+    }
+    if (ip_count > static_cast<uint64_t>(end - cursor)) {
+        return fail();
+    }
+    for (uint64_t index = 0; index < ip_count; ++index) {
+        string ip;
+        IpStats stats;
+        if (!take_string(cursor, end, ip) ||
+            !take_u64(cursor, end, stats.events) ||
+            !take_u64(cursor, end, stats.failed_logins) ||
+            !take_u64(cursor, end, stats.access_denied) ||
+            !take_u64(cursor, end, stats.restricted_attempts) ||
+            !take_i64(cursor, end, stats.first_seen) ||
+            !take_i64(cursor, end, stats.last_seen) ||
+            !take_timestamps(cursor, end, stats.all_timestamps) ||
+            !take_timestamps(cursor, end, stats.failed_timestamps)) {
+            return fail();
+        }
+
+        uint64_t restricted_count = 0;
+        if (!take_u64(cursor, end, restricted_count)) {
+            return fail();
+        }
+        if (restricted_count > static_cast<uint64_t>(end - cursor)) {
+            return fail();
+        }
+        for (uint64_t restricted_index = 0;
+             restricted_index < restricted_count; ++restricted_index) {
+            string prefix;
+            vector<int64_t> timestamps;
+            if (!take_string(cursor, end, prefix) ||
+                !take_timestamps(cursor, end, timestamps)) {
+                return fail();
+            }
+            stats.restricted_timestamps.emplace(move(prefix), move(timestamps));
+        }
+        ip_stats_.emplace(move(ip), move(stats));
+    }
+
+    uint64_t bucket_count = 0;
+    if (!take_u64(cursor, end, bucket_count)) {
+        return fail();
+    }
+    if (bucket_count > static_cast<uint64_t>(end - cursor) / 16) {
+        return fail();
+    }
+    for (uint64_t index = 0; index < bucket_count; ++index) {
+        int64_t minute = 0;
+        uint64_t count = 0;
+        if (!take_i64(cursor, end, minute) ||
+            !take_u64(cursor, end, count)) {
+            return fail();
+        }
+        error_buckets_.emplace(minute, count);
+    }
+
+    uint64_t malformed_count = 0;
+    if (!take_u64(cursor, end, malformed_count)) {
+        return fail();
+    }
+    if (malformed_count > static_cast<uint64_t>(end - cursor)) {
+        return fail();
+    }
+    for (uint64_t index = 0; index < malformed_count; ++index) {
+        MalformedSample sample;
+        if (!take_u64(cursor, end, sample.line_number) ||
+            !take_string(cursor, end, sample.reason)) {
+            return fail();
+        }
+        malformed_samples_.push_back(move(sample));
+    }
+
+    if (cursor != end) {
+        return fail();
+    }
+    return true;
 }
 
 const string* Analyzer::matching_restricted_prefix(const string& resource) const {

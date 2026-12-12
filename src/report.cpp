@@ -119,7 +119,11 @@ string bool_text(bool value) {
 
 void write_text(ostream& out, const AnalysisResult& result) {
     out << "Parallel Log and SIEM Analytics Engine\n";
-#ifdef USE_OPENMP
+#if defined(USE_MPI) && defined(USE_OPENMP)
+    out << "Phase 3 - MPI + OpenMP Hybrid\n";
+#elif defined(USE_MPI)
+    out << "Phase 3 - MPI Parallel\n";
+#elif defined(USE_OPENMP)
     out << "Phase 2 - OpenMP Parallel\n";
 #else
     out << "Phase 1 - Sequential Baseline\n";
@@ -427,7 +431,13 @@ void write_csv(ostream& out, const AnalysisResult& result) {
 void write_json(ostream& out, const AnalysisResult& result) {
     out << "{\n";
     out << "  \"tool\": \"log_analyzer\",\n";
+#if defined(USE_MPI) && defined(USE_OPENMP)
+    out << "  \"phase\": \"phase3-mpi-openmp-hybrid\",\n";
+#elif defined(USE_MPI)
+    out << "  \"phase\": \"phase3-mpi\",\n";
+#else
     out << "  \"phase\": \"phase1-sequential-baseline\",\n";
+#endif
 
     out << "  \"input\": {\n";
     out << "    \"path\": " << json_string(result.input_path) << ",\n";
