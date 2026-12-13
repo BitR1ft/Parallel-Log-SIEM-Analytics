@@ -7,9 +7,19 @@ and flags suspicious activity with five time-window rules. The plan is four
 versions: sequential, OpenMP, MPI, and hybrid MPI + OpenMP, all producing the
 same results so their speed can be compared fairly.
 
-**Status:** Phase 1 (sequential baseline), Phase 2 (OpenMP), and Phase 3 (MPI
-and hybrid MPI + OpenMP) are complete. The Phase 3 report is in
-[docs/phase3_report.md](docs/phase3_report.md).
+**Status:** All four phases are complete. Each phase is a tagged release with
+four commits, and every tag can be built and tested on its own:
+
+| Tag | Contents |
+|---|---|
+| `phase1` | Sequential analyzer, parsers, rules, reports, tests and baseline benchmark |
+| `phase2` | OpenMP chunked implementation, boundary tests and scaling benchmark |
+| `phase3` | Shared chunk planner, MPI and hybrid MPI + OpenMP implementations |
+| `phase4-final` | Same-session demo, final report and PDF, runbook, viva notes and release checks |
+
+The final report is [docs/final_report.pdf](docs/final_report.pdf). Per-phase
+commands are in [docs/RUNBOOK.md](docs/RUNBOOK.md), and the viva preparation
+notes are in [docs/viva_notes.md](docs/viva_notes.md).
 
 ## Build and run
 
@@ -21,8 +31,8 @@ make -j4                                      # four binaries and gen_dataset
 ./build/log_analyzer data/sample.csv          # sequential text report
 ./build/log_analyzer_omp data/sample.csv --threads 8
 ./build/log_analyzer_omp data/sample_syslog.log --threads 4 --reference-year 2026
-mpirun -n 4 ./build/log_analyzer_mpi data/sample.csv --format json
-OMP_NUM_THREADS=2 mpirun -n 4 ./build/log_analyzer_hybrid data/sample.csv \
+mpirun -n 4 -bind-to none ./build/log_analyzer_mpi data/sample.csv --format json
+OMP_NUM_THREADS=2 mpirun -n 4 -bind-to none ./build/log_analyzer_hybrid data/sample.csv \
     --threads 2 --quiet
 ./build/log_analyzer_omp data/sample.csv --format json --output report.json
 ./build/log_analyzer_omp data/sample.csv --quiet --threads 8
@@ -42,7 +52,46 @@ The MPI binaries accept the same input and report options. Pure MPI
 (`log_analyzer_hybrid`) also accepts `--threads N` for OpenMP workers inside
 each rank. Both partition the file into contiguous chunks, with four chunks per
 rank by default (eight per rank in the hybrid build). `mpirun -n 1` is a valid
-serial-through-MPI check.
+serial-through-MPI check. Use `-bind-to none` when the hybrid build runs, so
+its OpenMP threads are not pinned to one core per rank.
+
+## Phase 4 demonstration
+
+The final demonstration runs the sequential binary and the parallel binaries
+on the same file, in the same session, and checks that every build reports the
+same valid, malformed and finding counts:
+
+```bash
+make demo        # 5,000,000 records, 3 measured runs, one warm-up
+make demo-quick  # 1,000,000 records, 1 run, for a short rehearsal
+```
+
+`make demo` defaults to `sequential,openmp-2,openmp-4,openmp-8,mpi-2,mpi-4,mpi-8,hybrid-2x4`.
+It writes `results/phase4_demo.{json,csv,md}` and the per-run file
+`results/phase4_demo_runs.csv`. The measured 5M result was:
+
+| Configuration | Workers | Median internal (s) | Speedup vs seq |
+|---|---:|---:|---:|
+| sequential | 1 | 21.632 | 1.000 |
+| openmp-2 | 2 | 11.265 | 1.920 |
+| openmp-4 | 4 | 7.718 | 2.803 |
+| openmp-8 | 8 | 11.944 | 1.811 |
+| mpi-2 | 2 | 15.136 | 1.429 |
+| mpi-4 | 4 | 8.897 | 2.432 |
+| mpi-8 | 8 | 7.427 | 2.913 |
+| hybrid-2x4 | 8 | 6.980 | 3.099 |
+
+The speedup column is the number to quote in the viva. Absolute times move
+between sessions on this shared WSL2 host, and the openmp-8 row is slower than
+openmp-4 in this particular session because of host noise and SMT sharing. The
+JSON keeps every run and the min-max range; no run was discarded.
+
+To rebuild the report (requires TeX Live with `pdflatex`, TikZ and pgfplots):
+
+```bash
+make report       # regenerate the demo table/chart from JSON, then build the PDF
+make report-clean # remove LaTeX intermediate files
+```
 
 ## Test
 
@@ -67,10 +116,34 @@ rank x thread split, including the boundary fixtures. See
 [docs/phase2_report.md](docs/phase2_report.md) and
 [docs/phase3_report.md](docs/phase3_report.md) for the correctness matrices.
 
-The final archive was re-validated from a fresh extraction: `make -j4`,
-25/25 sequential tests, 25/25 OpenMP tests, 284/284 report comparisons and
-sample runs all succeeded. The regenerated 100,000-record dataset matched the
-committed SHA-256.
+At the `phase4-final` tag, a clean checkout passes 25/25 sequential tests, 25/25
+OpenMP tests, 284/284 OpenMP comparisons, 25/25 MPI tests, 592/592 MPI/hybrid
+comparisons and 25/25 hybrid tests. The captured output is in
+`results/phase4_verification.txt`.
+
+## Phase releases
+
+Every tag has exactly four commits and is independently testable. From a clean
+clone:
+
+```bash
+git checkout phase1
+make -j4 && make test                 # 25 sequential tests
+
+git checkout phase2
+make -j4 && make verify               # 25 seq + 25 OpenMP + 284 comparisons
+
+git checkout phase3
+make -j4 && make verify               # adds 25 MPI + 592 comparisons + 25 hybrid
+
+git checkout phase4-final
+make -j4 && make verify               # same suite, final release
+make demo && make report
+```
+
+`make phase1-worktree` and `make recheck-baseline` are optional; they rebuild
+the `phase1` tag and measure it against the current sequential binary in one
+session. They are only needed to reproduce the cross-phase baseline note below.
 
 ## Benchmark
 
@@ -254,12 +327,18 @@ scripts/benchmark_parallel.py  Phase 2 OpenMP benchmark harness
 scripts/benchmark_mpi.py       Phase 3 strong/weak/hybrid benchmark harness
 scripts/recheck_phase1_baseline.py  same-session Phase 1 vs Phase 2 check
 scripts/recompute_parallel_metrics.py  re-aggregate stored per-run metrics
+scripts/demo_phase4.py  same-session sequential vs parallel demonstration
+scripts/make_report_assets.py  build the LaTeX demo table/chart from JSON
 scripts/package.py      clean submission ZIP (excludes build/ and generated data)
 data/                   sample inputs; generated datasets are ignored
 docs/design.md          design notes and parallel plan
 docs/phase2_report.md   Phase 2 implementation, correctness and performance report
 docs/phase3_report.md   Phase 3 MPI/hybrid report, trade-offs and CP mapping
-results/                benchmark output
+docs/final_report.tex   final report source (eight sections)
+docs/final_report.pdf   compiled final report
+docs/RUNBOOK.md         per-phase build, test, demo and report commands
+docs/viva_notes.md      presentation plan and likely viva questions
+results/                benchmark output and Phase 4 demo evidence
 ```
 
 ## Submission packaging
@@ -268,9 +347,11 @@ results/                benchmark output
 make package            # ../Parallel-Log-SIEM-Analytics-submission.zip
 ```
 
-The archive includes the Git history and excludes `build/`, `data/generated/`,
-Python caches, object files and temporary results. `scripts/package.py
---no-git` omits the history if the course does not want it in the archive.
+The archive includes the compiled report PDF, the tagged Git history, the demo
+evidence and the source. It excludes `build/`, `data/generated/`, Python
+caches, object files, LaTeX intermediate files and temporary results.
+`scripts/package.py --no-git` omits the history if the course does not want it
+in the archive.
 
 
 ## Limitations

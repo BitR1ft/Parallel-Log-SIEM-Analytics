@@ -21,7 +21,7 @@ EXCLUDED_DIRS = (
     "__pycache__",
     ".pytest_cache",
 )
-EXCLUDED_SUFFIXES = (".o", ".d", ".pyc", ".pyo")
+EXCLUDED_SUFFIXES = (".o", ".d", ".pyc", ".pyo", ".aux", ".log", ".out", ".toc")
 EXCLUDED_NAMES = ("index.lock",)
 
 

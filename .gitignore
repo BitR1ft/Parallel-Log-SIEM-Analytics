@@ -12,3 +12,9 @@ data/generated/
 
 # Temporary report files
 results/tmp/
+
+# LaTeX intermediate files (the final PDF is committed)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
