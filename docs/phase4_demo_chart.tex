@@ -1,0 +1,31 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.95\textwidth,
+  height=6.4cm,
+  ymin=0,
+  ymax=3.8,
+  ylabel={Speedup vs sequential},
+  xtick={1,2,3,4,5,6,7,8},
+  xticklabels={sequential,openmp-2,openmp-4,openmp-8,mpi-2,mpi-4,mpi-8,hybrid-2x4},
+  xticklabel style={rotate=30, anchor=east, font=\small},
+  ylabel style={font=\small},
+  tick label style={font=\small},
+  bar width=12pt,
+  nodes near coords,
+  nodes near coords style={font=\scriptsize},
+  enlarge x limits=0.08,
+  grid=major,
+  grid style={draw=black!12},
+]
+\addplot[fill=blue!45, draw=blue!60!black] coordinates {(1,1.000) (2,1.920) (3,2.803) (4,1.811) (5,1.429) (6,2.432) (7,2.913) (8,3.099)};
+\draw[dashed, red!60!black] (axis cs:1,1) -- (axis cs:8,1);
+\end{axis}
+\end{tikzpicture}
+\caption{Speedup measured in the Phase 4 same-session demo. The dashed line is
+1.0x (the sequential baseline). The eight-worker rows are limited by the four
+physical cores and by host noise; the table reports the min--max range.}
+\label{fig:demo}
+\end{figure}

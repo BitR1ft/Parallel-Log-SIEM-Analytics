@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Phase 4 same-session demo on 5,000,000 records (368.9 MiB). Three
+measured runs after one warm-up; internal time is the analyzer's
+\code{processing\_seconds}. Speedup uses the sequential median from this same
+session.}
+\label{tab:demo}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+\textbf{Configuration} & \textbf{Workers} & \textbf{Median (s)} &
+\textbf{Min--max (s)} & \textbf{Wall (s)} & \textbf{Records/s} &
+\textbf{Speedup} & \textbf{Efficiency} \\
+\midrule
+sequential & 1 & 21.632 & 17.506--35.705 & 21.669 & 231,134 & 1.000 & 1.000 \\
+openmp-2 & 2 & 11.265 & 10.080--16.133 & 11.295 & 443,859 & 1.920 & 0.960 \\
+openmp-4 & 4 & 7.718 & 6.407--9.180 & 7.755 & 647,827 & 2.803 & 0.701 \\
+openmp-8 & 8 & 11.944 & 5.025--14.098 & 12.027 & 418,614 & 1.811 & 0.226 \\
+mpi-2 & 2 & 15.136 & 9.354--26.165 & 15.468 & 330,339 & 1.429 & 0.715 \\
+mpi-4 & 4 & 8.897 & 6.361--9.322 & 9.194 & 562,016 & 2.432 & 0.608 \\
+mpi-8 & 8 & 7.427 & 5.716--7.991 & 7.847 & 673,255 & 2.913 & 0.364 \\
+hybrid-2x4 & 8 & 6.980 & 4.882--7.431 & 7.275 & 716,359 & 3.099 & 0.387 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
