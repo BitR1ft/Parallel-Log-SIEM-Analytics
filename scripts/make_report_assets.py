@@ -39,6 +39,17 @@ def load_summary(path: Path) -> tuple[dict[str, object], list[dict[str, object]]
 
 def write_table(payload: dict[str, object], summary: list[dict[str, object]]) -> None:
     dataset = payload["dataset"]
+    method = payload.get("method", {})
+    runs = int(method.get("runs", 3))
+    warmups = int(method.get("warmups", 1))
+    runs_text = {1: "One", 2: "Two", 3: "Three", 4: "Four",
+                 5: "Five", 6: "Six"}.get(runs, str(runs))
+    if warmups == 0:
+        warmup_text = "no warm-up"
+    elif warmups == 1:
+        warmup_text = "one warm-up"
+    else:
+        warmup_text = f"{warmups} warm-ups"
     rows = []
     for row in summary:
         rows.append(
@@ -58,8 +69,8 @@ def write_table(payload: dict[str, object], summary: list[dict[str, object]]) ->
         "\\small\n"
         "\\caption{Phase 4 same-session demo on "
         f"{int(dataset['records']):,} records "
-        f"({float(dataset['input_mib']):.1f} MiB). Three\n"
-        "measured runs after one warm-up; internal time is the analyzer's\n"
+        f"({float(dataset['input_mib']):.1f} MiB). {runs_text}\n"
+        f"measured runs after {warmup_text}; internal time is the analyzer's\n"
         "\\code{processing\\_seconds}. Speedup uses the sequential median from this same\n"
         "session.}\n"
         "\\label{tab:demo}\n"

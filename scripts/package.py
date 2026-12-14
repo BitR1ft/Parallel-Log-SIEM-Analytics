@@ -21,8 +21,16 @@ EXCLUDED_DIRS = (
     "__pycache__",
     ".pytest_cache",
 )
-EXCLUDED_SUFFIXES = (".o", ".d", ".pyc", ".pyo", ".aux", ".log", ".out", ".toc")
-EXCLUDED_NAMES = ("index.lock",)
+EXCLUDED_SUFFIXES = (".o", ".d", ".pyc", ".pyo")
+EXCLUDED_NAMES = (
+    "index.lock",
+    # LaTeX intermediates for the final report only. Do not exclude .log
+    # globally: data/sample_syslog.log and the syslog fixtures are inputs.
+    "final_report.aux",
+    "final_report.log",
+    "final_report.out",
+    "final_report.toc",
+)
 
 
 def is_excluded(relative: Path, include_git: bool) -> bool:

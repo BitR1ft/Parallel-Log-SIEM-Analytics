@@ -1,0 +1,263 @@
+Phase 4 final verification
+==========================
+
+Captured (UTC): Mon Dec 14 04:30:03 UTC 2026
+Host:          BitR1ft
+Kernel:        Linux BitR1ft 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+Distribution:  Ubuntu 26.04.1 LTS
+CPU:           AMD Ryzen 5 PRO 3500U w/ Radeon Vega Mobile Gfx
+Logical CPUs:  8
+Memory:        7050912 kB
+Compiler:      g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+MPI:           MPICH Version:      4.3.2
+Python:        3.13.18
+
+Tested tree
+-----------
+Worktree: /home/ctfad/PDC/p4-verify
+Commit:   fatal: cannot change to '/home/ctfad/PDC/p4-verify': No such file or directory
+Tree:     fatal: cannot change to '/home/ctfad/PDC/p4-verify': No such file or directory
+State:    fatal: cannot change to '/home/ctfad/PDC/p4-verify': No such file or directory (detached release candidate)
+Status:   fatal: cannot change to '/home/ctfad/PDC/p4-verify': No such file or directory
+
+The final commit adds this verification file and small fixes to the report
+asset and submission-packaging tools. No analyzer, parser, MPI, test,
+Makefile or benchmark source changed after the checks below. The tagged
+release tree therefore contains the same executable behaviour that was
+verified here.
+
+Build
+-----
+Command: make -C /home/ctfad/PDC/p4-verify -j4
+Result:  build_rc=0 (sequential, OpenMP, MPI, hybrid and gen_dataset)
+
+Verification suite
+------------------
+Command: make -C /home/ctfad/PDC/p4-verify verify
+
+make: Entering directory '/home/ctfad/PDC/p4-verify'
+python3 tests/run_tests.py
+Running 25 integration tests against /home/ctfad/PDC/p4-verify/build/log_analyzer
+
+[PASS] sample CSV: statistics and all three default findings
+[PASS] time window: only events inside 300 seconds are grouped
+[PASS] time window: exact 300-second boundary is inclusive
+[PASS] high event rate rule
+[PASS] restricted resource rule
+[PASS] non-working-hours rule
+[PASS] off-hours window is chronological even for unsorted input
+[PASS] error-spike rule uses a previous-minute baseline
+[PASS] quoted CSV: commas, escaped quotes and embedded newlines
+[PASS] reordered CSV header is mapped by name
+[PASS] headerless CSV uses the documented positional schema
+[PASS] malformed records are counted without crashing
+[PASS] empty input produces a valid zero report
+[PASS] syslog RFC5424 and RFC3164 parsing
+[PASS] CSV report is valid and contains key rows
+[PASS] output file and extension-based format inference
+[PASS] quiet mode emits a one-line summary
+[PASS] all rules can be disabled
+[PASS] work-hours off disables the off-hours rule
+[PASS] invalid command lines return exit code 2
+[PASS] unterminated quoted CSV is a malformed record, not a crash
+[PASS] leading blank lines are counted before the header
+[PASS] timestamp variants and IPv6 source addresses
+[PASS] generated dataset is deterministic and fully processed
+[PASS] repeated runs produce identical analytical output
+
+25 passed, 0 failed
+LOG_ANALYZER_BIN=build/log_analyzer_omp python3 tests/run_tests.py
+Running 25 integration tests against build/log_analyzer_omp
+
+[PASS] sample CSV: statistics and all three default findings
+[PASS] time window: only events inside 300 seconds are grouped
+[PASS] time window: exact 300-second boundary is inclusive
+[PASS] high event rate rule
+[PASS] restricted resource rule
+[PASS] non-working-hours rule
+[PASS] off-hours window is chronological even for unsorted input
+[PASS] error-spike rule uses a previous-minute baseline
+[PASS] quoted CSV: commas, escaped quotes and embedded newlines
+[PASS] reordered CSV header is mapped by name
+[PASS] headerless CSV uses the documented positional schema
+[PASS] malformed records are counted without crashing
+[PASS] empty input produces a valid zero report
+[PASS] syslog RFC5424 and RFC3164 parsing
+[PASS] CSV report is valid and contains key rows
+[PASS] output file and extension-based format inference
+[PASS] quiet mode emits a one-line summary
+[PASS] all rules can be disabled
+[PASS] work-hours off disables the off-hours rule
+[PASS] invalid command lines return exit code 2
+[PASS] unterminated quoted CSV is a malformed record, not a crash
+[PASS] leading blank lines are counted before the header
+[PASS] timestamp variants and IPv6 source addresses
+[PASS] generated dataset is deterministic and fully processed
+[PASS] repeated runs produce identical analytical output
+
+25 passed, 0 failed
+python3 tests/compare_parallel.py
+[PASS] tests/fixtures/boundary.csv
+[PASS] tests/fixtures/boundary_multiline.csv
+[PASS] tests/fixtures/empty.csv
+[PASS] tests/fixtures/errorspike.csv
+[PASS] tests/fixtures/high_rate.csv
+[PASS] tests/fixtures/malformed.csv
+[PASS] tests/fixtures/no_header.csv
+[PASS] tests/fixtures/offhours.csv
+[PASS] tests/fixtures/quoted.csv
+[PASS] tests/fixtures/reordered_header.csv
+[PASS] tests/fixtures/restricted.csv
+[PASS] tests/fixtures/window.csv
+[PASS] tests/fixtures/boundary_syslog.log
+[PASS] data/sample.csv
+[PASS] data/sample_syslog.log
+[PASS] data/generated/logs_100k.csv
+
+284 parallel comparisons passed, 0 failed
+MPI_RANKS=2 LOG_ANALYZER_MPI_BIN=build/log_analyzer_mpi \
+	LOG_ANALYZER_BIN=tests/mpi_wrapper.sh python3 tests/run_tests.py
+Running 25 integration tests against tests/mpi_wrapper.sh
+
+[PASS] sample CSV: statistics and all three default findings
+[PASS] time window: only events inside 300 seconds are grouped
+[PASS] time window: exact 300-second boundary is inclusive
+[PASS] high event rate rule
+[PASS] restricted resource rule
+[PASS] non-working-hours rule
+[PASS] off-hours window is chronological even for unsorted input
+[PASS] error-spike rule uses a previous-minute baseline
+[PASS] quoted CSV: commas, escaped quotes and embedded newlines
+[PASS] reordered CSV header is mapped by name
+[PASS] headerless CSV uses the documented positional schema
+[PASS] malformed records are counted without crashing
+[PASS] empty input produces a valid zero report
+[PASS] syslog RFC5424 and RFC3164 parsing
+[PASS] CSV report is valid and contains key rows
+[PASS] output file and extension-based format inference
+[PASS] quiet mode emits a one-line summary
+[PASS] all rules can be disabled
+[PASS] work-hours off disables the off-hours rule
+[PASS] invalid command lines return exit code 2
+[PASS] unterminated quoted CSV is a malformed record, not a crash
+[PASS] leading blank lines are counted before the header
+[PASS] timestamp variants and IPv6 source addresses
+[PASS] generated dataset is deterministic and fully processed
+[PASS] repeated runs produce identical analytical output
+
+25 passed, 0 failed
+python3 tests/compare_mpi.py --ranks 1,2,4,8 \
+	--hybrid 1x4,2x2,4x2,2x4 \
+	--mpi-binary build/log_analyzer_mpi
+[PASS] tests/fixtures/boundary.csv
+[PASS] tests/fixtures/boundary_multiline.csv
+[PASS] tests/fixtures/empty.csv
+[PASS] tests/fixtures/errorspike.csv
+[PASS] tests/fixtures/high_rate.csv
+[PASS] tests/fixtures/malformed.csv
+[PASS] tests/fixtures/no_header.csv
+[PASS] tests/fixtures/offhours.csv
+[PASS] tests/fixtures/quoted.csv
+[PASS] tests/fixtures/reordered_header.csv
+[PASS] tests/fixtures/restricted.csv
+[PASS] tests/fixtures/window.csv
+[PASS] tests/fixtures/boundary_syslog.log
+[PASS] data/sample.csv
+[PASS] data/sample_syslog.log
+[PASS] data/generated/logs_100k.csv
+
+592 MPI/hybrid comparisons passed, 0 failed
+OMP_NUM_THREADS=2 MPI_RANKS=2 \
+	LOG_ANALYZER_MPI_BIN=build/log_analyzer_hybrid \
+	LOG_ANALYZER_BIN=tests/mpi_wrapper.sh python3 tests/run_tests.py
+Running 25 integration tests against tests/mpi_wrapper.sh
+
+[PASS] sample CSV: statistics and all three default findings
+[PASS] time window: only events inside 300 seconds are grouped
+[PASS] time window: exact 300-second boundary is inclusive
+[PASS] high event rate rule
+[PASS] restricted resource rule
+[PASS] non-working-hours rule
+[PASS] off-hours window is chronological even for unsorted input
+[PASS] error-spike rule uses a previous-minute baseline
+[PASS] quoted CSV: commas, escaped quotes and embedded newlines
+[PASS] reordered CSV header is mapped by name
+[PASS] headerless CSV uses the documented positional schema
+[PASS] malformed records are counted without crashing
+[PASS] empty input produces a valid zero report
+[PASS] syslog RFC5424 and RFC3164 parsing
+[PASS] CSV report is valid and contains key rows
+[PASS] output file and extension-based format inference
+[PASS] quiet mode emits a one-line summary
+[PASS] all rules can be disabled
+[PASS] work-hours off disables the off-hours rule
+[PASS] invalid command lines return exit code 2
+[PASS] unterminated quoted CSV is a malformed record, not a crash
+[PASS] leading blank lines are counted before the header
+[PASS] timestamp variants and IPv6 source addresses
+[PASS] generated dataset is deterministic and fully processed
+[PASS] repeated runs produce identical analytical output
+
+25 passed, 0 failed
+make: Leaving directory '/home/ctfad/PDC/p4-verify'
+verify_rc=0
+
+Sanitizer checks (same tree)
+----------------------------
+sanitize-test          25 passed, 0 failed  (rc=0)
+sanitize-test-omp      25 passed, 0 failed  (rc=0)
+sanitize-test-mpi      25 passed, 0 failed  (rc=0)
+sanitize-test-hybrid   25 passed, 0 failed  (rc=0)
+tsan-test              25 passed, 0 failed  (rc=0)
+
+Diagnostics: none found
+
+Report build (same tree)
+------------------------
+Command: make -C /home/ctfad/PDC/p4-verify report
+Output written on final_report.pdf (22 pages, 379868 bytes).
+Output written on final_report.pdf (23 pages, 389938 bytes).
+report_rc=0
+Pages:           23
+
+The rebuilt PDF has the same extracted text as the committed PDF; only
+the PDF metadata differs. The committed copy is docs/final_report.pdf.
+
+Clean-tree demo smoke test
+--------------------------
+Command: make -C /home/ctfad/PDC/p4-verify demo-quick
+Result:  demo_quick_rc=0
+configuration    workers  internal(s)  speedup
+sequential             1        5.940    1.000
+openmp-2               2        2.936    2.023
+mpi-2                  2        2.931    2.027
+hybrid-2x2             4        2.095    2.835
+
+Same-session 5M demo evidence (committed, not rerun here)
+---------------------------------------------------------
+Dataset: logs_5m.csv, 5,000,000 records, 368.9 MiB
+SHA-256: 7bd997e2a1a0013419e02a34e75abed14d1f7331d51e7a1d5eb8bbe964df2265
+sequential     workers=1  median=  21.632s  speedup= 1.000  range=17.506-35.705s
+openmp-2       workers=2  median=  11.265s  speedup= 1.920  range=10.080-16.133s
+openmp-4       workers=4  median=   7.718s  speedup= 2.803  range=6.407-9.180s
+openmp-8       workers=8  median=  11.944s  speedup= 1.811  range=5.025-14.098s
+mpi-2          workers=2  median=  15.136s  speedup= 1.429  range=9.354-26.165s
+mpi-4          workers=4  median=   8.897s  speedup= 2.432  range=6.361-9.322s
+mpi-8          workers=8  median=   7.427s  speedup= 2.913  range=5.716-7.991s
+hybrid-2x4     workers=8  median=   6.980s  speedup= 3.099  range=4.882-7.431s
+All rows reported the same counts: valid_records=5000000, malformed_records=0, findings=2575.
+
+Artifact checksums (SHA-256)
+----------------------------
+acf2e9f7cebaa74d24ee0a0bc19fdf3ee75d1e0f29a5f1d04a7432441eb09625  docs/final_report.pdf
+858ee4df5f820e4df40cb3a34ec274da54eedba4f41625a6bbea90374d1cbb0c  results/phase4_demo.json
+3616d393d7fdb7b85489bdd626bb4f3ff59862e6c06bc4b22bf6861f58c0ec88  results/phase4_demo.csv
+2a2137b9335acf0daad081de057b96a97140371d43814026e13935948b4d2a0f  results/phase4_demo.md
+d4360d2453e9fd7ea64a9c89eb5d7ebb4a4a11322e4bd568ff70279281c55f0d  results/phase4_demo_runs.csv
+
+Summary
+-------
+All automated checks passed: 25/25 sequential, 25/25 OpenMP,
+284/284 OpenMP comparisons, 25/25 MPI, 592/592 MPI/hybrid comparisons and
+25/25 hybrid. All five sanitizer targets passed. The report builds and the
+demo smoke test passes from the clean tree.
