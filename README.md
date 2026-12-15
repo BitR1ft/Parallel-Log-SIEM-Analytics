@@ -17,9 +17,6 @@ four commits, and every tag can be built and tested on its own:
 | `phase3` | Shared chunk planner, MPI and hybrid MPI + OpenMP implementations |
 | `phase4-final` | Same-session demo, final report and PDF, runbook, viva notes and release checks |
 
-The final report is [docs/final_report.pdf](docs/final_report.pdf). Per-phase
-commands are in [docs/RUNBOOK.md](docs/RUNBOOK.md), and the viva preparation
-notes are in [docs/viva_notes.md](docs/viva_notes.md).
 
 An optional browser dashboard in [gui/](gui/) and
 [scripts/gui.py](scripts/gui.py) wraps the finished binaries in a local,
@@ -118,12 +115,6 @@ between sessions on this shared WSL2 host, and the openmp-8 row is slower than
 openmp-4 in this particular session because of host noise and SMT sharing. The
 JSON keeps every run and the min-max range; no run was discarded.
 
-To rebuild the report (requires TeX Live with `pdflatex`, TikZ and pgfplots):
-
-```bash
-make report       # regenerate the demo table/chart from JSON, then build the PDF
-make report-clean # remove LaTeX intermediate files
-```
 
 ## Test
 
@@ -145,9 +136,7 @@ make tsan-test            # OpenMP with ThreadSanitizer
 `tests/compare_parallel.py` checks the full JSON, CSV and text reports with
 only timing fields removed, across thread counts and forced small chunk sizes.
 `tests/compare_mpi.py` does the same for every MPI rank count and hybrid
-rank x thread split, including the boundary fixtures. See
-[docs/phase2_report.md](docs/phase2_report.md) and
-[docs/phase3_report.md](docs/phase3_report.md) for the correctness matrices.
+rank x thread split, including the boundary fixtures.
 
 At the `phase4-final` tag, a clean checkout passes 25/25 sequential tests, 25/25
 OpenMP tests, 284/284 OpenMP comparisons, 25/25 MPI tests, 592/592 MPI/hybrid
@@ -214,8 +203,7 @@ Two baselines are reported:
 
 The host has 4 physical cores / 8 logical CPUs, and parsing is branchy and
 allocation-heavy, so the observed scaling is below ideal. Full tables,
-chunk-size experiments and discussion are in
-[docs/phase2_report.md](docs/phase2_report.md) and `results/phase2_openmp.md`.
+chunk-size experiments and discussion are in Final Report.
 
 ### Phase 3 measured results
 
@@ -256,8 +244,7 @@ Key findings: pure MPI is most efficient through four ranks (0.811 at 4 ranks),
 hybrid 4x2 is the fastest 5M configuration (7.374 s, 3.669x), and weak
 efficiency declines because boundary planning and the rank-0 state merge remain
 serial. At 100K, `mpirun` start-up (0.25-0.41 s) dominates the 0.19-0.24 s of
-internal work, so no pure-MPI run beats sequential end-to-end. The full
-discussion is in [docs/phase3_report.md](docs/phase3_report.md).
+internal work, so no pure-MPI run beats sequential end-to-end.
 
 The benchmark provenance is recorded by the harness: strong results were
 captured before the paired-reference weak rerun, and the implementation files
@@ -375,12 +362,6 @@ docs/RUNBOOK.md         per-phase build, test, demo and report commands
 docs/GUI.md             dashboard views, API routes, design and verification
 docs/viva_notes.md      presentation plan and likely viva questions
 results/                benchmark output and Phase 4 demo evidence
-```
-
-## Submission packaging
-
-```bash
-make package            # ../Parallel-Log-SIEM-Analytics-submission.zip
 ```
 
 The archive includes the compiled report PDF, the tagged Git history, the demo
