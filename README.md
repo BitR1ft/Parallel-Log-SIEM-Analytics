@@ -21,6 +21,38 @@ The final report is [docs/final_report.pdf](docs/final_report.pdf). Per-phase
 commands are in [docs/RUNBOOK.md](docs/RUNBOOK.md), and the viva preparation
 notes are in [docs/viva_notes.md](docs/viva_notes.md).
 
+An optional browser dashboard in [gui/](gui/) and
+[scripts/gui.py](scripts/gui.py) wraps the finished binaries in a local,
+light-themed interface. It is a presentation layer added after the
+`phase4-final` tag; it does not change the analyzer, the four-commit phase
+history or any measured result. See [docs/GUI.md](docs/GUI.md) for the design,
+routes and test coverage.
+
+## Dashboard
+
+No browser framework, CDN or Python package is required. The stdlib server
+binds to loopback, executes the same binaries used by the tests, and deletes
+each upload as soon as the run finishes.
+
+```bash
+make gui        # build if needed, then open http://127.0.0.1:8765
+python3 scripts/gui.py --port 9000          # choose a port
+python3 scripts/gui.py --no-browser --port 8765
+```
+
+The Analyze view runs sequential, OpenMP, MPI or hybrid on a built-in sample or
+a `.csv`, `.log`, `.txt` upload (256 MB default limit), with rule toggles for
+the five detections. The Performance view reads the committed
+`results/phase4_demo.json` and shows the measured 5M-record medians and the
+3.10x peak speedup. The Detection rules view documents the five time windows.
+Every number comes from the analyzer's JSON report or the committed demo file;
+nothing in the interface is fabricated.
+
+The dashboard requires the binaries from `make -j4`; MPI and hybrid also need
+`mpirun`. The server binds only to `127.0.0.1` by default. Use
+`--max-upload-mb` to change the upload limit and `--verbose` to log requests.
+Tests drive the HTTP API and real binaries with `make test-gui`.
+
 ## Build and run
 
 Needs Linux or WSL2, `g++` with C++17 and OpenMP support, an MPI implementation
@@ -98,6 +130,7 @@ make report-clean # remove LaTeX intermediate files
 ```bash
 make verify               # test + compare + MPI/hybrid tests and comparison
 make test                 # 25 integration tests against both local binaries
+make test-gui             # 16 HTTP/API tests for the local dashboard
 make test-mpi             # 25 tests through mpirun (default 2 ranks)
 make test-hybrid          # 25 tests for MPI + OpenMP (2 ranks x 2 threads)
 make compare              # side-by-side sequential vs OpenMP reports
@@ -321,7 +354,9 @@ src/                    parsers, analyzer, reports, CLI, mains, parallel.cpp,
                         chunked.cpp, mpi.cpp
 tools/gen_dataset.cpp   dataset generator
 tests/                  run_tests.py, compare_parallel.py, compare_mpi.py,
-                        mpi_wrapper.sh and fixtures/
+                        test_gui.py, mpi_wrapper.sh and fixtures/
+gui/                    light-theme dashboard (HTML, CSS, vanilla JS)
+scripts/gui.py          local dashboard server and analyzer API
 scripts/benchmark.py    Phase 1 benchmark harness
 scripts/benchmark_parallel.py  Phase 2 OpenMP benchmark harness
 scripts/benchmark_mpi.py       Phase 3 strong/weak/hybrid benchmark harness
@@ -337,6 +372,7 @@ docs/phase3_report.md   Phase 3 MPI/hybrid report, trade-offs and CP mapping
 docs/final_report.tex   final report source (eight sections)
 docs/final_report.pdf   compiled final report
 docs/RUNBOOK.md         per-phase build, test, demo and report commands
+docs/GUI.md             dashboard views, API routes, design and verification
 docs/viva_notes.md      presentation plan and likely viva questions
 results/                benchmark output and Phase 4 demo evidence
 ```
@@ -348,8 +384,9 @@ make package            # ../Parallel-Log-SIEM-Analytics-submission.zip
 ```
 
 The archive includes the compiled report PDF, the tagged Git history, the demo
-evidence and the source. It excludes `build/`, `data/generated/`, Python
-caches, object files, LaTeX intermediate files and temporary results.
+evidence, the dashboard and the source. It excludes `build/`,
+`data/generated/`, Python caches, object files, LaTeX intermediate files and
+temporary results.
 `scripts/package.py --no-git` omits the history if the course does not want it
 in the archive.
 

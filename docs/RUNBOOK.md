@@ -230,8 +230,26 @@ make package
 
 The archive is written outside the repository as
 `../Parallel-Log-SIEM-Analytics-submission.zip`. It includes the report PDF,
-the tagged history and the evidence, and excludes `build/`, generated datasets,
-Python caches, object files and LaTeX intermediate files.
+the tagged history, the dashboard and the evidence, and excludes `build/`,
+generated datasets, Python caches, object files and LaTeX intermediate files.
+
+### 6.4 Local dashboard (post-tag presentation layer)
+
+The dashboard is an optional browser front end added after the
+`phase4-final` tag. It does not modify the analyzers, the four-commit phase
+history or the committed measurements.
+
+```bash
+make gui      # builds if needed, then opens http://127.0.0.1:8765
+make test-gui # 16 HTTP API tests that execute the real binaries
+```
+
+The server uses only the Python standard library, binds to `127.0.0.1`, and
+deletes uploaded files when the run ends. The Analyze view runs the selected
+binary on a built-in sample or a `.csv`/`.log`/`.txt` upload; the Performance
+view reads `results/phase4_demo.json`; the Detection rules view documents the
+five time windows. If port 8765 is busy, the server automatically tries the
+next port and prints the URL.
 
 ## 7. Sanitizer checks (optional)
 
@@ -268,6 +286,12 @@ git show --no-patch --oneline phase3
 git show --no-patch --oneline phase4-final
 ```
 
+The dashboard is a post-tag presentation layer, so `main` is one commit past
+`phase4-final`. That extra commit contains only `gui/`, `scripts/gui.py`,
+`tests/test_gui.py`, `docs/GUI.md` and documentation/Makefile updates. It does
+not change the analyzer or any measured result. Confirm the four phase counts
+above are still 4/4/4/4 and that the tag still points at `04f4521`.
+
 Check that the working tree is clean before packaging:
 
 ```bash
@@ -303,6 +327,20 @@ evidence with a hand-picked faster run.
 **The 5M dataset is missing.** It is generated automatically by `make demo`.
 The file is about 369 MiB and lives in `data/generated/`, which is ignored by
 Git.
+
+**The dashboard says an engine is unavailable.** Run `make -j4` in the project
+root, then reload the page. MPI and hybrid also need `mpirun` on `PATH`; the
+dashboard checks both the binary and the launcher.
+
+**The dashboard port is busy.** It tries the next free port and prints the URL.
+Pass `--port 0` to let the operating system choose one, or `--verbose` to log
+requests. Under WSL, if no browser opens, open the printed loopback URL from
+Windows.
+
+**An upload is rejected.** Only `.csv`, `.log` and `.txt` files are accepted,
+empty files are rejected, and the default limit is 256 MB. Change it with
+`python3 scripts/gui.py --max-upload-mb N`. Uploads are temporary and removed
+after each run.
 
 ## 10. Cleanup
 

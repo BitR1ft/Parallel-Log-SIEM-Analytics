@@ -44,7 +44,8 @@ DEMO_CONFIGS    ?= sequential,openmp-2,openmp-4,openmp-8,mpi-2,mpi-4,mpi-8,hybri
         recompute-parallel recompute-mpi sanitize sanitize-test sanitize-omp \
         sanitize-test-omp sanitize-mpi sanitize-test-mpi sanitize-hybrid \
         sanitize-test-hybrid tsan tsan-test phase1-worktree recheck-baseline \
-        demo demo-quick report report-assets report-clean package $(MPI_TESTS)
+        demo demo-quick report report-assets report-clean package gui test-gui \
+        $(MPI_TESTS)
 
 all: $(BUILD)/log_analyzer $(BUILD)/log_analyzer_omp $(BUILD)/gen_dataset $(MPI_TARGETS)
 
@@ -114,6 +115,12 @@ compare-mpi: all
 		--mpi-binary $(BUILD)/log_analyzer_mpi
 
 verify: test compare $(MPI_TESTS)
+
+gui: all
+	python3 scripts/gui.py
+
+test-gui: all
+	python3 tests/test_gui.py
 
 benchmark: all
 	python3 scripts/benchmark.py

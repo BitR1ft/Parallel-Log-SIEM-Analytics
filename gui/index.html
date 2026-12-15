@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log Intelligence · Parallel SIEM Analytics</title>
+  <meta name="description" content="A local dashboard for the parallel log and SIEM analytics engine. Parse logs, run detection rules and compare parallel speedups.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-analyze" viewBox="0 0 24 24">
+      <path d="M3 12h3l2.4-6 4.2 12 2.4-6H21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-performance" viewBox="0 0 24 24">
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24">
+      <path d="M12 3l7 3v5c0 4.4-2.9 8.1-7 10-4.1-1.9-7-5.6-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8.7 12.1l2.2 2.2 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4M7.5 8.5L12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6V3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M20 4l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7 3v5c0 4.4-2.9 8.1-7 10-4.1-1.9-7-5.6-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 4l9 16H3L12 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 10v4M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11M7.5 11l4.5 4.5L16.5 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="14" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#analyze" data-view="analyze" aria-label="Log Intelligence home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="11" fill="currentColor"/>
+            <path d="M11 14h18M11 20h13M11 26h9" stroke="#f8f5ee" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="27.5" cy="25.8" r="2.2" fill="#c9a66b"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Log Intelligence</strong>
+          <small>Parallel SIEM analytics</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Dashboard sections">
+        <button class="nav-item is-active" type="button" data-view="analyze">
+          <svg class="icon" aria-hidden="true"><use href="#i-analyze"></use></svg>
+          <span>Analyze</span>
+          <span class="nav-key">1</span>
+        </button>
+        <button class="nav-item" type="button" data-view="performance">
+          <svg class="icon" aria-hidden="true"><use href="#i-performance"></use></svg>
+          <span>Performance</span>
+          <span class="nav-key">2</span>
+        </button>
+        <button class="nav-item" type="button" data-view="rules">
+          <svg class="icon" aria-hidden="true"><use href="#i-rules"></use></svg>
+          <span>Detection rules</span>
+          <span class="nav-key">3</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-kicker">Release</span>
+        <p id="release-name">Phase 4 · final</p>
+        <span id="engine-status" class="status-pill is-pending">
+          <i></i><span>Checking engine…</span>
+        </span>
+      </div>
+
+      <div class="sidebar-foot">
+        <a href="/docs/final_report.pdf" target="_blank" rel="noreferrer">
+          Final report
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg>
+        </a>
+        <span>CS426 · Air University</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumbs">
+          <span>Workspace</span>
+          <span class="crumb-sep">/</span>
+          <span id="crumb" class="crumb-current">Analyze</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-badge">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"></use></svg>
+            Local only
+          </span>
+          <a class="ghost-link" href="/docs/final_report.pdf" target="_blank" rel="noreferrer">
+            Documentation
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <div id="build-banner" class="build-banner" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+        <div>
+          <strong>The analyzer binaries are not built yet.</strong>
+          <span>Run <code>make -j4</code> in the project folder, then reload this page.</span>
+        </div>
+      </div>
+
+      <section class="view is-active" id="view-analyze" data-view-panel="analyze">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Security log analytics</p>
+            <h1>Turn raw logs into<br><em>clear findings.</em></h1>
+            <p class="hero-lede">Parse CSV or syslog data, run five time-window detection rules, and compare sequential and parallel execution — all on this machine.</p>
+          </div>
+          <div class="hero-stats" aria-label="Project facts">
+            <div class="hero-stat">
+              <span>Engines</span>
+              <strong>4</strong>
+              <small>one shared codebase</small>
+            </div>
+            <div class="hero-rule"></div>
+            <div class="hero-stat">
+              <span>Rules</span>
+              <strong>5</strong>
+              <small>window based</small>
+            </div>
+            <div class="hero-rule"></div>
+            <div class="hero-stat">
+              <span>Peak speedup</span>
+              <strong id="hero-speedup">3.10×</strong>
+              <small>measured on 5M records</small>
+            </div>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <div class="controls">
+            <section class="card input-card">
+              <div class="card-head">
+                <span class="step">01</span>
+                <div>
+                  <h2>Input</h2>
+                  <p>CSV or documented syslog</p>
+                </div>
+              </div>
+
+              <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a log file to analyze">
+                <input id="file-input" type="file" accept=".csv,.log,.txt,text/csv,text/plain" hidden>
+                <span class="drop-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                </span>
+                <strong id="drop-title">Drop a log file here</strong>
+                <span id="drop-hint">or <u>browse</u> from your computer</span>
+                <span class="drop-types">CSV · LOG · TXT · up to <span id="upload-limit">256</span> MB</span>
+              </div>
+
+              <div id="file-chip" class="file-chip" hidden>
+                <span class="file-chip-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                </span>
+                <span class="file-meta">
+                  <strong id="file-name">sample.csv</strong>
+                  <small id="file-size">2.2 KB</small>
+                </span>
+                <button id="file-clear" class="icon-btn" type="button" aria-label="Remove selected file">
+                  <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </div>
+
+              <div class="or"><span>or start with a sample</span></div>
+              <div id="samples" class="samples" aria-label="Sample datasets"></div>
+            </section>
+
+            <section class="card engine-card">
+              <div class="card-head">
+                <span class="step">02</span>
+                <div>
+                  <h2>Engine</h2>
+                  <p>Same results, different execution</p>
+                </div>
+              </div>
+
+              <div id="engine-grid" class="engine-grid" role="radiogroup" aria-label="Execution engine"></div>
+
+              <div id="worker-panel" class="worker-panel">
+                <div id="thread-row" class="worker-row" hidden>
+                  <span class="worker-label">Threads</span>
+                  <div id="thread-options" class="chips" role="radiogroup" aria-label="OpenMP threads"></div>
+                </div>
+                <div id="rank-row" class="worker-row" hidden>
+                  <span class="worker-label">Processes</span>
+                  <div id="rank-options" class="chips" role="radiogroup" aria-label="MPI processes"></div>
+                </div>
+                <p id="worker-summary" class="worker-summary"></p>
+              </div>
+
+              <div id="engine-unavailable" class="inline-alert" hidden></div>
+
+              <button id="run-button" class="primary-btn" type="button" disabled>
+                <span class="btn-label">Run analysis</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <svg class="icon btn-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+              <p class="run-note">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"></use></svg>
+                Files are processed locally and deleted after the run.
+              </p>
+            </section>
+
+            <section class="card rules-card">
+              <div class="card-head">
+                <span class="step">03</span>
+                <div>
+                  <h2>Detection</h2>
+                  <p id="rules-summary">5 of 5 rules active</p>
+                </div>
+                <button id="rules-reset" class="text-btn" type="button">Reset</button>
+              </div>
+              <div id="rule-toggles" class="rule-toggles"></div>
+              <button class="link-btn" type="button" data-view="rules">
+                View rule details
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </section>
+          </div>
+
+          <div class="results-column" aria-live="polite">
+            <section id="results-empty" class="results-empty">
+              <div class="empty-art" aria-hidden="true">
+                <svg viewBox="0 0 220 170" fill="none">
+                  <rect x="34" y="20" width="118" height="128" rx="12" stroke="#cfc6b4" stroke-width="1.5" fill="#fffdf8"/>
+                  <path d="M56 48h52M56 64h74M56 80h44M56 96h60" stroke="#ddd4c4" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="145" cy="111" r="36" fill="#eef2ec" stroke="#b9c9bb" stroke-width="1.5"/>
+                  <circle cx="145" cy="111" r="22" fill="#fffdf8" stroke="#8ea797" stroke-width="1.6"/>
+                  <path d="M162 128l18 18" stroke="#2f5d4a" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M136 111l6 6 12-13" stroke="#2f5d4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="181" cy="45" r="3.5" fill="#c9a66b"/>
+                  <circle cx="26" cy="111" r="2.5" fill="#c9a66b"/>
+                </svg>
+              </div>
+              <p class="eyebrow">Awaiting input</p>
+              <h2>Your findings will appear here.</h2>
+              <p class="empty-lede">Choose a file or a sample, pick an engine, then run the analysis. Every result is produced by the same analyzer that passed the test suite.</p>
+              <div class="empty-points">
+                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>25 analyzer tests</span>
+                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Identical parallel output</span>
+                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>No network calls</span>
+              </div>
+            </section>
+
+            <section id="results-loading" class="results-loading" hidden>
+              <div class="loading-orbit" aria-hidden="true"><span></span></div>
+              <p class="eyebrow">Analyzing</p>
+              <h2 id="loading-title">Reading your log file…</h2>
+              <p id="loading-step">Parsing records and normalizing timestamps.</p>
+              <div class="loading-track" aria-hidden="true"><span></span></div>
+              <div class="loading-meta">
+                <span id="loading-file">sample.csv</span>
+                <span id="loading-timer">0.0s</span>
+              </div>
+            </section>
+
+            <div id="results-content" hidden>
+              <section class="result-head">
+                <div class="result-title">
+                  <p class="eyebrow">Analysis complete</p>
+                  <h2 id="result-file">sample.csv</h2>
+                  <div class="result-meta">
+                    <span id="result-engine" class="meta-pill"></span>
+                    <span id="result-time" class="meta-pill"></span>
+                    <span id="result-records" class="meta-pill"></span>
+                  </div>
+                </div>
+                <div class="result-actions">
+                  <button id="export-button" class="secondary-btn" type="button">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg>
+                    Export JSON
+                  </button>
+                  <button id="new-run" class="icon-text-btn" type="button">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                    Run again
+                  </button>
+                </div>
+              </section>
+
+              <section class="kpis" id="kpis" aria-label="Key results"></section>
+
+              <div class="result-grid">
+                <section class="card severity-card">
+                  <div class="section-head">
+                    <h3>Severity mix</h3>
+                    <span id="severity-total" class="muted"></span>
+                  </div>
+                  <div id="severity-bar" class="severity-bar"></div>
+                  <div id="severity-legend" class="severity-legend"></div>
+                </section>
+                <section class="card breakdown-card">
+                  <div class="section-head">
+                    <h3>Findings by rule</h3>
+                    <span id="rule-total" class="muted"></span>
+                  </div>
+                  <div id="rule-breakdown" class="rule-breakdown"></div>
+                </section>
+              </div>
+
+              <section class="card findings-card">
+                <div class="section-head section-head-wrap">
+                  <h3>Findings</h3>
+                  <div id="finding-filters" class="filter-chips" aria-label="Filter findings"></div>
+                </div>
+                <div id="findings-list"></div>
+              </section>
+
+              <section class="card table-card">
+                <div class="section-head">
+                  <h3>Top source IPs</h3>
+                  <span class="muted">sorted by event count</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="ip-table">
+                    <thead>
+                      <tr>
+                        <th>Source IP</th>
+                        <th class="num">Events</th>
+                        <th class="num">Failed</th>
+                        <th class="num">Denied</th>
+                        <th class="num">Off-hours</th>
+                        <th class="num">Restricted</th>
+                        <th>First seen</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ip-table-body"></tbody>
+                  </table>
+                </div>
+                <button id="show-all-ips" class="link-btn" type="button" hidden>Show all source IPs</button>
+              </section>
+
+              <details class="card details-card">
+                <summary>
+                  <span>Processing details &amp; configuration</span>
+                  <svg class="icon icon-sm details-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </summary>
+                <div id="details-body" class="details-body"></div>
+              </details>
+            </div>
+
+            <section id="results-error" class="results-error" hidden>
+              <span class="error-icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              </span>
+              <p class="eyebrow">Could not run</p>
+              <h2 id="error-title">Analysis couldn't start.</h2>
+              <p id="error-message">Please check the selected file and try again.</p>
+              <p id="error-hint" class="error-hint" hidden></p>
+              <button id="retry-button" class="secondary-btn" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                Try again
+              </button>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-performance" data-view-panel="performance" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Measured, not estimated</p>
+          <h1>Same hardware.<br><em>Real speedup.</em></h1>
+          <p class="page-lede">The final demonstration runs every engine on the same 5-million-record file, in one session, on this machine. The chart uses median internal processing time from three measured runs.</p>
+        </header>
+
+        <div id="perf-summary" class="perf-summary"></div>
+
+        <section class="card chart-card">
+          <div class="section-head">
+            <h3>5M-record demonstration</h3>
+            <span class="muted">median of three runs · lower is better</span>
+          </div>
+          <div id="perf-chart" class="perf-chart"></div>
+        </section>
+
+        <div class="perf-grid">
+          <section class="card perf-table-card">
+            <div class="section-head">
+              <h3>Measured results</h3>
+              <span class="muted">same session</span>
+            </div>
+            <div class="table-wrap">
+              <table id="perf-table">
+                <thead>
+                  <tr>
+                    <th>Configuration</th>
+                    <th class="num">Workers</th>
+                    <th class="num">Median</th>
+                    <th class="num">Range</th>
+                    <th class="num">Speedup</th>
+                  </tr>
+                </thead>
+                <tbody id="perf-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card method-card">
+            <div class="section-head">
+              <h3>How it was measured</h3>
+              <span class="muted">honest numbers</span>
+            </div>
+            <ul class="method-list">
+              <li><span>01</span><div>Every engine processed the same 368.9 MiB CSV produced with the fixed demo seed.</div></li>
+              <li><span>02</span><div>Three measured runs per configuration after one warm-up; the median is shown.</div></li>
+              <li><span>03</span><div>Timing is the analyzer's own <code>processing_seconds</code>, so process start-up is excluded from the speedup.</div></li>
+              <li><span>04</span><div>All runs are kept. No run was discarded, including the noisy OpenMP-8 row.</div></li>
+            </ul>
+            <div id="perf-note" class="perf-note"></div>
+          </section>
+        </div>
+
+        <p class="fineprint">Measured on <span id="perf-host">this machine</span>. Absolute times move between sessions on a shared WSL2 host, so the speedup column is the number to compare.</p>
+      </section>
+
+      <section class="view" id="view-rules" data-view-panel="rules" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Five time-window rules</p>
+          <h1>What the analyzer<br><em>looks for.</em></h1>
+          <p class="page-lede">Each rule groups events by source IP inside a time window. The defaults are deliberately small so the sample data produces clear, explainable findings.</p>
+        </header>
+
+        <section class="pipeline card" aria-label="Analysis pipeline">
+          <div class="pipeline-step"><span>01</span><strong>Parse</strong><small>CSV or syslog</small></div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <div class="pipeline-step"><span>02</span><strong>Normalize</strong><small>UTC timestamps</small></div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <div class="pipeline-step"><span>03</span><strong>Window</strong><small>group by source IP</small></div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <div class="pipeline-step"><span>04</span><strong>Flag</strong><small>apply five rules</small></div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <div class="pipeline-step"><span>05</span><strong>Report</strong><small>text, CSV or JSON</small></div>
+        </section>
+
+        <div id="rule-cards" class="rule-cards"></div>
+
+        <section class="card provenance-card">
+          <div>
+            <p class="eyebrow">Transparent by default</p>
+            <h3>Every number in this dashboard comes from the analyzer.</h3>
+            <p>The interface never invents a finding or edits a timing. It calls the same binaries used by the tests and displays their JSON reports unchanged.</p>
+          </div>
+          <div class="provenance-links">
+            <a class="secondary-btn" href="/docs/final_report.pdf" target="_blank" rel="noreferrer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg>
+              Final report
+            </a>
+            <a class="ghost-link" href="/docs/RUNBOOK.md" target="_blank" rel="noreferrer">
+              Runbook
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>Parallel Log &amp; SIEM Analytics Engine</span>
+        <span class="footer-dot">·</span>
+        <span>CS426 · NCSA, Air University</span>
+        <span class="footer-spacer"></span>
+        <span id="footer-release">Phase 4 release</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
